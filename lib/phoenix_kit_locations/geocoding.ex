@@ -165,10 +165,8 @@ defmodule PhoenixKitLocations.Geocoding do
     if Geocoder.enabled?() do
       opts
       |> Keyword.take([:owner_uuid, :status])
-      |> Locations.list_locations()
-      |> Enum.filter(
-        &(is_nil(&1.latitude) and geocodable?(&1) and &1.geocode_miss != address_fingerprint(&1))
-      )
+      |> Locations.list_locations_without_coordinates()
+      |> Enum.filter(&(geocodable?(&1) and &1.geocode_miss != address_fingerprint(&1)))
       |> Enum.count(&match?({:ok, %Oban.Job{conflict?: false}}, enqueue(&1, opts)))
     else
       0
@@ -233,11 +231,24 @@ defmodule PhoenixKitLocations.Geocoding do
     end
   end
 
+  # A reply outside the callback's contract (`:ok`, `nil`, a bare map …) is
+  # a host bug no retry can fix: `:invalid_result`, which the job cancels on,
+  # with the reply logged so the host can see what came back.
   defp call_geocoder(mod, location, geo_opts) do
     case mod.geocode(address(location), geo_opts) do
-      {:ok, coords} -> {:ok, coords}
-      {:error, reason} -> {:error, reason}
-      other -> {:error, {:invalid_result, other}}
+      {:ok, coords} ->
+        {:ok, coords}
+
+      {:error, reason} ->
+        {:error, reason}
+
+      other ->
+        Logger.warning(
+          "[PhoenixKitLocations] geocoder #{inspect(mod)} returned #{inspect(other)}; " <>
+            "expected {:ok, %{latitude: _, longitude: _}} or {:error, reason}"
+        )
+
+        {:error, :invalid_result}
     end
   end
 
@@ -284,7 +295,12 @@ defmodule PhoenixKitLocations.Geocoding do
   end
 
   defp coordinate_arg(nil), do: nil
-  defp coordinate_arg(%Decimal{} = d), do: Decimal.to_string(d, :normal)
+  # Rounded to the column's 6 places, so a struct holding 1.5 and the row
+  # holding 1.500000 give the job the same args (and the same unique key).
+  defp coordinate_arg(%Decimal{} = d), do: d |> Decimal.round(6) |> Decimal.to_string(:normal)
+  # A host-built struct holding a plain number.
+  defp coordinate_arg(n) when is_float(n), do: n |> Decimal.from_float() |> coordinate_arg()
+  defp coordinate_arg(n) when is_integer(n), do: n |> Decimal.new() |> coordinate_arg()
 
   defp maybe_put_actor(args, actor) when is_binary(actor), do: Map.put(args, "actor_uuid", actor)
   defp maybe_put_actor(args, _), do: args

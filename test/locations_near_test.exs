@@ -129,6 +129,18 @@ defmodule PhoenixKitLocations.LocationsNearTest do
     assert_raise ArgumentError, fn -> Locations.list_locations(near: {"a", 2, 3}) end
   end
 
+  test "near: a radius Decimal can't make a float is refused or zero, never a Decimal.Error" do
+    for radius <- [Decimal.new("NaN"), Decimal.new("Infinity"), Decimal.new("1e400"), -1] do
+      assert_raise ArgumentError, fn -> Locations.list_locations(near: {0, 0, radius}) end
+    end
+
+    here = loc("Here", 10, 20)
+    _there = loc("There", 10.001, 20)
+
+    assert [%{uuid: uuid}] = Locations.list_locations(near: {10, 20, Decimal.new("1e-400")})
+    assert uuid == here.uuid
+  end
+
   test "the database CHECK holds coordinates in range even past the changeset" do
     l = loc("X", nil, nil)
 

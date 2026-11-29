@@ -303,6 +303,26 @@ defmodule PhoenixKitLocations.Locations do
     |> repo().one()
   end
 
+  @doc false
+  # The geocode backfill's candidates (`Geocoding.enqueue_missing/1`): rows
+  # without coordinates, narrowed by `:owner_uuid` / `:status` like
+  # `list_locations/1`, filtered in SQL and without the types preload, so a
+  # backfill over many rows never loads every location and its types.
+  @spec list_locations_without_coordinates(keyword()) :: [Location.t()]
+  def list_locations_without_coordinates(opts \\ []) do
+    query = from(l in Location, where: is_nil(l.latitude) or is_nil(l.longitude))
+
+    query =
+      case Keyword.get(opts, :status) do
+        nil -> query
+        status -> where(query, [l], l.status == ^status)
+      end
+
+    query
+    |> filter_owner(opts)
+    |> repo().all()
+  end
+
   @doc """
   Creates a location.
 
@@ -448,17 +468,22 @@ defmodule PhoenixKitLocations.Locations do
   defp geocode_on_save?(%Ecto.Changeset{valid?: true, changes: changes}, before, saved) do
     typed? = Map.get(changes, :latitude) != nil or Map.get(changes, :longitude) != nil
 
+    # The flag first: with geocoding off (the default) a save never hashes
+    # an address.
+    not typed? and Geocoder.on_save?() and address_needs_geocode?(changes, before, saved)
+  end
+
+  defp geocode_on_save?(_changeset, _before, _saved), do: false
+
+  defp address_needs_geocode?(changes, before, saved) do
     fingerprint = Geocoding.address_fingerprint(saved)
     blank? = is_nil(saved.latitude) or is_nil(saved.longitude)
     # Cleared in this very save: the user asks for a look-up, miss or not.
     cleared? = Map.has_key?(changes, :latitude) or Map.has_key?(changes, :longitude)
 
-    not typed? and Geocoder.on_save?() and
-      (Geocoding.address_fingerprint(before) != fingerprint or
-         (blank? and (cleared? or saved.geocode_miss != fingerprint)))
+    Geocoding.address_fingerprint(before) != fingerprint or
+      (blank? and (cleared? or saved.geocode_miss != fingerprint))
   end
-
-  defp geocode_on_save?(_changeset, _before, _saved), do: false
 
   # `target` is the saved row (`{:ok, %Location{}}`) to geocode, or a falsy
   # value when this save does not geocode. The save's own result is
@@ -1004,7 +1029,15 @@ defmodule PhoenixKitLocations.Locations do
     {dlat, dlng}
   end
 
-  defp to_float(%Decimal{} = d), do: Decimal.to_float(d)
+  # A radius `Decimal.to_float/1` can't convert is not a radius: a NaN or
+  # infinite one is refused (nil → ArgumentError above), one beyond a float's
+  # range likewise, and one below the smallest float is zero.
+  defp to_float(%Decimal{} = d) do
+    if Decimal.inf?(d) or Decimal.nan?(d), do: nil, else: Decimal.to_float(d)
+  rescue
+    Decimal.Error -> if Decimal.lt?(Decimal.abs(d), 1), do: 0.0, else: nil
+  end
+
   defp to_float(n) when is_integer(n), do: n * 1.0
   defp to_float(n) when is_float(n), do: n
   defp to_float(_), do: nil

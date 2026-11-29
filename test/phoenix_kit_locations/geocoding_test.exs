@@ -7,6 +7,7 @@ defmodule PhoenixKitLocations.GeocodingTest do
   alias PhoenixKitLocations.Geocoder
   alias PhoenixKitLocations.Geocoding
   alias PhoenixKitLocations.Locations
+  alias PhoenixKitLocations.Schemas.Location
   alias PhoenixKitLocations.Workers.GeocodeWorker
 
   defmodule FakeGeocoder do
@@ -222,6 +223,27 @@ defmodule PhoenixKitLocations.GeocodingTest do
 
       Application.delete_env(:phoenix_kit_locations, :geocoder)
       assert {:cancel, :no_geocoder} = perform_job(GeocodeWorker, args)
+    end
+
+    @tag :capture_log
+    test "a reply outside the callback contract cancels instead of retrying" do
+      loc = location()
+      args = Geocoding.new_job(loc).changes.args
+
+      for bad <- [:ok, nil, %{latitude: 1, longitude: 2}] do
+        reply(bad)
+        assert {:error, :invalid_result} = Geocoding.geocode_now(loc)
+        assert {:cancel, :invalid_result} = perform_job(GeocodeWorker, args)
+      end
+    end
+
+    test "job args carry coordinates at the column's 6 places, whatever the struct holds" do
+      for {lat, lng} <- [{Decimal.new("1.5"), Decimal.new("2")}, {1.5, 2}] do
+        args =
+          Geocoding.new_job(%Location{uuid: Ecto.UUID.generate(), latitude: lat, longitude: lng}).changes.args
+
+        assert %{"latitude" => "1.500000", "longitude" => "2.000000"} = args
+      end
     end
 
     test "the geocoded activity entry carries the job's actor and mode auto" do
@@ -477,6 +499,10 @@ defmodule PhoenixKitLocations.GeocodingTest do
       assert Geocoding.enqueue_missing() == 1
       assert Geocoding.enqueue_missing() == 0
       assert_enqueued(worker: GeocodeWorker, args: %{"location_uuid" => missing.uuid})
+
+      # The filters narrow the batch the way list_locations/1's do.
+      _inactive = location(%{name: "D", status: "inactive"})
+      assert Geocoding.enqueue_missing(status: "inactive", owner_uuid: nil) == 1
     end
   end
 
