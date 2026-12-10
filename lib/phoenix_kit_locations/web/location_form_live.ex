@@ -92,11 +92,11 @@ defmodule PhoenixKitLocations.Web.LocationFormLive do
 
         {:ok,
          socket
+         |> assign(header_titles(action, location))
          |> assign(
-           page_title: page_title(action),
            page_section: gettext("Locations"),
            page_section_path: Paths.index(),
-           page_crumbs: page_crumbs(action, location),
+           page_crumbs: [],
            mode: mode,
            action: action,
            form_tab: initial_tab(params),
@@ -182,14 +182,17 @@ defmodule PhoenixKitLocations.Web.LocationFormLive do
   end
 
   # Rendered by the PhoenixKit admin header as "Locations / New location" or
-  # "Locations / <name> / Edit"; the page body has no header of its own. The
-  # location crumb is text: the list is the record's only page (the Structure
-  # tab is a sibling of this one, not the record's page).
-  defp page_title(:new), do: gettext("New location")
-  defp page_title(:edit), do: gettext("Edit")
+  # "Locations / <name>" (tab: "Edit <name>"); the page body has no header of
+  # its own. The name is not a link: the list is the record's only page (the
+  # Structure tab is a sibling of this one, not the record's page).
+  defp header_titles(:new, _location), do: [page_title: gettext("New location")]
+  defp header_titles(:edit, location), do: edit_titles(location.name)
 
-  defp page_crumbs(:new, _location), do: []
-  defp page_crumbs(:edit, location), do: [%{label: location.name}]
+  # An edit page's header shows the record's name, its tab "Edit <name>".
+  defp edit_titles(name) do
+    name = if is_binary(name) and String.trim(name) != "", do: name, else: gettext("Untitled")
+    [page_title: gettext("Edit %{name}", name: name), page_heading: name]
+  end
 
   # Keeps the `:changeset` assign (for `<.translatable_field>`) and `:form`
   # (for core `<.input>` / `<.select>` / `<.textarea>` which want a

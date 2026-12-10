@@ -25,7 +25,9 @@ defmodule PhoenixKitLocations.Test.Layouts do
 
   # Mirrors the header fields core's admin layout reads from a plugin
   # LiveView's assigns (`page_section`, `page_crumbs`, `page_title`,
-  # `page_action`), so tests can assert what lands in the breadcrumb bar.
+  # `page_heading`, `page_action`), so tests can assert what lands in the
+  # breadcrumb bar. `#header-title` is `page_title` (the tab title);
+  # `#header-heading` is the record name an edit page shows instead.
   def app(assigns) do
     ~H"""
     <header id="test-admin-header">
@@ -43,6 +45,7 @@ defmodule PhoenixKitLocations.Test.Layouts do
         <span :if={is_nil(crumb[:path])} class="header-crumb">{crumb.label}</span>
       <% end %>
       <span :if={assigns[:page_title]} id="header-title">{assigns[:page_title]}</span>
+      <span :if={assigns[:page_heading]} id="header-heading">{assigns[:page_heading]}</span>
       <.link
         :if={assigns[:page_action]}
         id="header-action"

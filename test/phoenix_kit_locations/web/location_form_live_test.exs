@@ -80,12 +80,12 @@ defmodule PhoenixKitLocations.Web.LocationFormLiveTest do
 
       {:ok, view, html} = live(conn, "/admin/locations/#{location.uuid}/edit")
 
-      # "Locations / Original / Edit" — the location crumb is text, the list
-      # being its only page.
+      # "Locations / Original" — no record crumb (the list is its only page);
+      # the tab reads "Edit Original".
       assert has_element?(view, "#header-section", "Locations")
-      assert has_element?(view, "span.header-crumb", "Original")
-      refute has_element?(view, "a.header-crumb")
-      assert has_element?(view, "#header-title", "Edit")
+      refute has_element?(view, ".header-crumb")
+      assert has_element?(view, "#header-title", "Edit Original")
+      assert has_element?(view, "#header-heading", "Original")
       assert html =~ "value=\"Oldtown\""
     end
 

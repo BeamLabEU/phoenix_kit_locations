@@ -202,8 +202,8 @@ defmodule PhoenixKitLocations.Web.ScopedLocationsLiveTest do
       mine = owned_location(user, %{name: "Before"})
 
       {:ok, view, html} = live(conn, Paths.location_edit(mine.uuid))
-      assert has_element?(view, "span.header-crumb", "Before")
-      assert has_element?(view, "#header-title", "Edit")
+      assert has_element?(view, "#header-heading", "Before")
+      assert has_element?(view, "#header-title", "Edit Before")
       assert has_element?(view, ~s(a[href="#{Paths.location_structure(mine.uuid)}"]))
 
       assert {:error, {:live_redirect, %{to: to}}} =

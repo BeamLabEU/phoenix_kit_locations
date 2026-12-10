@@ -51,11 +51,11 @@ defmodule PhoenixKitLocations.Web.LocationTypeFormLive do
       {location_type, changeset} ->
         {:ok,
          socket
+         |> assign(header_titles(action, location_type))
          |> assign(
-           page_title: page_title(action),
            page_section: gettext("Locations"),
            page_section_path: Paths.index(),
-           page_crumbs: page_crumbs(action, location_type),
+           page_crumbs: [%{label: gettext("Types"), path: Paths.types()}],
            action: action,
            location_type: location_type
          )
@@ -77,21 +77,16 @@ defmodule PhoenixKitLocations.Web.LocationTypeFormLive do
   end
 
   # Rendered by the PhoenixKit admin header as "Locations / Types / New type"
-  # or "Locations / Types / <name> / Edit"; the page body has no header of its
-  # own. The type crumb is text: the Types list is the record's only page.
-  defp page_title(:new), do: gettext("New type")
-  defp page_title(:edit), do: gettext("Edit")
+  # or "Locations / Types / <name>" (tab: "Edit <name>"); the page body has no
+  # header of its own. The name is not a link: the Types list is the record's
+  # only page.
+  defp header_titles(:new, _location_type), do: [page_title: gettext("New type")]
+  defp header_titles(:edit, location_type), do: edit_titles(location_type.name)
 
-  defp page_crumbs(action, location_type) do
-    types = %{
-      label: gettext("Types"),
-      path: Paths.types()
-    }
-
-    case action do
-      :new -> [types]
-      :edit -> [types, %{label: location_type.name}]
-    end
+  # An edit page's header shows the record's name, its tab "Edit <name>".
+  defp edit_titles(name) do
+    name = if is_binary(name) and String.trim(name) != "", do: name, else: gettext("Untitled")
+    [page_title: gettext("Edit %{name}", name: name), page_heading: name]
   end
 
   defp assign_form(socket, %Ecto.Changeset{} = changeset) do

@@ -53,10 +53,12 @@ defmodule PhoenixKitLocations.Web.LocationTypeFormLiveTest do
 
       {:ok, view, html} = live(conn, "/admin/locations/types/#{type.uuid}/edit")
 
-      # "Locations / Types / Original / Edit" — the type crumb is text.
+      # "Locations / Types / Original" — no record crumb; the tab reads
+      # "Edit Original".
       assert has_element?(view, ~s(a.header-crumb[href="/admin/locations/types"]), "Types")
-      assert has_element?(view, "span.header-crumb", "Original")
-      assert has_element?(view, "#header-title", "Edit")
+      refute has_element?(view, "span.header-crumb")
+      assert has_element?(view, "#header-title", "Edit Original")
+      assert has_element?(view, "#header-heading", "Original")
       assert html =~ ~s(value="Original")
     end
 
