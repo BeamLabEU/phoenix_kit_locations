@@ -2,6 +2,7 @@ defmodule PhoenixKitLocations.Web.LocationTypeFormLiveTest do
   use PhoenixKitLocations.LiveCase
 
   alias PhoenixKitLocations.Locations
+  alias PhoenixKitLocations.Test.Repo
 
   describe "new form" do
     test "puts Locations / Types / New type in the admin header, not the body", %{conn: conn} do
@@ -53,11 +54,26 @@ defmodule PhoenixKitLocations.Web.LocationTypeFormLiveTest do
 
       {:ok, view, html} = live(conn, "/admin/locations/types/#{type.uuid}/edit")
 
-      # "Locations / Types / Original / Edit" — the type crumb is text.
+      # "Locations / Types / Original" — no record crumb; the tab reads
+      # "Edit Original".
       assert has_element?(view, ~s(a.header-crumb[href="/admin/locations/types"]), "Types")
-      assert has_element?(view, "span.header-crumb", "Original")
-      assert has_element?(view, "#header-title", "Edit")
+      refute has_element?(view, "span.header-crumb")
+      assert has_element?(view, "#header-title", "Edit Original")
+      assert has_element?(view, "#header-heading", "Original")
       assert html =~ ~s(value="Original")
+    end
+
+    test "a blank name is headed Untitled", %{conn: conn} do
+      type = fixture_location_type(%{name: "Soon blank"})
+
+      type
+      |> Ecto.Changeset.change(name: "")
+      |> Repo.update!()
+
+      {:ok, view, _html} = live(conn, "/admin/locations/types/#{type.uuid}/edit")
+
+      assert has_element?(view, "#header-heading", "Untitled")
+      assert has_element?(view, "#header-title", "Edit Untitled")
     end
 
     test "updating name persists the change", %{conn: conn} do

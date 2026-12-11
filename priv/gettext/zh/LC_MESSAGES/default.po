@@ -41,15 +41,15 @@ msgstr "货架"
 msgid "Zone"
 msgstr "区域"
 
-#: lib/phoenix_kit_locations/web/location_form_live.ex:988
-#: lib/phoenix_kit_locations/web/location_structure_live.ex:530
-#: lib/phoenix_kit_locations/web/location_type_form_live.ex:246
+#: lib/phoenix_kit_locations/web/location_form_live.ex:997
+#: lib/phoenix_kit_locations/web/location_structure_live.ex:534
+#: lib/phoenix_kit_locations/web/location_type_form_live.ex:241
 #: lib/phoenix_kit_locations/web/locations_live.ex:511
 #, elixir-autogen, elixir-format
 msgid "Active"
 msgstr "启用"
 
-#: lib/phoenix_kit_locations/web/location_structure_live.ex:477
+#: lib/phoenix_kit_locations/web/location_structure_live.ex:481
 #, elixir-autogen, elixir-format
 msgid "Add"
 msgstr "添加"
@@ -60,23 +60,23 @@ msgid "Add child"
 msgstr "添加子空间"
 
 #: lib/phoenix_kit_locations/web/components/space_tree.ex:134
-#: lib/phoenix_kit_locations/web/location_structure_live.ex:702
+#: lib/phoenix_kit_locations/web/location_structure_live.ex:706
 #, elixir-autogen, elixir-format
 msgid "Add root space"
 msgstr "添加根空间"
 
-#: lib/phoenix_kit_locations/web/location_structure_live.ex:706
+#: lib/phoenix_kit_locations/web/location_structure_live.ex:710
 #, elixir-autogen, elixir-format
 msgid "Add space"
 msgstr "添加空间"
 
-#: lib/phoenix_kit_locations/web/location_structure_live.ex:707
+#: lib/phoenix_kit_locations/web/location_structure_live.ex:711
 #, elixir-autogen, elixir-format
 msgid "Add space under %{name}"
 msgstr "在 %{name} 下添加空间"
 
 #: lib/phoenix_kit_locations/web/components/files_card.ex:174
-#: lib/phoenix_kit_locations/web/location_form_live.ex:1010
+#: lib/phoenix_kit_locations/web/location_form_live.ex:1019
 #, elixir-autogen, elixir-format
 msgid "Cancel"
 msgstr "取消"
@@ -88,7 +88,7 @@ msgid "Change"
 msgstr "更改"
 
 #: lib/phoenix_kit_locations/web/components/space_tree.ex:300
-#: lib/phoenix_kit_locations/web/location_structure_live.ex:622
+#: lib/phoenix_kit_locations/web/location_structure_live.ex:626
 #: lib/phoenix_kit_locations/web/locations_live.ex:286
 #: lib/phoenix_kit_locations/web/locations_live.ex:297
 #: lib/phoenix_kit_locations/web/locations_live.ex:363
@@ -99,19 +99,19 @@ msgstr "更改"
 msgid "Delete"
 msgstr "删除"
 
-#: lib/phoenix_kit_locations/web/location_structure_live.ex:683
+#: lib/phoenix_kit_locations/web/location_structure_live.ex:687
 #, elixir-autogen, elixir-format
 msgid "Delete \"%{name}\"? This cannot be undone."
 msgstr "删除“%{name}”？此操作无法撤销。"
 
-#: lib/phoenix_kit_locations/web/location_structure_live.ex:619
+#: lib/phoenix_kit_locations/web/location_structure_live.ex:623
 #, elixir-autogen, elixir-format
 msgid "Delete Space"
 msgstr "删除空间"
 
-#: lib/phoenix_kit_locations/web/location_form_live.ex:732
-#: lib/phoenix_kit_locations/web/location_structure_live.ex:564
-#: lib/phoenix_kit_locations/web/location_type_form_live.ex:233
+#: lib/phoenix_kit_locations/web/location_form_live.ex:741
+#: lib/phoenix_kit_locations/web/location_structure_live.ex:568
+#: lib/phoenix_kit_locations/web/location_type_form_live.ex:228
 #: lib/phoenix_kit_locations/web/locations_live.ex:388
 #: lib/phoenix_kit_locations/web/locations_live.ex:409
 #, elixir-autogen, elixir-format
@@ -133,38 +133,38 @@ msgstr "编辑地点"
 msgid "Edit Type"
 msgstr "编辑类型"
 
-#: lib/phoenix_kit_locations/web/location_structure_live.ex:753
+#: lib/phoenix_kit_locations/web/location_structure_live.ex:757
 #, elixir-autogen, elixir-format
 msgid "Failed to delete space"
 msgstr "删除空间失败"
 
-#: lib/phoenix_kit_locations/web/location_structure_live.ex:728
+#: lib/phoenix_kit_locations/web/location_structure_live.ex:732
 #, elixir-autogen, elixir-format
 msgid "Failed to rename space"
 msgstr "重命名空间失败"
 
 #: lib/phoenix_kit_locations/web/components/space_tree.ex:244
-#: lib/phoenix_kit_locations/web/location_form_live.ex:988
-#: lib/phoenix_kit_locations/web/location_structure_live.ex:530
-#: lib/phoenix_kit_locations/web/location_type_form_live.ex:246
+#: lib/phoenix_kit_locations/web/location_form_live.ex:997
+#: lib/phoenix_kit_locations/web/location_structure_live.ex:534
+#: lib/phoenix_kit_locations/web/location_type_form_live.ex:241
 #: lib/phoenix_kit_locations/web/locations_live.ex:512
 #, elixir-autogen, elixir-format
 msgid "Inactive"
 msgstr "停用"
 
-#: lib/phoenix_kit_locations/web/location_structure_live.ex:573
+#: lib/phoenix_kit_locations/web/location_structure_live.ex:577
 #, elixir-autogen, elixir-format
 msgid "Internal notes (admin-only)"
 msgstr "内部备注（仅管理员可见）"
 
-#: lib/phoenix_kit_locations/web/location_structure_live.ex:461
-#: lib/phoenix_kit_locations/web/location_structure_live.ex:522
+#: lib/phoenix_kit_locations/web/location_structure_live.ex:465
+#: lib/phoenix_kit_locations/web/location_structure_live.ex:526
 #, elixir-autogen, elixir-format
 msgid "Kind"
 msgstr "类型"
 
-#: lib/phoenix_kit_locations/web/location_form_live.ex:98
-#: lib/phoenix_kit_locations/web/location_structure_live.ex:94
+#: lib/phoenix_kit_locations/web/location_form_live.ex:100
+#: lib/phoenix_kit_locations/web/location_structure_live.ex:96
 #: lib/phoenix_kit_locations/web/location_type_form_live.ex:56
 #: lib/phoenix_kit_locations/web/locations_live.ex:36
 #: lib/phoenix_kit_locations/web/locations_live.ex:82
@@ -183,10 +183,10 @@ msgstr "下移"
 msgid "Move up"
 msgstr "上移"
 
-#: lib/phoenix_kit_locations/web/location_form_live.ex:716
-#: lib/phoenix_kit_locations/web/location_structure_live.ex:468
-#: lib/phoenix_kit_locations/web/location_structure_live.ex:550
-#: lib/phoenix_kit_locations/web/location_type_form_live.ex:218
+#: lib/phoenix_kit_locations/web/location_form_live.ex:725
+#: lib/phoenix_kit_locations/web/location_structure_live.ex:472
+#: lib/phoenix_kit_locations/web/location_structure_live.ex:554
+#: lib/phoenix_kit_locations/web/location_type_form_live.ex:213
 #: lib/phoenix_kit_locations/web/locations_live.ex:331
 #: lib/phoenix_kit_locations/web/locations_live.ex:408
 #, elixir-autogen, elixir-format
@@ -217,12 +217,12 @@ msgstr "未找到地点"
 msgid "No spaces yet."
 msgstr "暂无空间。"
 
-#: lib/phoenix_kit_locations/web/location_structure_live.ex:589
+#: lib/phoenix_kit_locations/web/location_structure_live.ex:593
 #, elixir-autogen, elixir-format
 msgid "Photos, layouts, anything specific to this space."
 msgstr "照片、布局图以及与此空间相关的任何内容。"
 
-#: lib/phoenix_kit_locations/web/location_structure_live.ex:590
+#: lib/phoenix_kit_locations/web/location_structure_live.ex:594
 #, elixir-autogen, elixir-format
 msgid "Remove this file from the space?"
 msgstr "要从此空间中移除该文件吗？"
@@ -232,14 +232,14 @@ msgstr "要从此空间中移除该文件吗？"
 msgid "Rename"
 msgstr "重命名"
 
-#: lib/phoenix_kit_locations/web/location_structure_live.ex:603
+#: lib/phoenix_kit_locations/web/location_structure_live.ex:607
 #, elixir-autogen, elixir-format
 msgid "Save"
 msgstr "保存"
 
-#: lib/phoenix_kit_locations/web/location_form_live.ex:1017
-#: lib/phoenix_kit_locations/web/location_structure_live.ex:601
-#: lib/phoenix_kit_locations/web/location_type_form_live.ex:260
+#: lib/phoenix_kit_locations/web/location_form_live.ex:1026
+#: lib/phoenix_kit_locations/web/location_structure_live.ex:605
+#: lib/phoenix_kit_locations/web/location_type_form_live.ex:255
 #, elixir-autogen, elixir-format
 msgid "Saving..."
 msgstr "正在保存..."
@@ -249,15 +249,15 @@ msgstr "正在保存..."
 msgid "Search locations…"
 msgstr "搜索地点…"
 
-#: lib/phoenix_kit_locations/web/location_structure_live.ex:588
+#: lib/phoenix_kit_locations/web/location_structure_live.ex:592
 #, elixir-autogen, elixir-format
 msgid "Shown for this space."
 msgstr "为此空间显示。"
 
-#: lib/phoenix_kit_locations/web/location_form_live.ex:967
-#: lib/phoenix_kit_locations/web/location_form_live.ex:987
-#: lib/phoenix_kit_locations/web/location_structure_live.ex:529
-#: lib/phoenix_kit_locations/web/location_type_form_live.ex:245
+#: lib/phoenix_kit_locations/web/location_form_live.ex:976
+#: lib/phoenix_kit_locations/web/location_form_live.ex:996
+#: lib/phoenix_kit_locations/web/location_structure_live.ex:533
+#: lib/phoenix_kit_locations/web/location_type_form_live.ex:240
 #: lib/phoenix_kit_locations/web/locations_live.ex:333
 #: lib/phoenix_kit_locations/web/locations_live.ex:389
 #: lib/phoenix_kit_locations/web/locations_live.ex:410
@@ -267,14 +267,14 @@ msgid "Status"
 msgstr "状态"
 
 #: lib/phoenix_kit_locations/web/components/location_tabs.ex:61
-#: lib/phoenix_kit_locations/web/location_structure_live.ex:93
+#: lib/phoenix_kit_locations/web/location_structure_live.ex:95
 #: lib/phoenix_kit_locations/web/locations_live.ex:361
 #: lib/phoenix_kit_locations/web/locations_live.ex:373
 #, elixir-format
 msgid "Structure"
 msgstr "结构"
 
-#: lib/phoenix_kit_locations/web/location_type_form_live.ex:87
+#: lib/phoenix_kit_locations/web/location_type_form_live.ex:58
 #: lib/phoenix_kit_locations/web/locations_live.ex:91
 #: lib/phoenix_kit_locations/web/locations_live.ex:496
 #, elixir-format
@@ -344,8 +344,6 @@ msgstr "无法加载所选图片。"
 msgid "Upload failed: no target file area selected."
 msgstr "上传失败：未选择目标文件区域。"
 
-#: lib/phoenix_kit_locations/web/location_form_live.ex:191
-#: lib/phoenix_kit_locations/web/location_type_form_live.ex:83
 #: lib/phoenix_kit_locations/web/locations_live.ex:360
 #: lib/phoenix_kit_locations/web/locations_live.ex:372
 #: lib/phoenix_kit_locations/web/locations_live.ex:432
@@ -354,12 +352,12 @@ msgstr "上传失败：未选择目标文件区域。"
 msgid "Edit"
 msgstr "编辑"
 
-#: lib/phoenix_kit_locations/web/location_form_live.ex:190
+#: lib/phoenix_kit_locations/web/location_form_live.ex:194
 #, elixir-autogen, elixir-format
 msgid "New location"
 msgstr "新建地点"
 
-#: lib/phoenix_kit_locations/web/location_type_form_live.ex:82
+#: lib/phoenix_kit_locations/web/location_type_form_live.ex:83
 #, elixir-autogen, elixir-format
 msgid "New type"
 msgstr "新建类型"
@@ -369,12 +367,12 @@ msgstr "新建类型"
 msgid " or drag & drop"
 msgstr "或拖放到此处"
 
-#: lib/phoenix_kit_locations/web/location_form_live.ex:878
+#: lib/phoenix_kit_locations/web/location_form_live.ex:887
 #, elixir-autogen, elixir-format
 msgid "+1 234 567 890"
 msgstr "+86 10 1234 5678"
 
-#: lib/phoenix_kit_locations/web/location_form_live.ex:1143
+#: lib/phoenix_kit_locations/web/location_form_live.ex:1152
 #, elixir-autogen, elixir-format
 msgid "24/7 Security"
 msgstr "24 小时安保"
@@ -390,27 +388,27 @@ msgstr "操作"
 msgid "Add location UUIDs (comma-separated) in the project's Modules & features panel."
 msgstr "在项目的“模块与功能”面板中添加地点 UUID（以逗号分隔）。"
 
-#: lib/phoenix_kit_locations/web/location_structure_live.ex:478
+#: lib/phoenix_kit_locations/web/location_structure_live.ex:482
 #, elixir-autogen, elixir-format
 msgid "Adding..."
 msgstr "正在添加..."
 
-#: lib/phoenix_kit_locations/web/location_form_live.ex:768
+#: lib/phoenix_kit_locations/web/location_form_live.ex:777
 #, elixir-autogen, elixir-format
 msgid "Address"
 msgstr "地址"
 
-#: lib/phoenix_kit_locations/web/location_form_live.ex:778
+#: lib/phoenix_kit_locations/web/location_form_live.ex:787
 #, elixir-autogen, elixir-format
 msgid "Address Line 1"
 msgstr "地址行 1"
 
-#: lib/phoenix_kit_locations/web/location_form_live.ex:785
+#: lib/phoenix_kit_locations/web/location_form_live.ex:794
 #, elixir-autogen, elixir-format
 msgid "Address Line 2"
 msgstr "地址行 2"
 
-#: lib/phoenix_kit_locations/web/location_form_live.ex:1140
+#: lib/phoenix_kit_locations/web/location_form_live.ex:1149
 #, elixir-autogen, elixir-format
 msgid "Air Conditioning"
 msgstr "空调"
@@ -420,7 +418,7 @@ msgstr "空调"
 msgid "An unexpected error occurred."
 msgstr "发生意外错误。"
 
-#: lib/phoenix_kit_locations/web/location_form_live.ex:786
+#: lib/phoenix_kit_locations/web/location_form_live.ex:795
 #, elixir-autogen, elixir-format
 msgid "Apartment, suite, unit, building, floor"
 msgstr "公寓、套房、单元、楼栋、楼层"
@@ -430,17 +428,17 @@ msgstr "公寓、套房、单元、楼栋、楼层"
 msgid "Attached Files"
 msgstr "附件"
 
-#: lib/phoenix_kit_locations/web/location_type_form_live.ex:235
+#: lib/phoenix_kit_locations/web/location_type_form_live.ex:230
 #, elixir-autogen, elixir-format
 msgid "Brief description of this location type..."
 msgstr "简要描述此地点类型..."
 
-#: lib/phoenix_kit_locations/web/location_form_live.ex:734
+#: lib/phoenix_kit_locations/web/location_form_live.ex:743
 #, elixir-autogen, elixir-format
 msgid "Brief description of this location..."
 msgstr "简要描述此地点..."
 
-#: lib/phoenix_kit_locations/web/location_form_live.ex:1144
+#: lib/phoenix_kit_locations/web/location_form_live.ex:1153
 #, elixir-autogen, elixir-format
 msgid "CCTV"
 msgstr "闭路电视监控"
@@ -450,13 +448,13 @@ msgstr "闭路电视监控"
 msgid "Cannot make a space its own ancestor."
 msgstr "空间不能成为自身的上级。"
 
-#: lib/phoenix_kit_locations/web/location_form_live.ex:812
-#: lib/phoenix_kit_locations/web/location_form_live.ex:820
+#: lib/phoenix_kit_locations/web/location_form_live.ex:821
+#: lib/phoenix_kit_locations/web/location_form_live.ex:829
 #, elixir-autogen, elixir-format
 msgid "City"
 msgstr "城市"
 
-#: lib/phoenix_kit_locations/web/location_form_live.ex:914
+#: lib/phoenix_kit_locations/web/location_form_live.ex:923
 #, elixir-autogen, elixir-format
 msgid "Click to toggle. A location can have multiple types."
 msgstr "点击切换。一个地点可以有多个类型。"
@@ -466,28 +464,28 @@ msgstr "点击切换。一个地点可以有多个类型。"
 msgid "Click to upload"
 msgstr "点击上传"
 
-#: lib/phoenix_kit_locations/web/location_form_live.ex:871
+#: lib/phoenix_kit_locations/web/location_form_live.ex:880
 #, elixir-autogen, elixir-format
 msgid "Contact"
 msgstr "联系方式"
 
-#: lib/phoenix_kit_locations/web/location_form_live.ex:762
+#: lib/phoenix_kit_locations/web/location_form_live.ex:771
 #, elixir-autogen, elixir-format
 msgid "Country"
 msgstr "国家/地区"
 
-#: lib/phoenix_kit_locations/web/location_form_live.ex:1022
+#: lib/phoenix_kit_locations/web/location_form_live.ex:1031
 #, elixir-autogen, elixir-format
 msgid "Create Location"
 msgstr "创建地点"
 
-#: lib/phoenix_kit_locations/web/location_type_form_live.ex:259
+#: lib/phoenix_kit_locations/web/location_type_form_live.ex:254
 #, elixir-autogen, elixir-format
 msgid "Create Type"
 msgstr "创建类型"
 
-#: lib/phoenix_kit_locations/web/location_form_live.ex:1017
-#: lib/phoenix_kit_locations/web/location_type_form_live.ex:260
+#: lib/phoenix_kit_locations/web/location_form_live.ex:1026
+#: lib/phoenix_kit_locations/web/location_type_form_live.ex:255
 #, elixir-autogen, elixir-format
 msgid "Creating..."
 msgstr "正在创建..."
@@ -507,12 +505,12 @@ msgstr "删除地点类型"
 msgid "Download"
 msgstr "下载"
 
-#: lib/phoenix_kit_locations/web/location_form_live.ex:1136
+#: lib/phoenix_kit_locations/web/location_form_live.ex:1145
 #, elixir-autogen, elixir-format
 msgid "Elevator"
 msgstr "电梯"
 
-#: lib/phoenix_kit_locations/web/location_form_live.ex:883
+#: lib/phoenix_kit_locations/web/location_form_live.ex:892
 #, elixir-autogen, elixir-format
 msgid "Email"
 msgstr "电子邮件"
@@ -542,7 +540,7 @@ msgstr "加载地点失败。"
 msgid "Featured Image"
 msgstr "封面图片"
 
-#: lib/phoenix_kit_locations/web/location_form_live.ex:894
+#: lib/phoenix_kit_locations/web/location_form_live.ex:903
 #, elixir-autogen, elixir-format
 msgid "Features & Amenities"
 msgstr "设施与服务"
@@ -553,22 +551,22 @@ msgid "Find them in Locations"
 msgstr "可在“地点”中找到"
 
 #: lib/phoenix_kit_locations/web/components/files_card.ex:39
-#: lib/phoenix_kit_locations/web/location_form_live.ex:953
+#: lib/phoenix_kit_locations/web/location_form_live.ex:962
 #, elixir-autogen, elixir-format
 msgid "Floor plans, brochures, certificates. Any file type is accepted."
 msgstr "平面图、宣传册、证书等。接受任何文件类型。"
 
-#: lib/phoenix_kit_locations/web/location_type_form_live.ex:250
+#: lib/phoenix_kit_locations/web/location_type_form_live.ex:245
 #, elixir-autogen, elixir-format
 msgid "Inactive types won't appear in the location type selection."
 msgstr "停用的类型不会出现在地点类型选择中。"
 
-#: lib/phoenix_kit_locations/web/location_form_live.ex:967
+#: lib/phoenix_kit_locations/web/location_form_live.ex:976
 #, elixir-autogen, elixir-format
 msgid "Internal"
 msgstr "内部"
 
-#: lib/phoenix_kit_locations/web/location_form_live.ex:979
+#: lib/phoenix_kit_locations/web/location_form_live.ex:988
 #, elixir-autogen, elixir-format
 msgid "Internal Notes"
 msgstr "内部备注"
@@ -579,7 +577,7 @@ msgstr "内部备注"
 msgid "Load more"
 msgstr "加载更多"
 
-#: lib/phoenix_kit_locations/web/location_form_live.ex:1139
+#: lib/phoenix_kit_locations/web/location_form_live.ex:1148
 #, elixir-autogen, elixir-format
 msgid "Loading Dock"
 msgstr "装卸平台"
@@ -590,12 +588,12 @@ msgstr "装卸平台"
 msgid "Loading…"
 msgstr "加载中…"
 
-#: lib/phoenix_kit_locations/web/location_form_live.ex:912
+#: lib/phoenix_kit_locations/web/location_form_live.ex:921
 #, elixir-autogen, elixir-format
 msgid "Location Types"
 msgstr "地点类型"
 
-#: lib/phoenix_kit_locations/web/location_form_live.ex:546
+#: lib/phoenix_kit_locations/web/location_form_live.ex:555
 #, elixir-autogen, elixir-format
 msgid "Location created."
 msgstr "地点已创建。"
@@ -610,7 +608,7 @@ msgstr "地点已删除。"
 msgid "Location not found."
 msgstr "未找到地点。"
 
-#: lib/phoenix_kit_locations/web/location_type_form_live.ex:155
+#: lib/phoenix_kit_locations/web/location_type_form_live.ex:150
 #, elixir-autogen, elixir-format
 msgid "Location type created."
 msgstr "地点类型已创建。"
@@ -625,12 +623,12 @@ msgstr "地点类型已删除。"
 msgid "Location type not found."
 msgstr "未找到地点类型。"
 
-#: lib/phoenix_kit_locations/web/location_type_form_live.ex:168
+#: lib/phoenix_kit_locations/web/location_type_form_live.ex:163
 #, elixir-autogen, elixir-format
 msgid "Location type updated."
 msgstr "地点类型已更新。"
 
-#: lib/phoenix_kit_locations/web/location_form_live.ex:572
+#: lib/phoenix_kit_locations/web/location_form_live.ex:581
 #, elixir-autogen, elixir-format
 msgid "Location updated."
 msgstr "地点已更新。"
@@ -665,7 +663,7 @@ msgstr "暂无地点。"
 msgid "No sites linked to this project yet."
 msgstr "此项目尚未关联任何地点。"
 
-#: lib/phoenix_kit_locations/web/location_form_live.ex:981
+#: lib/phoenix_kit_locations/web/location_form_live.ex:990
 #, elixir-autogen, elixir-format
 msgid "Notes only visible to admins..."
 msgstr "仅管理员可见的备注..."
@@ -680,12 +678,12 @@ msgstr "打开地点"
 msgid "Open original"
 msgstr "打开原图"
 
-#: lib/phoenix_kit_locations/web/location_form_live.ex:1137
+#: lib/phoenix_kit_locations/web/location_form_live.ex:1146
 #, elixir-autogen, elixir-format
 msgid "Parking"
 msgstr "停车场"
 
-#: lib/phoenix_kit_locations/web/location_form_live.ex:877
+#: lib/phoenix_kit_locations/web/location_form_live.ex:886
 #, elixir-autogen, elixir-format
 msgid "Phone"
 msgstr "电话"
@@ -695,12 +693,12 @@ msgstr "电话"
 msgid "Postal Code"
 msgstr "邮政编码"
 
-#: lib/phoenix_kit_locations/web/location_form_live.ex:747
+#: lib/phoenix_kit_locations/web/location_form_live.ex:756
 #, elixir-autogen, elixir-format
 msgid "Public Notes"
 msgstr "公开备注"
 
-#: lib/phoenix_kit_locations/web/location_form_live.ex:1138
+#: lib/phoenix_kit_locations/web/location_form_live.ex:1147
 #, elixir-autogen, elixir-format
 msgid "Public Transport Nearby"
 msgstr "附近有公共交通"
@@ -711,7 +709,7 @@ msgstr "附近有公共交通"
 msgid "Remove"
 msgstr "移除"
 
-#: lib/phoenix_kit_locations/web/location_form_live.ex:956
+#: lib/phoenix_kit_locations/web/location_form_live.ex:965
 #, elixir-autogen, elixir-format
 msgid "Remove this file from the location? If it's not attached to any other resource, it will be moved to trash (admins can restore)."
 msgstr "要从此地点移除该文件吗？如果它未附加到其他任何资源，将被移至回收站（管理员可以恢复）。"
@@ -727,13 +725,13 @@ msgstr "要移除该文件吗？如果它未附加到其他任何资源，将被
 msgid "Removing..."
 msgstr "正在移除..."
 
-#: lib/phoenix_kit_locations/web/location_form_live.ex:1142
+#: lib/phoenix_kit_locations/web/location_form_live.ex:1151
 #, elixir-autogen, elixir-format
 msgid "Restrooms"
 msgstr "卫生间"
 
-#: lib/phoenix_kit_locations/web/location_form_live.ex:1023
-#: lib/phoenix_kit_locations/web/location_type_form_live.ex:259
+#: lib/phoenix_kit_locations/web/location_form_live.ex:1032
+#: lib/phoenix_kit_locations/web/location_type_form_live.ex:254
 #, elixir-autogen, elixir-format
 msgid "Save Changes"
 msgstr "保存更改"
@@ -764,7 +762,7 @@ msgstr "设置封面图片"
 msgid "Shown alongside this item in listings."
 msgstr "在列表中与此项一同显示。"
 
-#: lib/phoenix_kit_locations/web/location_form_live.ex:395
+#: lib/phoenix_kit_locations/web/location_form_live.ex:404
 #, elixir-autogen, elixir-format
 msgid "Similar address found at: %{names}"
 msgstr "发现相似地址：%{names}"
@@ -775,12 +773,12 @@ msgid "Space not found."
 msgstr "未找到空间。"
 
 #: lib/phoenix_kit_locations/geo.ex:378
-#: lib/phoenix_kit_locations/web/location_form_live.ex:222
+#: lib/phoenix_kit_locations/web/location_form_live.ex:231
 #, elixir-autogen, elixir-format
 msgid "State / Region"
 msgstr "州 / 地区"
 
-#: lib/phoenix_kit_locations/web/location_form_live.ex:779
+#: lib/phoenix_kit_locations/web/location_form_live.ex:788
 #, elixir-autogen, elixir-format
 msgid "Street address, P.O. box"
 msgstr "街道地址、邮政信箱"
@@ -800,7 +798,7 @@ msgstr "所选的上级空间已不存在。"
 msgid "The configured locations no longer exist."
 msgstr "已配置的地点已不存在。"
 
-#: lib/phoenix_kit_locations/web/location_form_live.ex:973
+#: lib/phoenix_kit_locations/web/location_form_live.ex:982
 #, elixir-autogen, elixir-format
 msgid "This information is only visible to administrators."
 msgstr "此信息仅对管理员可见。"
@@ -820,22 +818,22 @@ msgstr "此地点将被永久删除。此操作无法撤销。"
 msgid "Unexpected error: %{reason}"
 msgstr "意外错误：%{reason}"
 
-#: lib/phoenix_kit_locations/web/location_form_live.ex:1021
+#: lib/phoenix_kit_locations/web/location_form_live.ex:1030
 #, elixir-autogen, elixir-format
 msgid "Waiting for uploads..."
 msgstr "正在等待上传完成..."
 
-#: lib/phoenix_kit_locations/web/location_form_live.ex:889
+#: lib/phoenix_kit_locations/web/location_form_live.ex:898
 #, elixir-autogen, elixir-format
 msgid "Website"
 msgstr "网站"
 
-#: lib/phoenix_kit_locations/web/location_form_live.ex:1135
+#: lib/phoenix_kit_locations/web/location_form_live.ex:1144
 #, elixir-autogen, elixir-format
 msgid "Wheelchair Accessible"
 msgstr "轮椅可通行"
 
-#: lib/phoenix_kit_locations/web/location_form_live.ex:1141
+#: lib/phoenix_kit_locations/web/location_form_live.ex:1150
 #, elixir-autogen, elixir-format
 msgid "Wi-Fi"
 msgstr "Wi-Fi"
@@ -845,22 +843,22 @@ msgstr "Wi-Fi"
 msgid "You don't have permission to do that."
 msgstr "您无权执行此操作。"
 
-#: lib/phoenix_kit_locations/web/location_form_live.ex:750
+#: lib/phoenix_kit_locations/web/location_form_live.ex:759
 #, elixir-autogen, elixir-format
 msgid "e.g., Bell is broken — knock loudly, entrance from side street..."
 msgstr "例如：门铃坏了，请用力敲门，入口在侧街..."
 
-#: lib/phoenix_kit_locations/web/location_form_live.ex:717
+#: lib/phoenix_kit_locations/web/location_form_live.ex:726
 #, elixir-autogen, elixir-format
 msgid "e.g., Main Office, Downtown Showroom"
 msgstr "例如：总部办公室、市中心展厅"
 
-#: lib/phoenix_kit_locations/web/location_type_form_live.ex:219
+#: lib/phoenix_kit_locations/web/location_type_form_live.ex:214
 #, elixir-autogen, elixir-format
 msgid "e.g., Showroom, Storage, Office"
 msgstr "例如：展厅、仓库、办公室"
 
-#: lib/phoenix_kit_locations/web/location_form_live.ex:890
+#: lib/phoenix_kit_locations/web/location_form_live.ex:899
 #, elixir-autogen, elixir-format
 msgid "https://..."
 msgstr "https://..."
@@ -870,7 +868,7 @@ msgstr "https://..."
 msgid "its parent floor was not saved (it might need a name)"
 msgstr "其所属楼层未保存（可能需要填写名称）"
 
-#: lib/phoenix_kit_locations/web/location_form_live.ex:884
+#: lib/phoenix_kit_locations/web/location_form_live.ex:893
 #, elixir-autogen, elixir-format
 msgid "location@example.com"
 msgstr "location@example.com"
@@ -981,13 +979,13 @@ msgstr "省 / 地区"
 msgid "Region"
 msgstr "地区"
 
-#: lib/phoenix_kit_locations/web/location_form_live.ex:763
+#: lib/phoenix_kit_locations/web/location_form_live.ex:772
 #, elixir-autogen, elixir-format
 msgid "Select a country"
 msgstr "选择国家/地区"
 
-#: lib/phoenix_kit_locations/web/location_form_live.ex:798
-#: lib/phoenix_kit_locations/web/location_form_live.ex:813
+#: lib/phoenix_kit_locations/web/location_form_live.ex:807
+#: lib/phoenix_kit_locations/web/location_form_live.ex:822
 #, elixir-autogen, elixir-format
 msgid "Select…"
 msgstr "请选择…"
@@ -1007,7 +1005,7 @@ msgstr "省"
 msgid "ZIP Code"
 msgstr "邮政编码（ZIP）"
 
-#: lib/phoenix_kit_locations/web/location_structure_live.ex:688
+#: lib/phoenix_kit_locations/web/location_structure_live.ex:692
 #, elixir-autogen, elixir-format
 msgid "Delete \"%{name}\" and its %{count} descendant? This cannot be undone."
 msgid_plural "Delete \"%{name}\" and its %{count} descendants? This cannot be undone."
@@ -1027,7 +1025,7 @@ msgstr "基本信息"
 msgid "Settings"
 msgstr "设置"
 
-#: lib/phoenix_kit_locations/web/location_form_live.ex:998
+#: lib/phoenix_kit_locations/web/location_form_live.ex:1007
 #, elixir-autogen
 msgid "Photos"
 msgstr "照片"
@@ -1052,37 +1050,37 @@ msgstr "按名称或邮箱搜索用户和组织…"
 msgid "User"
 msgstr "用户"
 
-#: lib/phoenix_kit_locations/web/location_structure_live.ex:206
+#: lib/phoenix_kit_locations/web/location_structure_live.ex:210
 #, elixir-autogen, elixir-format
 msgid "Space saved."
 msgstr "空间已保存。"
 
-#: lib/phoenix_kit_locations/web/location_form_live.ex:1151
+#: lib/phoenix_kit_locations/web/location_form_live.ex:1160
 #, elixir-autogen, elixir-format
 msgid "Decimal degrees (WGS 84), for maps and distance search. Optional."
 msgstr "十进制度数（WGS 84），用于地图和距离搜索。可选。"
 
-#: lib/phoenix_kit_locations/web/location_form_live.ex:1149
+#: lib/phoenix_kit_locations/web/location_form_live.ex:1158
 #, elixir-autogen, elixir-format
 msgid "Decimal degrees. Leave blank to look them up from the address after saving."
 msgstr "十进制度数。留空则在保存后根据地址查询。"
 
-#: lib/phoenix_kit_locations/web/location_form_live.ex:854
+#: lib/phoenix_kit_locations/web/location_form_live.ex:863
 #, elixir-autogen, elixir-format
 msgid "Latitude"
 msgstr "纬度"
 
-#: lib/phoenix_kit_locations/web/location_form_live.ex:863
+#: lib/phoenix_kit_locations/web/location_form_live.ex:872
 #, elixir-autogen, elixir-format
 msgid "Longitude"
 msgstr "经度"
 
-#: lib/phoenix_kit_locations/web/location_form_live.ex:864
+#: lib/phoenix_kit_locations/web/location_form_live.ex:873
 #, elixir-autogen, elixir-format
 msgid "e.g. 24.7536"
 msgstr "例如 24.7536"
 
-#: lib/phoenix_kit_locations/web/location_form_live.ex:855
+#: lib/phoenix_kit_locations/web/location_form_live.ex:864
 #, elixir-autogen, elixir-format
 msgid "e.g. 59.437"
 msgstr "例如 59.437"
@@ -1103,22 +1101,34 @@ msgstr "必须介于 -180 和 180 之间"
 msgid "must be between -90 and 90"
 msgstr "必须介于 -90 和 90 之间"
 
-#: lib/phoenix_kit_locations/web/location_form_live.ex:831
+#: lib/phoenix_kit_locations/web/location_form_live.ex:840
 #, elixir-autogen, elixir-format
 msgid "Choose from list"
 msgstr "从列表中选择"
 
-#: lib/phoenix_kit_locations/web/location_form_live.ex:832
+#: lib/phoenix_kit_locations/web/location_form_live.ex:841
 #, elixir-autogen, elixir-format
 msgid "Enter a custom city"
 msgstr "输入自定义城市"
 
-#: lib/phoenix_kit_locations/web/location_form_live.ex:821
+#: lib/phoenix_kit_locations/web/location_form_live.ex:830
 #, elixir-autogen, elixir-format
 msgid "Enter city name"
 msgstr "输入城市名称"
 
-#: lib/phoenix_kit_locations/web/location_form_live.ex:229
+#: lib/phoenix_kit_locations/web/location_form_live.ex:238
 #, elixir-autogen, elixir-format
 msgid "Other (enter custom)…"
 msgstr "其他（手动输入）…"
+
+#: lib/phoenix_kit_locations/web/location_form_live.ex:202
+#: lib/phoenix_kit_locations/web/location_type_form_live.ex:89
+#, elixir-autogen, elixir-format
+msgid "Edit %{name}"
+msgstr "编辑 %{name}"
+
+#: lib/phoenix_kit_locations/web/location_form_live.ex:201
+#: lib/phoenix_kit_locations/web/location_type_form_live.ex:88
+#, elixir-autogen, elixir-format
+msgid "Untitled"
+msgstr "未命名"

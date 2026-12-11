@@ -43,6 +43,7 @@ defmodule PhoenixKitLocations.Web.LocationStructureLive do
   import PhoenixKitLocations.Web.Components.LocationTabs, only: [location_tabs: 1]
   import PhoenixKitLocations.Web.Components.SpaceTree, only: [space_tree: 1]
 
+  alias PhoenixKit.Utils.Multilang
   alias PhoenixKitLocations.Attachments
   alias PhoenixKitLocations.Errors
   alias PhoenixKitLocations.Paths
@@ -89,11 +90,14 @@ defmodule PhoenixKitLocations.Web.LocationStructureLive do
            new_space_form: nil,
            confirm_delete: nil,
            # "Locations / <name> / Structure" in the admin header; the
-           # location crumb is text, like on its edit page.
+           # location crumb is text (the list is the record's only page) and
+           # names it in the viewing language, like its edit page's heading.
            page_title: gettext("Structure"),
            page_section: gettext("Locations"),
            page_section_path: Paths.index(),
-           page_crumbs: [%{label: location.name}]
+           page_crumbs: [
+             %{label: Spaces.translated_name(location, Multilang.current_locale())}
+           ]
          )
          |> mount_multilang()
          |> Attachments.init()

@@ -107,6 +107,31 @@ defmodule PhoenixKitLocations.Web.MultilangDataTest do
     assert has_element?(listing, "#locations-list img[src*='#{second.uuid}/thumbnail']")
   end
 
+  test "the edit heading and the Structure crumb name the location in the viewing language",
+       ctx do
+    enable_french()
+
+    location =
+      put_data(fixture_location(%{name: "Main Office"}), translated("Main Office", "Bureau"))
+
+    french = with_request_locale(ctx.conn, "fr-FR")
+
+    # The list row that leads here reads "Bureau", and so does the name field.
+    {:ok, edit, _} = live(french, PhoenixKitLocations.Paths.location_edit(location.uuid))
+    assert has_element?(edit, "#header-heading", "Bureau")
+    assert has_element?(edit, "#header-title", "Edit Bureau")
+
+    {:ok, structure, _} =
+      live(french, PhoenixKitLocations.Paths.location_structure(location.uuid))
+
+    assert has_element?(structure, "span.header-crumb", "Bureau")
+
+    # The main language keeps the column.
+    {:ok, main, _} = live(ctx.conn, PhoenixKitLocations.Paths.location_edit(location.uuid))
+    assert has_element?(main, "#header-heading", "Main Office")
+    assert has_element?(main, "#header-title", "Edit Main Office")
+  end
+
   defp enable_french do
     {:ok, _} = Languages.enable_system()
     {:ok, _} = Languages.add_language("fr-FR")

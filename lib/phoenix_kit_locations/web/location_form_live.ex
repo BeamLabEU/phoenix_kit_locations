@@ -37,6 +37,7 @@ defmodule PhoenixKitLocations.Web.LocationFormLive do
     only: [owner_picker_card: 1, owner_picker_rows: 1, owner_info: 1, unknown_owner: 1]
 
   alias PhoenixKit.Users.Auth
+  alias PhoenixKit.Utils.Multilang
   alias PhoenixKitLocations.Attachments
   alias PhoenixKitLocations.Errors
   alias PhoenixKitLocations.Geo
@@ -44,6 +45,7 @@ defmodule PhoenixKitLocations.Web.LocationFormLive do
   alias PhoenixKitLocations.Paths
   alias PhoenixKitLocations.Policy
   alias PhoenixKitLocations.Schemas.Location
+  alias PhoenixKitLocations.Spaces
   alias PhoenixKitLocations.TranslatedData
   alias PhoenixKitWeb.Actor
   alias PhoenixKitWeb.Components.MediaGallery
@@ -93,11 +95,11 @@ defmodule PhoenixKitLocations.Web.LocationFormLive do
 
         {:ok,
          socket
+         |> assign(header_titles(action, location))
          |> assign(
-           page_title: page_title(action),
            page_section: gettext("Locations"),
            page_section_path: Paths.index(),
-           page_crumbs: page_crumbs(action, location),
+           page_crumbs: [],
            mode: mode,
            action: action,
            form_tab: initial_tab(params),
@@ -184,14 +186,21 @@ defmodule PhoenixKitLocations.Web.LocationFormLive do
   end
 
   # Rendered by the PhoenixKit admin header as "Locations / New location" or
-  # "Locations / <name> / Edit"; the page body has no header of its own. The
-  # location crumb is text: the list is the record's only page (the Structure
-  # tab is a sibling of this one, not the record's page).
-  defp page_title(:new), do: gettext("New location")
-  defp page_title(:edit), do: gettext("Edit")
+  # "Locations / <name>" (tab: "Edit <name>"); the page body has no header of
+  # its own. The name is not a link: the list is the record's only page (the
+  # Structure tab is a sibling of this one, not the record's page). It is the
+  # name in the viewing language, as the list row that led here showed it and
+  # as the name field opens on it.
+  defp header_titles(:new, _location), do: [page_title: gettext("New location")]
 
-  defp page_crumbs(:new, _location), do: []
-  defp page_crumbs(:edit, location), do: [%{label: location.name}]
+  defp header_titles(:edit, location),
+    do: edit_titles(Spaces.translated_name(location, Multilang.current_locale()))
+
+  # An edit page's header shows the record's name, its tab "Edit <name>".
+  defp edit_titles(name) do
+    name = if is_binary(name) and String.trim(name) != "", do: name, else: gettext("Untitled")
+    [page_title: gettext("Edit %{name}", name: name), page_heading: name]
+  end
 
   # Keeps the `:changeset` assign (for `<.translatable_field>`) and `:form`
   # (for core `<.input>` / `<.select>` / `<.textarea>` which want a

@@ -41,15 +41,15 @@ msgstr "Riiul"
 msgid "Zone"
 msgstr "Tsoon"
 
-#: lib/phoenix_kit_locations/web/location_form_live.ex:988
-#: lib/phoenix_kit_locations/web/location_structure_live.ex:530
-#: lib/phoenix_kit_locations/web/location_type_form_live.ex:246
+#: lib/phoenix_kit_locations/web/location_form_live.ex:997
+#: lib/phoenix_kit_locations/web/location_structure_live.ex:534
+#: lib/phoenix_kit_locations/web/location_type_form_live.ex:241
 #: lib/phoenix_kit_locations/web/locations_live.ex:511
 #, elixir-autogen, elixir-format
 msgid "Active"
 msgstr "Aktiivne"
 
-#: lib/phoenix_kit_locations/web/location_structure_live.ex:477
+#: lib/phoenix_kit_locations/web/location_structure_live.ex:481
 #, elixir-autogen, elixir-format
 msgid "Add"
 msgstr "Lisa"
@@ -60,23 +60,23 @@ msgid "Add child"
 msgstr "Lisa alamelement"
 
 #: lib/phoenix_kit_locations/web/components/space_tree.ex:134
-#: lib/phoenix_kit_locations/web/location_structure_live.ex:702
+#: lib/phoenix_kit_locations/web/location_structure_live.ex:706
 #, elixir-autogen, elixir-format
 msgid "Add root space"
 msgstr "Lisa juurkoht"
 
-#: lib/phoenix_kit_locations/web/location_structure_live.ex:706
+#: lib/phoenix_kit_locations/web/location_structure_live.ex:710
 #, elixir-autogen, elixir-format
 msgid "Add space"
 msgstr "Lisa koht"
 
-#: lib/phoenix_kit_locations/web/location_structure_live.ex:707
+#: lib/phoenix_kit_locations/web/location_structure_live.ex:711
 #, elixir-autogen, elixir-format
 msgid "Add space under %{name}"
 msgstr "Lisa alamkoht: %{name}"
 
 #: lib/phoenix_kit_locations/web/components/files_card.ex:174
-#: lib/phoenix_kit_locations/web/location_form_live.ex:1010
+#: lib/phoenix_kit_locations/web/location_form_live.ex:1019
 #, elixir-autogen, elixir-format
 msgid "Cancel"
 msgstr "Tühista"
@@ -88,7 +88,7 @@ msgid "Change"
 msgstr "Muuda"
 
 #: lib/phoenix_kit_locations/web/components/space_tree.ex:300
-#: lib/phoenix_kit_locations/web/location_structure_live.ex:622
+#: lib/phoenix_kit_locations/web/location_structure_live.ex:626
 #: lib/phoenix_kit_locations/web/locations_live.ex:286
 #: lib/phoenix_kit_locations/web/locations_live.ex:297
 #: lib/phoenix_kit_locations/web/locations_live.ex:363
@@ -99,19 +99,19 @@ msgstr "Muuda"
 msgid "Delete"
 msgstr "Kustuta"
 
-#: lib/phoenix_kit_locations/web/location_structure_live.ex:683
+#: lib/phoenix_kit_locations/web/location_structure_live.ex:687
 #, elixir-autogen, elixir-format
 msgid "Delete \"%{name}\"? This cannot be undone."
 msgstr "Kustutada «%{name}»? Seda ei saa tagasi võtta."
 
-#: lib/phoenix_kit_locations/web/location_structure_live.ex:619
+#: lib/phoenix_kit_locations/web/location_structure_live.ex:623
 #, elixir-autogen, elixir-format
 msgid "Delete Space"
 msgstr "Kustuta koht"
 
-#: lib/phoenix_kit_locations/web/location_form_live.ex:732
-#: lib/phoenix_kit_locations/web/location_structure_live.ex:564
-#: lib/phoenix_kit_locations/web/location_type_form_live.ex:233
+#: lib/phoenix_kit_locations/web/location_form_live.ex:741
+#: lib/phoenix_kit_locations/web/location_structure_live.ex:568
+#: lib/phoenix_kit_locations/web/location_type_form_live.ex:228
 #: lib/phoenix_kit_locations/web/locations_live.ex:388
 #: lib/phoenix_kit_locations/web/locations_live.ex:409
 #, elixir-autogen, elixir-format
@@ -133,38 +133,38 @@ msgstr "Muuda asukohta"
 msgid "Edit Type"
 msgstr "Muuda tüüpi"
 
-#: lib/phoenix_kit_locations/web/location_structure_live.ex:753
+#: lib/phoenix_kit_locations/web/location_structure_live.ex:757
 #, elixir-autogen, elixir-format
 msgid "Failed to delete space"
 msgstr "Koha kustutamine ebaõnnestus"
 
-#: lib/phoenix_kit_locations/web/location_structure_live.ex:728
+#: lib/phoenix_kit_locations/web/location_structure_live.ex:732
 #, elixir-autogen, elixir-format
 msgid "Failed to rename space"
 msgstr "Koha ümbernimetamine ebaõnnestus"
 
 #: lib/phoenix_kit_locations/web/components/space_tree.ex:244
-#: lib/phoenix_kit_locations/web/location_form_live.ex:988
-#: lib/phoenix_kit_locations/web/location_structure_live.ex:530
-#: lib/phoenix_kit_locations/web/location_type_form_live.ex:246
+#: lib/phoenix_kit_locations/web/location_form_live.ex:997
+#: lib/phoenix_kit_locations/web/location_structure_live.ex:534
+#: lib/phoenix_kit_locations/web/location_type_form_live.ex:241
 #: lib/phoenix_kit_locations/web/locations_live.ex:512
 #, elixir-autogen, elixir-format
 msgid "Inactive"
 msgstr "Mitteaktiivne"
 
-#: lib/phoenix_kit_locations/web/location_structure_live.ex:573
+#: lib/phoenix_kit_locations/web/location_structure_live.ex:577
 #, elixir-autogen, elixir-format
 msgid "Internal notes (admin-only)"
 msgstr "Sisemärkmed (ainult administraatoritele)"
 
-#: lib/phoenix_kit_locations/web/location_structure_live.ex:461
-#: lib/phoenix_kit_locations/web/location_structure_live.ex:522
+#: lib/phoenix_kit_locations/web/location_structure_live.ex:465
+#: lib/phoenix_kit_locations/web/location_structure_live.ex:526
 #, elixir-autogen, elixir-format
 msgid "Kind"
 msgstr "Tüüp"
 
-#: lib/phoenix_kit_locations/web/location_form_live.ex:98
-#: lib/phoenix_kit_locations/web/location_structure_live.ex:94
+#: lib/phoenix_kit_locations/web/location_form_live.ex:100
+#: lib/phoenix_kit_locations/web/location_structure_live.ex:96
 #: lib/phoenix_kit_locations/web/location_type_form_live.ex:56
 #: lib/phoenix_kit_locations/web/locations_live.ex:36
 #: lib/phoenix_kit_locations/web/locations_live.ex:82
@@ -183,10 +183,10 @@ msgstr "Teisalda alla"
 msgid "Move up"
 msgstr "Teisalda üles"
 
-#: lib/phoenix_kit_locations/web/location_form_live.ex:716
-#: lib/phoenix_kit_locations/web/location_structure_live.ex:468
-#: lib/phoenix_kit_locations/web/location_structure_live.ex:550
-#: lib/phoenix_kit_locations/web/location_type_form_live.ex:218
+#: lib/phoenix_kit_locations/web/location_form_live.ex:725
+#: lib/phoenix_kit_locations/web/location_structure_live.ex:472
+#: lib/phoenix_kit_locations/web/location_structure_live.ex:554
+#: lib/phoenix_kit_locations/web/location_type_form_live.ex:213
 #: lib/phoenix_kit_locations/web/locations_live.ex:331
 #: lib/phoenix_kit_locations/web/locations_live.ex:408
 #, elixir-autogen, elixir-format
@@ -217,12 +217,12 @@ msgstr "Asukohti ei leitud"
 msgid "No spaces yet."
 msgstr "Kohti pole veel."
 
-#: lib/phoenix_kit_locations/web/location_structure_live.ex:589
+#: lib/phoenix_kit_locations/web/location_structure_live.ex:593
 #, elixir-autogen, elixir-format
 msgid "Photos, layouts, anything specific to this space."
 msgstr "Fotod, plaanid ja kõik muu selle koha kohta."
 
-#: lib/phoenix_kit_locations/web/location_structure_live.ex:590
+#: lib/phoenix_kit_locations/web/location_structure_live.ex:594
 #, elixir-autogen, elixir-format
 msgid "Remove this file from the space?"
 msgstr "Eemaldada see fail selle koha juurest?"
@@ -232,14 +232,14 @@ msgstr "Eemaldada see fail selle koha juurest?"
 msgid "Rename"
 msgstr "Nimeta ümber"
 
-#: lib/phoenix_kit_locations/web/location_structure_live.ex:603
+#: lib/phoenix_kit_locations/web/location_structure_live.ex:607
 #, elixir-autogen, elixir-format
 msgid "Save"
 msgstr "Salvesta"
 
-#: lib/phoenix_kit_locations/web/location_form_live.ex:1017
-#: lib/phoenix_kit_locations/web/location_structure_live.ex:601
-#: lib/phoenix_kit_locations/web/location_type_form_live.ex:260
+#: lib/phoenix_kit_locations/web/location_form_live.ex:1026
+#: lib/phoenix_kit_locations/web/location_structure_live.ex:605
+#: lib/phoenix_kit_locations/web/location_type_form_live.ex:255
 #, elixir-autogen, elixir-format
 msgid "Saving..."
 msgstr "Salvestamine..."
@@ -249,15 +249,15 @@ msgstr "Salvestamine..."
 msgid "Search locations…"
 msgstr "Otsi asukohti…"
 
-#: lib/phoenix_kit_locations/web/location_structure_live.ex:588
+#: lib/phoenix_kit_locations/web/location_structure_live.ex:592
 #, elixir-autogen, elixir-format
 msgid "Shown for this space."
 msgstr "Kuvatakse selle koha juures."
 
-#: lib/phoenix_kit_locations/web/location_form_live.ex:967
-#: lib/phoenix_kit_locations/web/location_form_live.ex:987
-#: lib/phoenix_kit_locations/web/location_structure_live.ex:529
-#: lib/phoenix_kit_locations/web/location_type_form_live.ex:245
+#: lib/phoenix_kit_locations/web/location_form_live.ex:976
+#: lib/phoenix_kit_locations/web/location_form_live.ex:996
+#: lib/phoenix_kit_locations/web/location_structure_live.ex:533
+#: lib/phoenix_kit_locations/web/location_type_form_live.ex:240
 #: lib/phoenix_kit_locations/web/locations_live.ex:333
 #: lib/phoenix_kit_locations/web/locations_live.ex:389
 #: lib/phoenix_kit_locations/web/locations_live.ex:410
@@ -267,14 +267,14 @@ msgid "Status"
 msgstr "Olek"
 
 #: lib/phoenix_kit_locations/web/components/location_tabs.ex:61
-#: lib/phoenix_kit_locations/web/location_structure_live.ex:93
+#: lib/phoenix_kit_locations/web/location_structure_live.ex:95
 #: lib/phoenix_kit_locations/web/locations_live.ex:361
 #: lib/phoenix_kit_locations/web/locations_live.ex:373
 #, elixir-format
 msgid "Structure"
 msgstr "Struktuur"
 
-#: lib/phoenix_kit_locations/web/location_type_form_live.ex:87
+#: lib/phoenix_kit_locations/web/location_type_form_live.ex:58
 #: lib/phoenix_kit_locations/web/locations_live.ex:91
 #: lib/phoenix_kit_locations/web/locations_live.ex:496
 #, elixir-format
@@ -344,8 +344,6 @@ msgstr "Valitud pilti ei õnnestunud laadida."
 msgid "Upload failed: no target file area selected."
 msgstr "Üleslaadimine ebaõnnestus: failiala pole valitud."
 
-#: lib/phoenix_kit_locations/web/location_form_live.ex:191
-#: lib/phoenix_kit_locations/web/location_type_form_live.ex:83
 #: lib/phoenix_kit_locations/web/locations_live.ex:360
 #: lib/phoenix_kit_locations/web/locations_live.ex:372
 #: lib/phoenix_kit_locations/web/locations_live.ex:432
@@ -354,12 +352,12 @@ msgstr "Üleslaadimine ebaõnnestus: failiala pole valitud."
 msgid "Edit"
 msgstr "Muuda"
 
-#: lib/phoenix_kit_locations/web/location_form_live.ex:190
+#: lib/phoenix_kit_locations/web/location_form_live.ex:194
 #, elixir-autogen, elixir-format
 msgid "New location"
 msgstr "Uus asukoht"
 
-#: lib/phoenix_kit_locations/web/location_type_form_live.ex:82
+#: lib/phoenix_kit_locations/web/location_type_form_live.ex:83
 #, elixir-autogen, elixir-format
 msgid "New type"
 msgstr "Uus tüüp"
@@ -369,12 +367,12 @@ msgstr "Uus tüüp"
 msgid " or drag & drop"
 msgstr " või lohista siia"
 
-#: lib/phoenix_kit_locations/web/location_form_live.ex:878
+#: lib/phoenix_kit_locations/web/location_form_live.ex:887
 #, elixir-autogen, elixir-format
 msgid "+1 234 567 890"
 msgstr "+372 5123 4567"
 
-#: lib/phoenix_kit_locations/web/location_form_live.ex:1143
+#: lib/phoenix_kit_locations/web/location_form_live.ex:1152
 #, elixir-autogen, elixir-format
 msgid "24/7 Security"
 msgstr "Valve 24/7"
@@ -390,27 +388,27 @@ msgstr "Toimingud"
 msgid "Add location UUIDs (comma-separated) in the project's Modules & features panel."
 msgstr "Lisa asukohtade UUID-d (komaga eraldatult) projekti moodulite ja funktsioonide paneelil."
 
-#: lib/phoenix_kit_locations/web/location_structure_live.ex:478
+#: lib/phoenix_kit_locations/web/location_structure_live.ex:482
 #, elixir-autogen, elixir-format
 msgid "Adding..."
 msgstr "Lisamine..."
 
-#: lib/phoenix_kit_locations/web/location_form_live.ex:768
+#: lib/phoenix_kit_locations/web/location_form_live.ex:777
 #, elixir-autogen, elixir-format
 msgid "Address"
 msgstr "Aadress"
 
-#: lib/phoenix_kit_locations/web/location_form_live.ex:778
+#: lib/phoenix_kit_locations/web/location_form_live.ex:787
 #, elixir-autogen, elixir-format
 msgid "Address Line 1"
 msgstr "Aadressi rida 1"
 
-#: lib/phoenix_kit_locations/web/location_form_live.ex:785
+#: lib/phoenix_kit_locations/web/location_form_live.ex:794
 #, elixir-autogen, elixir-format
 msgid "Address Line 2"
 msgstr "Aadressi rida 2"
 
-#: lib/phoenix_kit_locations/web/location_form_live.ex:1140
+#: lib/phoenix_kit_locations/web/location_form_live.ex:1149
 #, elixir-autogen, elixir-format
 msgid "Air Conditioning"
 msgstr "Konditsioneer"
@@ -420,7 +418,7 @@ msgstr "Konditsioneer"
 msgid "An unexpected error occurred."
 msgstr "Tekkis ootamatu viga."
 
-#: lib/phoenix_kit_locations/web/location_form_live.ex:786
+#: lib/phoenix_kit_locations/web/location_form_live.ex:795
 #, elixir-autogen, elixir-format
 msgid "Apartment, suite, unit, building, floor"
 msgstr "Korter, büroo, hoone, korrus"
@@ -430,17 +428,17 @@ msgstr "Korter, büroo, hoone, korrus"
 msgid "Attached Files"
 msgstr "Manusfailid"
 
-#: lib/phoenix_kit_locations/web/location_type_form_live.ex:235
+#: lib/phoenix_kit_locations/web/location_type_form_live.ex:230
 #, elixir-autogen, elixir-format
 msgid "Brief description of this location type..."
 msgstr "Selle asukohatüübi lühikirjeldus..."
 
-#: lib/phoenix_kit_locations/web/location_form_live.ex:734
+#: lib/phoenix_kit_locations/web/location_form_live.ex:743
 #, elixir-autogen, elixir-format
 msgid "Brief description of this location..."
 msgstr "Selle asukoha lühikirjeldus..."
 
-#: lib/phoenix_kit_locations/web/location_form_live.ex:1144
+#: lib/phoenix_kit_locations/web/location_form_live.ex:1153
 #, elixir-autogen, elixir-format
 msgid "CCTV"
 msgstr "Videovalve"
@@ -450,13 +448,13 @@ msgstr "Videovalve"
 msgid "Cannot make a space its own ancestor."
 msgstr "Koht ei saa olla iseenda ülemkoht."
 
-#: lib/phoenix_kit_locations/web/location_form_live.ex:812
-#: lib/phoenix_kit_locations/web/location_form_live.ex:820
+#: lib/phoenix_kit_locations/web/location_form_live.ex:821
+#: lib/phoenix_kit_locations/web/location_form_live.ex:829
 #, elixir-autogen, elixir-format
 msgid "City"
 msgstr "Linn"
 
-#: lib/phoenix_kit_locations/web/location_form_live.ex:914
+#: lib/phoenix_kit_locations/web/location_form_live.ex:923
 #, elixir-autogen, elixir-format
 msgid "Click to toggle. A location can have multiple types."
 msgstr "Klõpsa, et sisse või välja lülitada. Asukohal võib olla mitu tüüpi."
@@ -466,28 +464,28 @@ msgstr "Klõpsa, et sisse või välja lülitada. Asukohal võib olla mitu tüüp
 msgid "Click to upload"
 msgstr "Klõpsa üleslaadimiseks"
 
-#: lib/phoenix_kit_locations/web/location_form_live.ex:871
+#: lib/phoenix_kit_locations/web/location_form_live.ex:880
 #, elixir-autogen, elixir-format
 msgid "Contact"
 msgstr "Kontakt"
 
-#: lib/phoenix_kit_locations/web/location_form_live.ex:762
+#: lib/phoenix_kit_locations/web/location_form_live.ex:771
 #, elixir-autogen, elixir-format
 msgid "Country"
 msgstr "Riik"
 
-#: lib/phoenix_kit_locations/web/location_form_live.ex:1022
+#: lib/phoenix_kit_locations/web/location_form_live.ex:1031
 #, elixir-autogen, elixir-format
 msgid "Create Location"
 msgstr "Loo asukoht"
 
-#: lib/phoenix_kit_locations/web/location_type_form_live.ex:259
+#: lib/phoenix_kit_locations/web/location_type_form_live.ex:254
 #, elixir-autogen, elixir-format
 msgid "Create Type"
 msgstr "Loo tüüp"
 
-#: lib/phoenix_kit_locations/web/location_form_live.ex:1017
-#: lib/phoenix_kit_locations/web/location_type_form_live.ex:260
+#: lib/phoenix_kit_locations/web/location_form_live.ex:1026
+#: lib/phoenix_kit_locations/web/location_type_form_live.ex:255
 #, elixir-autogen, elixir-format
 msgid "Creating..."
 msgstr "Loomine..."
@@ -507,12 +505,12 @@ msgstr "Kustuta asukohatüüp"
 msgid "Download"
 msgstr "Laadi alla"
 
-#: lib/phoenix_kit_locations/web/location_form_live.ex:1136
+#: lib/phoenix_kit_locations/web/location_form_live.ex:1145
 #, elixir-autogen, elixir-format
 msgid "Elevator"
 msgstr "Lift"
 
-#: lib/phoenix_kit_locations/web/location_form_live.ex:883
+#: lib/phoenix_kit_locations/web/location_form_live.ex:892
 #, elixir-autogen, elixir-format
 msgid "Email"
 msgstr "E-post"
@@ -542,7 +540,7 @@ msgstr "Asukohtade laadimine ebaõnnestus."
 msgid "Featured Image"
 msgstr "Esiletõstetud pilt"
 
-#: lib/phoenix_kit_locations/web/location_form_live.ex:894
+#: lib/phoenix_kit_locations/web/location_form_live.ex:903
 #, elixir-autogen, elixir-format
 msgid "Features & Amenities"
 msgstr "Omadused ja mugavused"
@@ -553,22 +551,22 @@ msgid "Find them in Locations"
 msgstr "Leia need asukohtade alt"
 
 #: lib/phoenix_kit_locations/web/components/files_card.ex:39
-#: lib/phoenix_kit_locations/web/location_form_live.ex:953
+#: lib/phoenix_kit_locations/web/location_form_live.ex:962
 #, elixir-autogen, elixir-format
 msgid "Floor plans, brochures, certificates. Any file type is accepted."
 msgstr "Korruseplaanid, brošüürid, sertifikaadid. Sobib iga failitüüp."
 
-#: lib/phoenix_kit_locations/web/location_type_form_live.ex:250
+#: lib/phoenix_kit_locations/web/location_type_form_live.ex:245
 #, elixir-autogen, elixir-format
 msgid "Inactive types won't appear in the location type selection."
 msgstr "Mitteaktiivseid tüüpe asukohatüübi valikus ei kuvata."
 
-#: lib/phoenix_kit_locations/web/location_form_live.ex:967
+#: lib/phoenix_kit_locations/web/location_form_live.ex:976
 #, elixir-autogen, elixir-format
 msgid "Internal"
 msgstr "Sisemine"
 
-#: lib/phoenix_kit_locations/web/location_form_live.ex:979
+#: lib/phoenix_kit_locations/web/location_form_live.ex:988
 #, elixir-autogen, elixir-format
 msgid "Internal Notes"
 msgstr "Sisemärkmed"
@@ -579,7 +577,7 @@ msgstr "Sisemärkmed"
 msgid "Load more"
 msgstr "Laadi rohkem"
 
-#: lib/phoenix_kit_locations/web/location_form_live.ex:1139
+#: lib/phoenix_kit_locations/web/location_form_live.ex:1148
 #, elixir-autogen, elixir-format
 msgid "Loading Dock"
 msgstr "Laadimisplatvorm"
@@ -590,12 +588,12 @@ msgstr "Laadimisplatvorm"
 msgid "Loading…"
 msgstr "Laadimine…"
 
-#: lib/phoenix_kit_locations/web/location_form_live.ex:912
+#: lib/phoenix_kit_locations/web/location_form_live.ex:921
 #, elixir-autogen, elixir-format
 msgid "Location Types"
 msgstr "Asukohatüübid"
 
-#: lib/phoenix_kit_locations/web/location_form_live.ex:546
+#: lib/phoenix_kit_locations/web/location_form_live.ex:555
 #, elixir-autogen, elixir-format
 msgid "Location created."
 msgstr "Asukoht on loodud."
@@ -610,7 +608,7 @@ msgstr "Asukoht on kustutatud."
 msgid "Location not found."
 msgstr "Asukohta ei leitud."
 
-#: lib/phoenix_kit_locations/web/location_type_form_live.ex:155
+#: lib/phoenix_kit_locations/web/location_type_form_live.ex:150
 #, elixir-autogen, elixir-format
 msgid "Location type created."
 msgstr "Asukohatüüp on loodud."
@@ -625,12 +623,12 @@ msgstr "Asukohatüüp on kustutatud."
 msgid "Location type not found."
 msgstr "Asukohatüüpi ei leitud."
 
-#: lib/phoenix_kit_locations/web/location_type_form_live.ex:168
+#: lib/phoenix_kit_locations/web/location_type_form_live.ex:163
 #, elixir-autogen, elixir-format
 msgid "Location type updated."
 msgstr "Asukohatüüp on uuendatud."
 
-#: lib/phoenix_kit_locations/web/location_form_live.ex:572
+#: lib/phoenix_kit_locations/web/location_form_live.ex:581
 #, elixir-autogen, elixir-format
 msgid "Location updated."
 msgstr "Asukoht on uuendatud."
@@ -665,7 +663,7 @@ msgstr "Asukohti pole veel."
 msgid "No sites linked to this project yet."
 msgstr "Selle projektiga pole veel ühtegi objekti seotud."
 
-#: lib/phoenix_kit_locations/web/location_form_live.ex:981
+#: lib/phoenix_kit_locations/web/location_form_live.ex:990
 #, elixir-autogen, elixir-format
 msgid "Notes only visible to admins..."
 msgstr "Märkmed, mida näevad ainult administraatorid..."
@@ -680,12 +678,12 @@ msgstr "Ava asukoht"
 msgid "Open original"
 msgstr "Ava originaal"
 
-#: lib/phoenix_kit_locations/web/location_form_live.ex:1137
+#: lib/phoenix_kit_locations/web/location_form_live.ex:1146
 #, elixir-autogen, elixir-format
 msgid "Parking"
 msgstr "Parkimine"
 
-#: lib/phoenix_kit_locations/web/location_form_live.ex:877
+#: lib/phoenix_kit_locations/web/location_form_live.ex:886
 #, elixir-autogen, elixir-format
 msgid "Phone"
 msgstr "Telefon"
@@ -695,12 +693,12 @@ msgstr "Telefon"
 msgid "Postal Code"
 msgstr "Postiindeks"
 
-#: lib/phoenix_kit_locations/web/location_form_live.ex:747
+#: lib/phoenix_kit_locations/web/location_form_live.ex:756
 #, elixir-autogen, elixir-format
 msgid "Public Notes"
 msgstr "Avalikud märkmed"
 
-#: lib/phoenix_kit_locations/web/location_form_live.ex:1138
+#: lib/phoenix_kit_locations/web/location_form_live.ex:1147
 #, elixir-autogen, elixir-format
 msgid "Public Transport Nearby"
 msgstr "Ühistransport lähedal"
@@ -711,7 +709,7 @@ msgstr "Ühistransport lähedal"
 msgid "Remove"
 msgstr "Eemalda"
 
-#: lib/phoenix_kit_locations/web/location_form_live.ex:956
+#: lib/phoenix_kit_locations/web/location_form_live.ex:965
 #, elixir-autogen, elixir-format
 msgid "Remove this file from the location? If it's not attached to any other resource, it will be moved to trash (admins can restore)."
 msgstr "Eemaldada see fail asukoha juurest? Kui see pole seotud ühegi teise kirjega, liigub see prügikasti (administraatorid saavad selle taastada)."
@@ -727,13 +725,13 @@ msgstr "Eemaldada see fail? Kui see pole seotud ühegi teise kirjega, liigub see
 msgid "Removing..."
 msgstr "Eemaldamine..."
 
-#: lib/phoenix_kit_locations/web/location_form_live.ex:1142
+#: lib/phoenix_kit_locations/web/location_form_live.ex:1151
 #, elixir-autogen, elixir-format
 msgid "Restrooms"
 msgstr "Tualetid"
 
-#: lib/phoenix_kit_locations/web/location_form_live.ex:1023
-#: lib/phoenix_kit_locations/web/location_type_form_live.ex:259
+#: lib/phoenix_kit_locations/web/location_form_live.ex:1032
+#: lib/phoenix_kit_locations/web/location_type_form_live.ex:254
 #, elixir-autogen, elixir-format
 msgid "Save Changes"
 msgstr "Salvesta muudatused"
@@ -764,7 +762,7 @@ msgstr "Määra esiletõstetud pilt"
 msgid "Shown alongside this item in listings."
 msgstr "Kuvatakse loendites selle kirje juures."
 
-#: lib/phoenix_kit_locations/web/location_form_live.ex:395
+#: lib/phoenix_kit_locations/web/location_form_live.ex:404
 #, elixir-autogen, elixir-format
 msgid "Similar address found at: %{names}"
 msgstr "Sarnane aadress on juba olemas: %{names}"
@@ -775,12 +773,12 @@ msgid "Space not found."
 msgstr "Kohta ei leitud."
 
 #: lib/phoenix_kit_locations/geo.ex:378
-#: lib/phoenix_kit_locations/web/location_form_live.ex:222
+#: lib/phoenix_kit_locations/web/location_form_live.ex:231
 #, elixir-autogen, elixir-format
 msgid "State / Region"
 msgstr "Maakond / piirkond"
 
-#: lib/phoenix_kit_locations/web/location_form_live.ex:779
+#: lib/phoenix_kit_locations/web/location_form_live.ex:788
 #, elixir-autogen, elixir-format
 msgid "Street address, P.O. box"
 msgstr "Tänav ja maja, postkast"
@@ -800,7 +798,7 @@ msgstr "Valitud ülemkohta enam ei ole."
 msgid "The configured locations no longer exist."
 msgstr "Seadistatud asukohti enam ei ole."
 
-#: lib/phoenix_kit_locations/web/location_form_live.ex:973
+#: lib/phoenix_kit_locations/web/location_form_live.ex:982
 #, elixir-autogen, elixir-format
 msgid "This information is only visible to administrators."
 msgstr "Seda teavet näevad ainult administraatorid."
@@ -820,22 +818,22 @@ msgstr "See kustutab asukoha jäädavalt. Seda ei saa tagasi võtta."
 msgid "Unexpected error: %{reason}"
 msgstr "Ootamatu viga: %{reason}"
 
-#: lib/phoenix_kit_locations/web/location_form_live.ex:1021
+#: lib/phoenix_kit_locations/web/location_form_live.ex:1030
 #, elixir-autogen, elixir-format
 msgid "Waiting for uploads..."
 msgstr "Ootan üleslaadimiste lõppu..."
 
-#: lib/phoenix_kit_locations/web/location_form_live.ex:889
+#: lib/phoenix_kit_locations/web/location_form_live.ex:898
 #, elixir-autogen, elixir-format
 msgid "Website"
 msgstr "Veebileht"
 
-#: lib/phoenix_kit_locations/web/location_form_live.ex:1135
+#: lib/phoenix_kit_locations/web/location_form_live.ex:1144
 #, elixir-autogen, elixir-format
 msgid "Wheelchair Accessible"
 msgstr "Ratastooliga ligipääsetav"
 
-#: lib/phoenix_kit_locations/web/location_form_live.ex:1141
+#: lib/phoenix_kit_locations/web/location_form_live.ex:1150
 #, elixir-autogen, elixir-format
 msgid "Wi-Fi"
 msgstr "Wi-Fi"
@@ -845,22 +843,22 @@ msgstr "Wi-Fi"
 msgid "You don't have permission to do that."
 msgstr "Sul pole selleks õigust."
 
-#: lib/phoenix_kit_locations/web/location_form_live.ex:750
+#: lib/phoenix_kit_locations/web/location_form_live.ex:759
 #, elixir-autogen, elixir-format
 msgid "e.g., Bell is broken — knock loudly, entrance from side street..."
 msgstr "nt uksekell ei tööta — koputage valjult, sissepääs kõrvaltänavalt..."
 
-#: lib/phoenix_kit_locations/web/location_form_live.ex:717
+#: lib/phoenix_kit_locations/web/location_form_live.ex:726
 #, elixir-autogen, elixir-format
 msgid "e.g., Main Office, Downtown Showroom"
 msgstr "nt peakontor, kesklinna esindus"
 
-#: lib/phoenix_kit_locations/web/location_type_form_live.ex:219
+#: lib/phoenix_kit_locations/web/location_type_form_live.ex:214
 #, elixir-autogen, elixir-format
 msgid "e.g., Showroom, Storage, Office"
 msgstr "nt näidissaal, ladu, kontor"
 
-#: lib/phoenix_kit_locations/web/location_form_live.ex:890
+#: lib/phoenix_kit_locations/web/location_form_live.ex:899
 #, elixir-autogen, elixir-format
 msgid "https://..."
 msgstr "https://..."
@@ -870,7 +868,7 @@ msgstr "https://..."
 msgid "its parent floor was not saved (it might need a name)"
 msgstr "selle ülemkorrust ei salvestatud (võib-olla puudub nimi)"
 
-#: lib/phoenix_kit_locations/web/location_form_live.ex:884
+#: lib/phoenix_kit_locations/web/location_form_live.ex:893
 #, elixir-autogen, elixir-format
 msgid "location@example.com"
 msgstr "asukoht@example.com"
@@ -981,13 +979,13 @@ msgstr "Provints / territoorium"
 msgid "Region"
 msgstr "Piirkond"
 
-#: lib/phoenix_kit_locations/web/location_form_live.ex:763
+#: lib/phoenix_kit_locations/web/location_form_live.ex:772
 #, elixir-autogen, elixir-format
 msgid "Select a country"
 msgstr "Vali riik"
 
-#: lib/phoenix_kit_locations/web/location_form_live.ex:798
-#: lib/phoenix_kit_locations/web/location_form_live.ex:813
+#: lib/phoenix_kit_locations/web/location_form_live.ex:807
+#: lib/phoenix_kit_locations/web/location_form_live.ex:822
 #, elixir-autogen, elixir-format
 msgid "Select…"
 msgstr "Vali…"
@@ -1007,7 +1005,7 @@ msgstr "Vojevoodkond"
 msgid "ZIP Code"
 msgstr "Postiindeks (ZIP)"
 
-#: lib/phoenix_kit_locations/web/location_structure_live.ex:688
+#: lib/phoenix_kit_locations/web/location_structure_live.ex:692
 #, elixir-autogen, elixir-format
 msgid "Delete \"%{name}\" and its %{count} descendant? This cannot be undone."
 msgid_plural "Delete \"%{name}\" and its %{count} descendants? This cannot be undone."
@@ -1028,7 +1026,7 @@ msgstr "Põhiandmed"
 msgid "Settings"
 msgstr "Seaded"
 
-#: lib/phoenix_kit_locations/web/location_form_live.ex:998
+#: lib/phoenix_kit_locations/web/location_form_live.ex:1007
 #, elixir-autogen
 msgid "Photos"
 msgstr "Fotod"
@@ -1053,37 +1051,37 @@ msgstr "Otsi kasutajaid ja organisatsioone nime või e-posti järgi…"
 msgid "User"
 msgstr "Kasutaja"
 
-#: lib/phoenix_kit_locations/web/location_structure_live.ex:206
+#: lib/phoenix_kit_locations/web/location_structure_live.ex:210
 #, elixir-autogen, elixir-format
 msgid "Space saved."
 msgstr "Koht salvestatud."
 
-#: lib/phoenix_kit_locations/web/location_form_live.ex:1151
+#: lib/phoenix_kit_locations/web/location_form_live.ex:1160
 #, elixir-autogen, elixir-format
 msgid "Decimal degrees (WGS 84), for maps and distance search. Optional."
 msgstr "Kümnendkraadides (WGS 84), kaartide ja kauguse järgi otsingu jaoks. Valikuline."
 
-#: lib/phoenix_kit_locations/web/location_form_live.ex:1149
+#: lib/phoenix_kit_locations/web/location_form_live.ex:1158
 #, elixir-autogen, elixir-format
 msgid "Decimal degrees. Leave blank to look them up from the address after saving."
 msgstr "Kümnendkraadides. Jäta tühjaks, et need pärast salvestamist aadressi järgi leida."
 
-#: lib/phoenix_kit_locations/web/location_form_live.ex:854
+#: lib/phoenix_kit_locations/web/location_form_live.ex:863
 #, elixir-autogen, elixir-format
 msgid "Latitude"
 msgstr "Laiuskraad"
 
-#: lib/phoenix_kit_locations/web/location_form_live.ex:863
+#: lib/phoenix_kit_locations/web/location_form_live.ex:872
 #, elixir-autogen, elixir-format
 msgid "Longitude"
 msgstr "Pikkuskraad"
 
-#: lib/phoenix_kit_locations/web/location_form_live.ex:864
+#: lib/phoenix_kit_locations/web/location_form_live.ex:873
 #, elixir-autogen, elixir-format
 msgid "e.g. 24.7536"
 msgstr "nt 24.7536"
 
-#: lib/phoenix_kit_locations/web/location_form_live.ex:855
+#: lib/phoenix_kit_locations/web/location_form_live.ex:864
 #, elixir-autogen, elixir-format
 msgid "e.g. 59.437"
 msgstr "nt 59.437"
@@ -1104,22 +1102,34 @@ msgstr "peab olema vahemikus -180 kuni 180"
 msgid "must be between -90 and 90"
 msgstr "peab olema vahemikus -90 kuni 90"
 
-#: lib/phoenix_kit_locations/web/location_form_live.ex:831
+#: lib/phoenix_kit_locations/web/location_form_live.ex:840
 #, elixir-autogen, elixir-format
 msgid "Choose from list"
 msgstr "Vali loendist"
 
-#: lib/phoenix_kit_locations/web/location_form_live.ex:832
+#: lib/phoenix_kit_locations/web/location_form_live.ex:841
 #, elixir-autogen, elixir-format
 msgid "Enter a custom city"
 msgstr "Sisesta muu linn"
 
-#: lib/phoenix_kit_locations/web/location_form_live.ex:821
+#: lib/phoenix_kit_locations/web/location_form_live.ex:830
 #, elixir-autogen, elixir-format
 msgid "Enter city name"
 msgstr "Sisesta linna nimi"
 
-#: lib/phoenix_kit_locations/web/location_form_live.ex:229
+#: lib/phoenix_kit_locations/web/location_form_live.ex:238
 #, elixir-autogen, elixir-format
 msgid "Other (enter custom)…"
 msgstr "Muu (sisesta ise)…"
+
+#: lib/phoenix_kit_locations/web/location_form_live.ex:202
+#: lib/phoenix_kit_locations/web/location_type_form_live.ex:89
+#, elixir-autogen, elixir-format
+msgid "Edit %{name}"
+msgstr "Muuda %{name}"
+
+#: lib/phoenix_kit_locations/web/location_form_live.ex:201
+#: lib/phoenix_kit_locations/web/location_type_form_live.ex:88
+#, elixir-autogen, elixir-format
+msgid "Untitled"
+msgstr "Nimetu"

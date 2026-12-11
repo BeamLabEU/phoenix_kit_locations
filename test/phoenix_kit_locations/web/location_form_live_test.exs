@@ -4,6 +4,7 @@ defmodule PhoenixKitLocations.Web.LocationFormLiveTest do
   alias PhoenixKit.Modules.Storage
   alias PhoenixKitLocations.Locations
   alias PhoenixKitLocations.Paths
+  alias PhoenixKitLocations.Test.Repo
 
   describe "new form" do
     test "renders the New Location heading", %{conn: conn} do
@@ -80,13 +81,28 @@ defmodule PhoenixKitLocations.Web.LocationFormLiveTest do
 
       {:ok, view, html} = live(conn, "/admin/locations/#{location.uuid}/edit")
 
-      # "Locations / Original / Edit" — the location crumb is text, the list
-      # being its only page.
+      # "Locations / Original" — no record crumb (the list is its only page);
+      # the tab reads "Edit Original".
       assert has_element?(view, "#header-section", "Locations")
-      assert has_element?(view, "span.header-crumb", "Original")
-      refute has_element?(view, "a.header-crumb")
-      assert has_element?(view, "#header-title", "Edit")
+      refute has_element?(view, ".header-crumb")
+      assert has_element?(view, "#header-title", "Edit Original")
+      assert has_element?(view, "#header-heading", "Original")
       assert html =~ "value=\"Oldtown\""
+    end
+
+    # A row written outside the changeset (an import, an older release) can
+    # carry a blank name; neither the bar nor the tab reads "Edit " alone.
+    test "a blank name is headed Untitled", %{conn: conn} do
+      location = fixture_location(%{name: "Soon blank"})
+
+      location
+      |> Ecto.Changeset.change(name: "  ")
+      |> Repo.update!()
+
+      {:ok, view, _html} = live(conn, Paths.location_edit(location.uuid))
+
+      assert has_element?(view, "#header-heading", "Untitled")
+      assert has_element?(view, "#header-title", "Edit Untitled")
     end
 
     test "renders one tab strip, with Structure linking to its page", %{conn: conn} do
