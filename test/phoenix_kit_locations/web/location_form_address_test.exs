@@ -42,10 +42,10 @@ defmodule PhoenixKitLocations.Web.LocationFormAddressTest do
     assert has_element?(view, ~s|select[name="location[country]"]|)
     assert has_element?(view, ~s|input[name="location[state]"]|)
     assert has_element?(view, ~s|input[name="location[city]"]|)
-    refute has_element?(view, "#city-missing-hint")
+    refute has_element?(view, "#city-mode-toggle")
   end
 
-  test "a country with data offers its regions and cities, and a way to ask for more",
+  test "a country with data offers its regions, cities, and a custom city option",
        %{conn: conn} do
     {:ok, view, _html} = live(conn, "/admin/locations/new")
 
@@ -53,8 +53,9 @@ defmodule PhoenixKitLocations.Web.LocationFormAddressTest do
 
     assert has_element?(view, ~s|select[name="location[state]"] option[value="37"]|)
     assert has_element?(view, ~s|select[name="location[city]"] option[value="Tallinn"]|)
+    assert has_element?(view, ~s|select[name="location[city]"] option[value="__custom__"]|)
     assert html =~ "Region"
-    assert has_element?(view, "#city-missing-hint", "contact the support team")
+    assert has_element?(view, "#city-mode-toggle", "Enter a custom city")
   end
 
   test "the labels follow the country", %{conn: conn} do
@@ -162,15 +163,167 @@ defmodule PhoenixKitLocations.Web.LocationFormAddressTest do
       assert %{country: "Atlantis", state: "Deep"} = Locations.get_location(location.uuid)
     end
 
-    test "keep a city outside the list as an extra option", %{conn: conn} do
+    test "open a city outside the list in custom text mode so it can be edited", %{conn: conn} do
       location = legacy_location(%{name: "Small HQ", country: "EE", city: "Kärdla"})
 
       {:ok, view, _html} = live(conn, "/admin/locations/#{location.uuid}/edit")
 
+      assert has_element?(view, ~s|input[name="location[city]"][value="Kärdla"]|)
+      assert has_element?(view, "#city-mode-toggle", "Choose from list")
+
+      {:error, {:live_redirect, _}} =
+        view
+        |> form("#location-form", location: %{"city" => "Kärdla linn"})
+        |> render_submit()
+
+      assert %{country: "EE", city: "Kärdla linn"} = Locations.get_location(location.uuid)
+    end
+  end
+
+  describe "custom city entry" do
+    test "clicking Enter a custom city switches to text input and saves the custom name",
+         %{conn: conn} do
+      {:ok, view, _html} = live(conn, "/admin/locations/new")
+      change(view, %{"country" => "EE"})
+
+      view |> element("#city-mode-toggle") |> render_click()
+
+      assert has_element?(view, ~s|input[name="location[city]"]|)
+      refute has_element?(view, ~s|select[name="location[city]"]|)
+      assert has_element?(view, "#city-mode-toggle", "Choose from list")
+
+      {:error, {:live_redirect, _}} =
+        view
+        |> form("#location-form", location: %{"name" => "Viimsi HQ", "city" => "Viimsi"})
+        |> render_submit()
+
+      assert %{country: "EE", city: "Viimsi"} = Locations.get_location_by(:name, "Viimsi HQ")
+    end
+
+    test "selecting Other (enter custom) from the dropdown switches to an empty text input",
+         %{conn: conn} do
+      {:ok, view, _html} = live(conn, "/admin/locations/new")
+      change(view, %{"country" => "EE"})
+      change(view, %{"city" => "__custom__"})
+
+      assert has_element?(view, ~s|input[name="location[city]"]|)
+      refute has_element?(view, ~s|input[name="location[city]"][value="__custom__"]|)
+      assert has_element?(view, "#city-mode-toggle", "Choose from list")
+
+      {:error, {:live_redirect, _}} =
+        view
+        |> form("#location-form", location: %{"name" => "Keila HQ", "city" => "Keila"})
+        |> render_submit()
+
+      assert %{country: "EE", city: "Keila"} = Locations.get_location_by(:name, "Keila HQ")
+    end
+
+    test "switching back to Choose from list clears an unlisted city and keeps a listed one",
+         %{conn: conn} do
+      {:ok, view, _html} = live(conn, "/admin/locations/new")
+      change(view, %{"country" => "EE"})
+
+      view |> element("#city-mode-toggle") |> render_click()
+      change(view, %{"city" => "Viimsi"})
+
+      view |> element("#city-mode-toggle") |> render_click()
+      assert has_element?(view, ~s|select[name="location[city]"]|)
+      refute has_element?(view, ~s|select[name="location[city]"] option[selected]|)
+      refute has_element?(view, ~s|select[name="location[city]"] option[value="Viimsi"]|)
+
+      # Typing a listed city in custom mode and switching back keeps it selected.
+      view |> element("#city-mode-toggle") |> render_click()
+      change(view, %{"city" => "Tallinn"})
+
+      view |> element("#city-mode-toggle") |> render_click()
+
       assert has_element?(
                view,
-               ~s|select[name="location[city]"] option[selected][value="Kärdla"]|
+               ~s|select[name="location[city]"] option[selected][value="Tallinn"]|
              )
+    end
+
+    test "changing country or US state resets custom city mode back to the dropdown",
+         %{conn: conn} do
+      {:ok, view, _html} = live(conn, "/admin/locations/new")
+      change(view, %{"country" => "US"})
+      change(view, %{"state" => "NY"})
+      view |> element("#city-mode-toggle") |> render_click()
+      change(view, %{"city" => "Ithaca"})
+      assert has_element?(view, ~s|input[name="location[city]"][value="Ithaca"]|)
+
+      change(view, %{"state" => "CA"})
+      assert has_element?(view, ~s|select[name="location[city]"] option[value="Los Angeles"]|)
+      refute has_element?(view, ~s|select[name="location[city]"] option[selected]|)
+
+      view |> element("#city-mode-toggle") |> render_click()
+      change(view, %{"city" => "Cupertino"})
+      change(view, %{"country" => "EE"})
+
+      assert has_element?(view, ~s|select[name="location[city]"] option[value="Tallinn"]|)
+      refute has_element?(view, ~s|select[name="location[city]"] option[selected]|)
+    end
+
+    test "changing state in a country with country-wide cities preserves custom city mode",
+         %{conn: conn} do
+      {:ok, view, _html} = live(conn, "/admin/locations/new")
+      change(view, %{"country" => "EE"})
+      view |> element("#city-mode-toggle") |> render_click()
+      change(view, %{"city" => "Viimsi"})
+
+      change(view, %{"state" => "37"})
+      assert has_element?(view, ~s|input[name="location[city]"][value="Viimsi"]|)
+    end
+
+    test "a validation error on submit preserves custom city mode and typed value",
+         %{conn: conn} do
+      {:ok, view, _html} = live(conn, "/admin/locations/new")
+      change(view, %{"country" => "EE"})
+      view |> element("#city-mode-toggle") |> render_click()
+
+      rendered =
+        view
+        |> form("#location-form", location: %{"name" => "", "city" => "Viimsi"})
+        |> render_submit()
+
+      assert rendered =~ "can&#39;t be blank" or rendered =~ "can't be blank"
+      assert has_element?(view, ~s|input[name="location[city]"][value="Viimsi"]|)
+    end
+
+    test "submitting the custom sentinel directly never saves it as a city name",
+         %{conn: conn} do
+      {:ok, view, _html} = live(conn, "/admin/locations/new")
+      change(view, %{"country" => "EE"})
+
+      {:error, {:live_redirect, _}} =
+        view
+        |> form("#location-form", location: %{"name" => "Sentinel HQ", "city" => "__custom__"})
+        |> render_submit()
+
+      assert %{country: "EE", city: nil} = Locations.get_location_by(:name, "Sentinel HQ")
+    end
+
+    test "duplicate address warning works with a custom city", %{conn: conn} do
+      fixture_location(%{
+        name: "Existing Viimsi",
+        address_line_1: "1 Randvere tee",
+        city: "Viimsi",
+        postal_code: "74001",
+        country: "EE"
+      })
+
+      {:ok, view, _html} = live(conn, "/admin/locations/new")
+      change(view, %{"country" => "EE"})
+      view |> element("#city-mode-toggle") |> render_click()
+
+      change(view, %{
+        "address_line_1" => "1 Randvere tee",
+        "city" => "Viimsi",
+        "postal_code" => "74001"
+      })
+
+      rendered = view |> element(~s|input[name="location[postal_code]"]|) |> render_blur()
+      assert rendered =~ "Similar address found at: Existing Viimsi"
     end
   end
 

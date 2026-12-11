@@ -94,6 +94,21 @@ defmodule PhoenixKitLocations.GeoTest do
       refute Geo.cities?("US", "Narnia")
       assert Geo.cities?("EE", nil)
     end
+
+    test "known_city? matches listed cities for the country and subdivision" do
+      assert Geo.known_city?("EE", nil, "Tallinn")
+      assert Geo.known_city?("EE", "37", "Tallinn")
+      refute Geo.known_city?("EE", nil, "Kärdla")
+
+      assert Geo.known_city?("US", "NY", "New York")
+      refute Geo.known_city?("US", "NY", "Los Angeles")
+      assert Geo.known_city?("US", nil, "Los Angeles")
+      assert Geo.known_city?("CA", "ON", "Toronto")
+
+      refute Geo.known_city?("EE", nil, "")
+      refute Geo.known_city?("EE", nil, nil)
+      refute Geo.known_city?(nil, nil, "Tallinn")
+    end
   end
 
   describe "labels" do

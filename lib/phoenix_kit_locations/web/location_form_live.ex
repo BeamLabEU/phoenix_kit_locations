@@ -53,6 +53,7 @@ defmodule PhoenixKitLocations.Web.LocationFormLive do
 
   @translatable_fields ["name", "description", "public_notes"]
   @preserve_fields %{"status" => :status}
+  @custom_city_value "__custom__"
 
   # Feature keys are paired with a translatable label at render time via
   # `feature_label/1` — keeping the call site literal is what lets
@@ -111,7 +112,8 @@ defmodule PhoenixKitLocations.Web.LocationFormLive do
            linked_type_uuids: MapSet.new(linked_type_uuids),
            features: location.features || %{},
            feature_keys: @feature_keys,
-           address_warning: nil
+           address_warning: nil,
+           custom_city: custom_city?(changeset)
          )
          |> assign_form(changeset)
          |> mount_multilang(open_on: if(action == :edit, do: :viewing_language, else: :primary))
@@ -220,30 +222,86 @@ defmodule PhoenixKitLocations.Web.LocationFormLive do
         if(subdivisions?, do: Geo.subdivision_label(country), else: gettext("State / Region")),
       state_options: if(subdivisions?, do: Geo.subdivision_options(country, state), else: []),
       cities?: cities?,
-      city_options: if(cities?, do: Geo.city_options(country, state, city), else: []),
+      city_options:
+        if(cities?,
+          do:
+            Geo.city_options(country, state, city) ++
+              [{gettext("Other (enter custom)…"), @custom_city_value}],
+          else: []
+        ),
       postal_code_label: Geo.postal_code_label(country)
     }
   end
 
   defp field(changeset, key), do: Ecto.Changeset.get_field(changeset, key) |> to_string()
 
+  # A stored city outside the country/state's list opens directly in custom
+  # text mode so the user can edit it or switch back to the list.
+  defp custom_city?(changeset) do
+    country = Geo.normalize_country(field(changeset, :country))
+    state = field(changeset, :state)
+    city = field(changeset, :city)
+
+    country != nil and Geo.cities?(country, state) and String.trim(city) != "" and
+      not Geo.known_city?(country, state, city)
+  end
+
   # A different country invalidates the state and city picked for the previous
   # one; in the US and Canada the city list belongs to the state, so a new
-  # state clears the city too.
-  defp reset_dependent_address_fields(params, changeset) do
+  # state clears the city too. Selecting the custom sentinel switches into
+  # free-text mode with an empty city.
+  defp update_address_params(params, changeset, custom_city) do
     country = Map.get(params, "country", field(changeset, :country))
     state = Map.get(params, "state", field(changeset, :state))
 
     cond do
       country != field(changeset, :country) ->
-        Map.merge(params, %{"state" => "", "city" => ""})
+        {Map.merge(params, %{"state" => "", "city" => ""}), false}
 
       state != field(changeset, :state) and Geo.cities_by_subdivision?(country) ->
-        Map.put(params, "city", "")
+        {Map.put(params, "city", ""), false}
+
+      Map.get(params, "city") == @custom_city_value ->
+        {Map.put(params, "city", ""), true}
 
       true ->
-        params
+        {params, custom_city}
     end
+  end
+
+  defp sanitize_custom_city_param(%{"city" => @custom_city_value} = params),
+    do: Map.put(params, "city", "")
+
+  defp sanitize_custom_city_param(params), do: params
+
+  defp exit_custom_city(socket) do
+    changeset = socket.assigns.changeset
+    country = Geo.normalize_country(field(changeset, :country))
+    state = field(changeset, :state)
+    city = field(changeset, :city)
+
+    if Geo.known_city?(country, state, city) do
+      {:noreply, assign(socket, :custom_city, false)}
+    else
+      changeset = clear_city_field(changeset)
+
+      {:noreply,
+       socket
+       |> assign(custom_city: false, address_warning: nil)
+       |> assign_form(changeset)}
+    end
+  end
+
+  defp clear_city_field(changeset) do
+    params =
+      if is_map(changeset.params),
+        do: Map.put(changeset.params, "city", ""),
+        else: changeset.params
+
+    errors = Keyword.delete(changeset.errors, :city)
+
+    %{changeset | params: params, errors: errors, valid?: errors == []}
+    |> Ecto.Changeset.put_change(:city, nil)
   end
 
   @impl true
@@ -265,10 +323,10 @@ defmodule PhoenixKitLocations.Web.LocationFormLive do
 
     features = put_features(socket.assigns.features, params)
 
-    params =
+    {params, custom_city} =
       params
       |> Map.put("features", features)
-      |> reset_dependent_address_fields(socket.assigns.changeset)
+      |> update_address_params(socket.assigns.changeset, socket.assigns.custom_city)
 
     changeset =
       socket.assigns.location
@@ -278,7 +336,19 @@ defmodule PhoenixKitLocations.Web.LocationFormLive do
     {:noreply,
      socket
      |> assign_form(changeset)
-     |> assign(features: features, address_warning: nil)}
+     |> assign(features: features, address_warning: nil, custom_city: custom_city)}
+  end
+
+  def handle_event("toggle_custom_city", _params, socket) do
+    if socket.assigns.address.cities? do
+      if socket.assigns.custom_city do
+        exit_custom_city(socket)
+      else
+        {:noreply, assign(socket, :custom_city, true)}
+      end
+    else
+      {:noreply, socket}
+    end
   end
 
   def handle_event("toggle_type", %{"uuid" => uuid}, socket) do
@@ -337,6 +407,7 @@ defmodule PhoenixKitLocations.Web.LocationFormLive do
 
     params =
       params
+      |> sanitize_custom_city_param()
       |> Map.put("features", put_features(socket.assigns.features, params))
       |> Attachments.inject_attachment_data(socket, location_scope())
       |> put_photo_selection(socket)
@@ -736,27 +807,30 @@ defmodule PhoenixKitLocations.Web.LocationFormLive do
 
                 <div>
                   <.select
-                    :if={@address.cities?}
+                    :if={@address.cities? and not @custom_city}
                     field={@form[:city]}
                     label={gettext("City")}
                     prompt={gettext("Select…")}
                     options={@address.city_options}
                   />
                   <.input
-                    :if={not @address.cities?}
+                    :if={not @address.cities? or @custom_city}
                     field={@form[:city]}
                     type="text"
                     label={gettext("City")}
+                    placeholder={gettext("Enter city name")}
                   />
-                  <p
+                  <button
                     :if={@address.cities?}
-                    id="city-missing-hint"
-                    class="mt-1 text-xs text-base-content/60"
+                    id="city-mode-toggle"
+                    type="button"
+                    phx-click="toggle_custom_city"
+                    class="mt-1 link link-hover text-xs text-base-content/60 hover:text-base-content cursor-pointer"
                   >
-                    {gettext(
-                      "Don't see your city? Please contact the support team and we will add it."
-                    )}
-                  </p>
+                    {if @custom_city,
+                      do: gettext("Choose from list"),
+                      else: gettext("Enter a custom city")}
+                  </button>
                 </div>
 
                 <.input

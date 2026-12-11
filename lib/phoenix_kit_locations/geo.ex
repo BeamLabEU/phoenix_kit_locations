@@ -8,11 +8,9 @@ defmodule PhoenixKitLocations.Geo do
     * `state` — the subdivision id from `BeamLabCountries.Subdivisions` (`"37"`
       for Harju county, `"NY"` for New York), or free text for a country that
       has no subdivision data,
-    * `city` — the city's English name (`"Tallinn"`), or free text for a
-      country that has no city data. City data is partial (a country's ten
-      largest places plus its capital; every US state and Canadian province
-      also has its own list), so the form tells the user to contact support
-      for a missing one.
+    * `city` — the city's English name (`"Tallinn"`), or a custom name typed
+      by the user (city data only covers a country's ten largest places plus
+      its capital, plus per-state/province lists in the US and Canada).
 
   Everything the form needs is here, so a later move of the city lookup into
   core's `PhoenixKit.Utils.CountryData` is a change to this one file.
@@ -204,6 +202,19 @@ defmodule PhoenixKitLocations.Geo do
   @doc "Whether a country's cities depend on the chosen state (US and Canada)."
   @spec cities_by_subdivision?(String.t() | nil) :: boolean()
   def cities_by_subdivision?(country_code), do: country_code in @city_subdivision_countries
+
+  @doc """
+  Whether `city` matches one of the library's listed cities for `country_code`
+  and `subdivision` (by its stored English name). Blank values return `false`.
+  """
+  @spec known_city?(String.t() | nil, String.t() | nil, String.t() | nil) :: boolean()
+  def known_city?(country_code, subdivision, city) when is_binary(city) and city != "" do
+    country_code
+    |> cities(subdivision)
+    |> Enum.any?(&(&1.name == city))
+  end
+
+  def known_city?(_country_code, _subdivision, _city), do: false
 
   defp cities(country_code, subdivision) when is_binary(country_code) do
     cond do
