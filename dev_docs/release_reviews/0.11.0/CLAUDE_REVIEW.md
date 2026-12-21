@@ -3,7 +3,7 @@
 Range `0.10.0..d91c4dc`: 28 commits. The bulk is PR #21, location coordinates
 and opt-in geocoding (chain V3/V4, `Distance`, `Geocoder`, `Geocoding`,
 `GeocodeWorker`, `list_locations(near:)`, form fields), merged with the fixes from
-[Codex's review](../21-location-coordinates/CODEX_REVIEW.md). The rest is
+[Codex's review](../../pull_requests/2026/21-location-coordinates/CODEX_REVIEW.md). The rest is
 `d9cc904`, which merged the tab strips into one, rebuilt the owner picker and
 display, added files-folder orphan references and the Structure card action,
 plus dependency bumps.

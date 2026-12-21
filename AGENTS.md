@@ -267,7 +267,24 @@ publish has succeeded.
 
 - Commit messages start with an action verb (`Add`, `Update`, `Fix`, `Remove`, `Merge`).
 - Version bumps and CHANGELOG entries land with the release commit on upstream, not in feature PRs.
-- Review files live in `dev_docs/pull_requests/{year}/{pr_number}-{slug}/{AGENT}_REVIEW.md`, one file per reviewing agent, never edited by another agent; `FOLLOW_UP.md` records how each finding was resolved. Severities: `BUG - CRITICAL/HIGH/MEDIUM`, `IMPROVEMENT - HIGH/MEDIUM`, `NITPICK`.
+- Severities in every review: `BUG - CRITICAL/HIGH/MEDIUM`, `IMPROVEMENT - HIGH/MEDIUM`, `NITPICK`. Where the file goes: "Review files" below.
+
+### Review files
+
+The layout is core's (`dev_docs/README.md` in `phoenix_kit`):
+
+| What | Where |
+|---|---|
+| A review of one pull request | `dev_docs/pull_requests/{year}/{pr_number}-{slug}/{AGENT}_REVIEW.md` |
+| A release review (everything since the last release, before the next) | `dev_docs/release_reviews/{version}/{AGENT}_REVIEW.md` |
+| Any other review (direct commits, a batch of merges, a topic) | `dev_docs/reviews/{YYYY-MM-DD}-{topic}/{AGENT}_REVIEW.md` |
+
+- **`pull_requests/` holds pull requests only.** Every folder in it starts with a real PR number, and it is the only one with a `{year}/` level. A review of several PRs at once writes one file per PR there and its summary in `reviews/`.
+- **A release review is filed under the version it is for**, not the previous release and not a date: a review of everything since 0.11.0 is `release_reviews/0.12.0/`. Every agent reviewing that release shares the folder.
+- **Each agent writes its own file** (`CLAUDE_REVIEW.md`, `CODEX_REVIEW.md`, `GROK_REVIEW.md`, …) and never edits another agent's. A second review of the same thing by the same agent is a new section in its own file, or a file with the date in its name (`CODEX_REVIEW_2026-11-21.md`).
+- **A review is written to its file, not only said in the chat.** A review that fixed things names the commits.
+- `FOLLOW_UP.md` (this repo's addition), next to the reviews, records how each finding was resolved.
+- **Moving a review:** `git mv` it, then fix the links to it and inside it (`git grep` the old path). A link fix is the one edit allowed in another agent's file.
 
 ## TODOs
 

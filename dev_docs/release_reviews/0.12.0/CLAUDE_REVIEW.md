@@ -9,7 +9,7 @@ report ships in. Contents of the range:
   record (`page_heading` = name, `page_title` = "Edit <name>", no record
   crumb), and a location is named in the viewing language on the edit page
   and in the Structure crumb. Its own review and follow-up are in
-  [22-edit-page-record-heading](../22-edit-page-record-heading/).
+  [22-edit-page-record-heading](../../pull_requests/2026/22-edit-page-record-heading/).
 - `e76d40b`: the **custom-city escape hatch** (`Geo.known_city?/3`, the
   "Other (enter custom)…" sentinel, the "Enter a custom city" / "Choose from
   list" toggle, an unknown stored city opening in text mode), with tests.
