@@ -5,8 +5,10 @@
 ### Upgrade notes
 
 - **Requires `phoenix_kit >= 3.13.0 and < 4.0.0`** (was `>= 3.5.0 and < 4.0.0`).
-  3.13.0 is the first core with `table_default`'s `:toolbar_primary` slot and
-  `PhoenixKitWeb.PageHeading.assign_edit/3`, both used here. No migration.
+  The floor is the core this release is verified against; both core features
+  used here predate it — `table_default`'s `:toolbar_primary` slot ships since
+  core 3.0.0 and `PhoenixKitWeb.PageHeading.assign_edit/3` since 3.12.0 — so
+  neither alone forces 3.13.0. No migration.
 
 ### Added
 

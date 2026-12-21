@@ -12,10 +12,12 @@ defmodule PhoenixKitLocations.CorePinConformanceTest do
   outright, with no degraded mode. Nothing else in this repo's own test run
   would notice, which is why the check is a test rather than a convention.
 
-  The requirement is `>= 3.13.0 and < 4.0.0`: floor 3.13.0 (the first core
-  with table_default's `:toolbar_primary` slot and
-  `PhoenixKitWeb.PageHeading.assign_edit/3`), ceiling open through every
-  core 3.x. The committed dependency must resolve from Hex even
+  The requirement is `>= 3.13.0 and < 4.0.0`: floor 3.13.0, the core this
+  release is verified against (both core features used here predate it —
+  table_default's `:toolbar_primary` slot ships since core 3.0.0 and
+  `PhoenixKitWeb.PageHeading.assign_edit/3` since 3.12.0 — so neither alone
+  forces the floor), ceiling open through every core 3.x. The committed
+  dependency must resolve from Hex even
   when this test run uses the documented PHOENIX_KIT_PATH override.
   """
 
