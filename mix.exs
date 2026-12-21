@@ -1,7 +1,7 @@
 defmodule PhoenixKitLocations.MixProject do
   use Mix.Project
 
-  @version "0.11.0"
+  @version "0.12.0"
   @source_url "https://github.com/BeamLabEU/phoenix_kit_locations"
 
   def project do
@@ -74,10 +74,12 @@ defmodule PhoenixKitLocations.MixProject do
 
   defp deps do
     [
-      # Floor 3.5.0, ceiling open through every core 3.x (see
-      # test/core_pin_conformance_test.exs). Core brings beamlab_countries 2.x,
-      # which supplies the Cities API used by the address form.
-      pk_dep(:phoenix_kit, ">= 3.5.0 and < 4.0.0", []),
+      # Floor 3.13.0, ceiling open through every core 3.x (see
+      # test/core_pin_conformance_test.exs). 3.13.0 ships table_default's
+      # `:toolbar_primary` slot and `PhoenixKitWeb.PageHeading.assign_edit/3`,
+      # both used here. Core brings beamlab_countries 2.x, which supplies the
+      # Cities API used by the address form.
+      pk_dep(:phoenix_kit, ">= 3.13.0 and < 4.0.0", []),
       {:phoenix_live_view, "~> 1.1"},
       {:ex_doc, "~> 0.39", only: :dev, runtime: false},
       {:credo, "~> 1.7", only: [:dev, :test], runtime: false},

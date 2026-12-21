@@ -45,9 +45,8 @@ defmodule PhoenixKitLocations.Web.LocationsLiveTest do
              )
     end
 
-    # Core's published `table_default` has no `:toolbar_primary` slot (it is
-    # unreleased): passing one crashes the render, so the button rides the
-    # `:toolbar_actions` slot, in the toolbar row above the table.
+    # The button rides core's `:toolbar_primary` slot (core >= 3.13.0), in
+    # the toolbar row above the table, after the view toggle.
     test "New Location sits in the toolbar row, above the table", %{conn: conn} do
       fixture_location(%{name: "Somewhere"})
       {:ok, _view, html} = live(conn, "/admin/locations/")

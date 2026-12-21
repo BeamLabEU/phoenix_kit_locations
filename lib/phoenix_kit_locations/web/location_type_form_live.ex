@@ -17,6 +17,7 @@ defmodule PhoenixKitLocations.Web.LocationTypeFormLive do
   alias PhoenixKitLocations.Schemas.LocationType
   alias PhoenixKitLocations.TranslatedData
   alias PhoenixKitWeb.Actor
+  alias PhoenixKitWeb.PageHeading
 
   @translatable_fields ["name", "description"]
   @preserve_fields %{"status" => :status}
@@ -51,7 +52,7 @@ defmodule PhoenixKitLocations.Web.LocationTypeFormLive do
       {location_type, changeset} ->
         {:ok,
          socket
-         |> assign(header_titles(action, location_type))
+         |> header_titles(action, location_type)
          |> assign(
            page_section: gettext("Locations"),
            page_section_path: Paths.index(),
@@ -80,14 +81,13 @@ defmodule PhoenixKitLocations.Web.LocationTypeFormLive do
   # or "Locations / Types / <name>" (tab: "Edit <name>"); the page body has no
   # header of its own. The name is not a link: the Types list is the record's
   # only page.
-  defp header_titles(:new, _location_type), do: [page_title: gettext("New type")]
-  defp header_titles(:edit, location_type), do: edit_titles(location_type.name)
+  defp header_titles(socket, :new, _location_type),
+    do: assign(socket, page_title: gettext("New type"))
 
-  # An edit page's header shows the record's name, its tab "Edit <name>".
-  defp edit_titles(name) do
-    name = if is_binary(name) and String.trim(name) != "", do: name, else: gettext("Untitled")
-    [page_title: gettext("Edit %{name}", name: name), page_heading: name]
-  end
+  # Core's `PageHeading.assign_edit/3`: tab "Edit <name>", bar "<name>"
+  # ("Untitled" when blank), no heading path.
+  defp header_titles(socket, :edit, location_type),
+    do: PageHeading.assign_edit(socket, location_type.name)
 
   defp assign_form(socket, %Ecto.Changeset{} = changeset) do
     assign(socket, changeset: changeset, form: to_form(changeset, as: :location_type))

@@ -1,5 +1,36 @@
 # Changelog
 
+## 0.12.0 - 2026-12-21
+
+### Upgrade notes
+
+- **Requires `phoenix_kit >= 3.13.0 and < 4.0.0`** (was `>= 3.5.0 and < 4.0.0`).
+  3.13.0 is the first core with `table_default`'s `:toolbar_primary` slot and
+  `PhoenixKitWeb.PageHeading.assign_edit/3`, both used here. No migration.
+
+### Added
+
+- **Custom city names.** Where the country (or US state / Canadian province)
+  has a city list, the City select ends with "Other (enter custom)…", and an
+  "Enter a custom city" / "Choose from list" link switches between the list
+  and a text field. A location whose stored city is not in the list opens in
+  text mode so it can still be edited. Changing the country, or the state in
+  the US or Canada, clears the city and returns to the list. This replaces
+  the "contact support" hint.
+
+### Changed
+
+- **Edit pages are named by their record.** The header bar shows the
+  location's or type's name, and the browser tab shows "Edit <name>"
+  ("Untitled" when blank). Core's `PageHeading.assign_edit/3` sets both, so
+  the strings now come from core's catalogue. A location is named in the
+  viewing language, on the edit page and in the Structure page's crumb, as
+  its list row shows it.
+- The "New Location" / "New Type" buttons move to `table_default`'s
+  `:toolbar_primary` slot: the far right of the toolbar, after the view
+  toggle.
+- Dependencies updated, `phoenix_kit` 3.13.0 among them.
+
 ## 0.11.0 - 2026-11-29
 
 ### Upgrade notes

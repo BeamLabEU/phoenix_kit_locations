@@ -49,6 +49,7 @@ defmodule PhoenixKitLocations.Web.LocationFormLive do
   alias PhoenixKitLocations.TranslatedData
   alias PhoenixKitWeb.Actor
   alias PhoenixKitWeb.Components.MediaGallery
+  alias PhoenixKitWeb.PageHeading
 
   @attachment_events ~w(cancel_upload remove_file set_active_upload_scope
                         open_featured_image_picker clear_featured_image close_media_selector)
@@ -95,7 +96,7 @@ defmodule PhoenixKitLocations.Web.LocationFormLive do
 
         {:ok,
          socket
-         |> assign(header_titles(action, location))
+         |> header_titles(action, location)
          |> assign(
            page_section: gettext("Locations"),
            page_section_path: Paths.index(),
@@ -191,16 +192,17 @@ defmodule PhoenixKitLocations.Web.LocationFormLive do
   # Structure tab is a sibling of this one, not the record's page). It is the
   # name in the viewing language, as the list row that led here showed it and
   # as the name field opens on it.
-  defp header_titles(:new, _location), do: [page_title: gettext("New location")]
+  defp header_titles(socket, :new, _location),
+    do: assign(socket, page_title: gettext("New location"))
 
-  defp header_titles(:edit, location),
-    do: edit_titles(Spaces.translated_name(location, Multilang.current_locale()))
-
-  # An edit page's header shows the record's name, its tab "Edit <name>".
-  defp edit_titles(name) do
-    name = if is_binary(name) and String.trim(name) != "", do: name, else: gettext("Untitled")
-    [page_title: gettext("Edit %{name}", name: name), page_heading: name]
-  end
+  # Core's `PageHeading.assign_edit/3`: tab "Edit <name>", bar "<name>"
+  # ("Untitled" when blank), no heading path.
+  defp header_titles(socket, :edit, location),
+    do:
+      PageHeading.assign_edit(
+        socket,
+        Spaces.translated_name(location, Multilang.current_locale())
+      )
 
   # Keeps the `:changeset` assign (for `<.translatable_field>`) and `:form`
   # (for core `<.input>` / `<.select>` / `<.textarea>` which want a
