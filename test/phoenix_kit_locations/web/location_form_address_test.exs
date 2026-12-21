@@ -218,7 +218,7 @@ defmodule PhoenixKitLocations.Web.LocationFormAddressTest do
       assert %{country: "EE", city: "Keila"} = Locations.get_location_by(:name, "Keila HQ")
     end
 
-    test "switching back to Choose from list clears an unlisted city and keeps a listed one",
+    test "switching back to Choose from list keeps the city selectable",
          %{conn: conn} do
       {:ok, view, _html} = live(conn, "/admin/locations/new")
       change(view, %{"country" => "EE"})
@@ -226,10 +226,15 @@ defmodule PhoenixKitLocations.Web.LocationFormAddressTest do
       view |> element("#city-mode-toggle") |> render_click()
       change(view, %{"city" => "Viimsi"})
 
+      # An unlisted city stays selectable as an extra option, like a legacy
+      # country or state: the toggle swaps the control, never the value.
       view |> element("#city-mode-toggle") |> render_click()
       assert has_element?(view, ~s|select[name="location[city]"]|)
-      refute has_element?(view, ~s|select[name="location[city]"] option[selected]|)
-      refute has_element?(view, ~s|select[name="location[city]"] option[value="Viimsi"]|)
+
+      assert has_element?(
+               view,
+               ~s|select[name="location[city]"] option[selected][value="Viimsi"]|
+             )
 
       # Typing a listed city in custom mode and switching back keeps it selected.
       view |> element("#city-mode-toggle") |> render_click()
@@ -241,6 +246,26 @@ defmodule PhoenixKitLocations.Web.LocationFormAddressTest do
                view,
                ~s|select[name="location[city]"] option[selected][value="Tallinn"]|
              )
+    end
+
+    test "choosing the list and saving keeps a stored unlisted city", %{conn: conn} do
+      location = legacy_location(%{name: "Small HQ", country: "EE", city: "Kärdla"})
+
+      {:ok, view, _html} = live(conn, "/admin/locations/#{location.uuid}/edit")
+
+      assert has_element?(view, ~s|input[name="location[city]"][value="Kärdla"]|)
+      assert has_element?(view, "#city-mode-toggle", "Choose from list")
+
+      view |> element("#city-mode-toggle") |> render_click()
+
+      assert has_element?(
+               view,
+               ~s|select[name="location[city]"] option[selected][value="Kärdla"]|
+             )
+
+      {:error, {:live_redirect, _}} = view |> form("#location-form") |> render_submit()
+
+      assert %{city: "Kärdla"} = Locations.get_location(location.uuid)
     end
 
     test "changing country or US state resets custom city mode back to the dropdown",

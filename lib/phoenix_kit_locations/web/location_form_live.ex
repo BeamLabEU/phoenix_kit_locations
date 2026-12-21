@@ -285,36 +285,6 @@ defmodule PhoenixKitLocations.Web.LocationFormLive do
 
   defp sanitize_custom_city_param(params), do: params
 
-  defp exit_custom_city(socket) do
-    changeset = socket.assigns.changeset
-    country = Geo.normalize_country(field(changeset, :country))
-    state = field(changeset, :state)
-    city = field(changeset, :city)
-
-    if Geo.known_city?(country, state, city) do
-      {:noreply, assign(socket, :custom_city, false)}
-    else
-      changeset = clear_city_field(changeset)
-
-      {:noreply,
-       socket
-       |> assign(custom_city: false, address_warning: nil)
-       |> assign_form(changeset)}
-    end
-  end
-
-  defp clear_city_field(changeset) do
-    params =
-      if is_map(changeset.params),
-        do: Map.put(changeset.params, "city", ""),
-        else: changeset.params
-
-    errors = Keyword.delete(changeset.errors, :city)
-
-    %{changeset | params: params, errors: errors, valid?: errors == []}
-    |> Ecto.Changeset.put_change(:city, nil)
-  end
-
   @impl true
   def handle_event("form_tab", %{"tab" => tab}, socket) when tab in @form_tabs,
     do: {:noreply, assign(socket, :form_tab, tab)}
@@ -352,11 +322,11 @@ defmodule PhoenixKitLocations.Web.LocationFormLive do
 
   def handle_event("toggle_custom_city", _params, socket) do
     if socket.assigns.address.cities? do
-      if socket.assigns.custom_city do
-        exit_custom_city(socket)
-      else
-        {:noreply, assign(socket, :custom_city, true)}
-      end
+      # The toggle only swaps the control, never the value: an unlisted city
+      # stays selectable in the list as an extra option (`Geo.city_options/3`
+      # leads with it), the same rule a legacy country or state follows, so
+      # switching modes never silently blanks a stored or typed city.
+      {:noreply, assign(socket, :custom_city, not socket.assigns.custom_city)}
     else
       {:noreply, socket}
     end
