@@ -261,15 +261,23 @@ defmodule PhoenixKitLocations.Web.LocationFormLive do
   # one; in the US and Canada the city list belongs to the state, so a new
   # state clears the city too. Selecting the custom sentinel switches into
   # free-text mode with an empty city.
+  #
+  # "Previous" is what the submitted controls were rendered for
+  # (`rendered_country` / `rendered_state`, hidden inputs), not the changeset:
+  # an event sent before the reply to a country change arrives after the
+  # changeset has moved on, still carrying the old country's state and city.
+  # `validate` and `save` both go through here.
   defp update_address_params(params, changeset, custom_city) do
     country = Map.get(params, "country", field(changeset, :country))
     state = Map.get(params, "state", field(changeset, :state))
+    {rendered_country, params} = Map.pop(params, "rendered_country", field(changeset, :country))
+    {rendered_state, params} = Map.pop(params, "rendered_state", field(changeset, :state))
 
     cond do
-      country != field(changeset, :country) ->
+      country != rendered_country ->
         {Map.merge(params, %{"state" => "", "city" => ""}), false}
 
-      state != field(changeset, :state) and Geo.cities_by_subdivision?(country) ->
+      state != rendered_state and Geo.cities_by_subdivision?(country) ->
         {Map.put(params, "city", ""), false}
 
       Map.get(params, "city") == @custom_city_value ->
@@ -279,11 +287,6 @@ defmodule PhoenixKitLocations.Web.LocationFormLive do
         {params, custom_city}
     end
   end
-
-  defp sanitize_custom_city_param(%{"city" => @custom_city_value} = params),
-    do: Map.put(params, "city", "")
-
-  defp sanitize_custom_city_param(params), do: params
 
   @impl true
   def handle_event("form_tab", %{"tab" => tab}, socket) when tab in @form_tabs,
@@ -386,9 +389,13 @@ defmodule PhoenixKitLocations.Web.LocationFormLive do
         preserve_fields: @preserve_fields
       )
 
+    {params, custom_city} =
+      update_address_params(params, socket.assigns.changeset, socket.assigns.custom_city)
+
+    socket = assign(socket, :custom_city, custom_city)
+
     params =
       params
-      |> sanitize_custom_city_param()
       |> Map.put("features", put_features(socket.assigns.features, params))
       |> Attachments.inject_attachment_data(socket, location_scope())
       |> put_photo_selection(socket)
@@ -737,7 +744,15 @@ defmodule PhoenixKitLocations.Web.LocationFormLive do
 
             <div hidden={@form_tab != "basics"}>
               <%!-- Country decides the state and city lists. Changing it
-                   clears them (`validate`). --%>
+                   clears them. The hidden inputs say which country and state
+                   the controls below were rendered for
+                   (`update_address_params/3`). --%>
+              <input
+                type="hidden"
+                name="location[rendered_country]"
+                value={@form[:country].value}
+              />
+              <input type="hidden" name="location[rendered_state]" value={@form[:state].value} />
               <.select
                 field={@form[:country]}
                 label={gettext("Country")}

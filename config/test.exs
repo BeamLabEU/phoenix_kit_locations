@@ -55,6 +55,6 @@ config :phoenix_kit_locations, PhoenixKitLocations.Test.Endpoint,
   # its own, so no module broadcast reaches the test endpoint.
   pubsub_server: PhoenixKitLocations.Test.PubSub
 
-config :phoenix, :json_library, Jason
+config :phoenix, :json_library, JSON
 
 config :logger, level: :warning

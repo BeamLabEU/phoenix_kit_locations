@@ -109,6 +109,101 @@ defmodule PhoenixKitLocations.Web.LocationFormAddressTest do
     refute has_element?(view, ~s|select[name="location[city]"] option[selected]|)
   end
 
+  # The browser sends what the page shows. A Save or a keystroke fired before
+  # the reply to a country/state change still carries the old controls: their
+  # values, and the hidden inputs naming the country and state they were
+  # rendered for. The server has already handled the change by then.
+  describe "an event sent before the reply to a country or state change" do
+    @stale_ee %{
+      "country" => "FI",
+      "state" => "37",
+      "city" => "Tallinn",
+      "rendered_country" => "EE",
+      "rendered_state" => "37"
+    }
+
+    defp pick_tallinn(view) do
+      change(view, %{"country" => "EE"})
+      change(view, %{"state" => "37"})
+      change(view, %{"city" => "Tallinn"})
+    end
+
+    test "save drops the previous country's state and city", %{conn: conn} do
+      {:ok, view, _html} = live(conn, "/admin/locations/new")
+      pick_tallinn(view)
+      change(view, %{"country" => "FI"})
+
+      {:error, {:live_redirect, _}} =
+        view
+        |> form("#location-form", location: %{"name" => "Raced HQ"})
+        |> render_submit(%{"location" => @stale_ee})
+
+      assert %{country: "FI", state: nil, city: nil} =
+               Locations.get_location_by(:name, "Raced HQ")
+    end
+
+    test "save drops them on an existing location", %{conn: conn} do
+      location =
+        fixture_location(%{name: "Moved HQ", country: "EE", state: "37", city: "Tallinn"})
+
+      {:ok, view, _html} = live(conn, "/admin/locations/#{location.uuid}/edit")
+      change(view, %{"country" => "FI"})
+
+      {:error, {:live_redirect, _}} =
+        view |> form("#location-form") |> render_submit(%{"location" => @stale_ee})
+
+      assert %{country: "FI", state: nil, city: nil} = Locations.get_location(location.uuid)
+    end
+
+    test "save drops the previous US state's city", %{conn: conn} do
+      {:ok, view, _html} = live(conn, "/admin/locations/new")
+      change(view, %{"country" => "US"})
+      change(view, %{"state" => "NY"})
+      change(view, %{"state" => "CA"})
+
+      {:error, {:live_redirect, _}} =
+        view
+        |> form("#location-form", location: %{"name" => "West HQ"})
+        |> render_submit(%{
+          "location" => %{
+            "city" => "New York",
+            "rendered_country" => "US",
+            "rendered_state" => "NY"
+          }
+        })
+
+      assert %{country: "US", state: "CA", city: nil} =
+               Locations.get_location_by(:name, "West HQ")
+    end
+
+    test "another field's change does not bring them back", %{conn: conn} do
+      {:ok, view, _html} = live(conn, "/admin/locations/new")
+      pick_tallinn(view)
+      change(view, %{"country" => "FI"})
+
+      view
+      |> form("#location-form", location: %{"address_line_1" => "1 Main St"})
+      |> render_change(%{"location" => @stale_ee})
+
+      refute has_element?(view, ~s|select[name="location[state]"] option[selected]|)
+      refute has_element?(view, ~s|select[name="location[city]"] option[selected]|)
+    end
+
+    test "a state and city picked after the reply are saved", %{conn: conn} do
+      {:ok, view, _html} = live(conn, "/admin/locations/new")
+      pick_tallinn(view)
+      change(view, %{"country" => "US"})
+      change(view, %{"state" => "NY"})
+      change(view, %{"city" => "New York"})
+
+      {:error, {:live_redirect, _}} =
+        view |> form("#location-form", location: %{"name" => "NY HQ"}) |> render_submit()
+
+      assert %{country: "US", state: "NY", city: "New York"} =
+               Locations.get_location_by(:name, "NY HQ")
+    end
+  end
+
   test "saving stores the country and state codes and the city name", %{conn: conn} do
     {:ok, view, _html} = live(conn, "/admin/locations/new")
     change(view, %{"country" => "EE"})
