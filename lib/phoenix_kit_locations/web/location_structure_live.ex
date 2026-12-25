@@ -152,8 +152,11 @@ defmodule PhoenixKitLocations.Web.LocationStructureLive do
     {:noreply, assign(socket, :expanded, expanded)}
   end
 
+  # Read fresh, not from `@tree`: a files folder claimed by an upload is
+  # written straight to the row, and the tree node loaded before it would
+  # re-mount the Files card without the folder (and the form on old values).
   def handle_event("select_space", %{"uuid" => uuid}, socket) do
-    case find_node(socket.assigns.tree, uuid) do
+    case space_in_location(socket, uuid) do
       nil -> {:noreply, socket}
       space -> {:noreply, assign_selected_space(socket, space)}
     end

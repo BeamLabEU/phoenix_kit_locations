@@ -121,6 +121,19 @@ defmodule PhoenixKitLocations.Web.LocationStructureLiveTest do
       refute rendered_b =~ ~s(phx-value-scope="#{a.uuid}")
     end
 
+    test "reads the space fresh, not from the tree loaded at mount", %{conn: conn} do
+      location = fixture_location()
+      space = fixture_space(location.uuid, %{"kind" => "floor", "name" => "Floor A"})
+
+      {:ok, view, _html} = live(conn, structure_path(location))
+
+      # Written by another session (or by this page's own upload, which
+      # claims the files folder straight on the row) after the tree loaded.
+      {:ok, _} = Spaces.update_space(space, %{"description" => "Fresh words"})
+
+      assert render_click(view, "select_space", %{"uuid" => space.uuid}) =~ "Fresh words"
+    end
+
     test "select_space with an unknown uuid is a safe no-op", %{conn: conn} do
       location = fixture_location()
       {:ok, view, _html} = live(conn, structure_path(location))
