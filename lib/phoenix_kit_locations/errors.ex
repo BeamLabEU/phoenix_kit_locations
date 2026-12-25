@@ -6,8 +6,8 @@ defmodule PhoenixKitLocations.Errors do
 
   Keeping UI-facing copy in one place means every "not found" or
   "delete failed" flash reads the same wording, and translations live
-  in core's gettext backend rather than being scattered across call
-  sites. Callers pattern-match on atoms; `message/1` wraps each mapping
+  in the module's own gettext backend (`PhoenixKitLocations.Gettext`)
+  rather than being scattered across call sites. Callers pattern-match on atoms; `message/1` wraps each mapping
   in `gettext/1` at the UI boundary.
 
   ## Supported reason shapes
