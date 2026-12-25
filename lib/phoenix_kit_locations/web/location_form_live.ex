@@ -14,8 +14,10 @@ defmodule PhoenixKitLocations.Web.LocationFormLive do
       owner card, Files card or internal notes (the `notes` param is dropped
       server-side).
 
-  `@mode` only drives rendering. Every write re-reads the live scope, so a
-  mid-session role switch can never widen what a save does.
+  `@mode` drives rendering. Every write re-reads the live scope, so a
+  mid-session role switch can never widen what a save does; the owner is the
+  one write that also needs `@mode == :all`, because a form mounted without
+  the owner card holds no owner to apply.
   """
 
   use Phoenix.LiveView
@@ -579,10 +581,14 @@ defmodule PhoenixKitLocations.Web.LocationFormLive do
     Policy.get_location(socket.assigns[:phoenix_kit_current_scope], socket.assigns.location.uuid)
   end
 
+  # The staged owner counts only when the owner card was on the page
+  # (`@mode == :all`): a form mounted in `:own` mode never loaded `@owner`,
+  # so its nil is "not offered", not a pick of "no owner" - even when the
+  # live scope has gained `manage_all` since.
   defp maybe_apply_owner(socket, location) do
     owner_uuid = socket.assigns.owner && socket.assigns.owner.uuid
 
-    if not manage_all?(socket) or owner_uuid == location.owner_uuid do
+    if not owner_card?(socket) or owner_uuid == location.owner_uuid do
       socket
     else
       case Locations.set_location_owner(location, owner_uuid, Actor.opts(socket)) do
@@ -1046,11 +1052,16 @@ defmodule PhoenixKitLocations.Web.LocationFormLive do
   # Every security decision reads the LIVE scope, never the mount-time `@mode`.
   defp manage_all?(socket), do: Policy.manage_all?(socket.assigns[:phoenix_kit_current_scope])
 
+  # The owner card is offered at mount (`@mode == :all`) and its pick is
+  # honoured only while the live scope still holds `manage_all`.
+  defp owner_card?(socket), do: socket.assigns.mode == :all and manage_all?(socket)
+
   # A new location's owner: the picked owner (or nil = global) for a
-  # site-wide manager, otherwise the user's organization when they belong to
-  # one (so teammates share it), else the user (`Policy.new_owner_uuid/1`).
+  # site-wide manager who was offered the owner card, otherwise the user's
+  # organization when they belong to one (so teammates share it), else the
+  # user (`Policy.new_owner_uuid/1`).
   defp owner_opts(socket) do
-    if manage_all?(socket) do
+    if owner_card?(socket) do
       [owner_uuid: socket.assigns.owner && socket.assigns.owner.uuid]
     else
       [owner_uuid: Policy.new_owner_uuid(socket.assigns[:phoenix_kit_current_scope])]
