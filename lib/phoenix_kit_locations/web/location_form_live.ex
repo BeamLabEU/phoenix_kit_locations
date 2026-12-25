@@ -319,10 +319,18 @@ defmodule PhoenixKitLocations.Web.LocationFormLive do
       |> Locations.change_location(params)
       |> Map.put(:action, :validate)
 
+    # The duplicate warning describes the address it was computed for: it
+    # stays through edits elsewhere in the form and goes once the address
+    # changes (the next blur checks the new one).
+    address_warning =
+      if address_changed?(socket.assigns.changeset, changeset),
+        do: nil,
+        else: socket.assigns.address_warning
+
     {:noreply,
      socket
      |> assign_form(changeset)
-     |> assign(features: features, address_warning: nil, custom_city: custom_city)}
+     |> assign(features: features, address_warning: address_warning, custom_city: custom_city)}
   end
 
   def handle_event("toggle_custom_city", _params, socket) do
@@ -490,6 +498,14 @@ defmodule PhoenixKitLocations.Web.LocationFormLive do
   # `@uploads` has no `:attachment_files` entry when uploads were never allowed.
   defp uploads_in_flight?(assigns),
     do: match?(%{attachment_files: %{entries: [_ | _]}}, assigns[:uploads])
+
+  # The fields `check_address` compares (`Locations.find_similar_addresses/5`).
+  defp address_changed?(old_changeset, new_changeset) do
+    Enum.any?(
+      [:address_line_1, :city, :postal_code, :country],
+      &(Ecto.Changeset.get_field(old_changeset, &1) != Ecto.Changeset.get_field(new_changeset, &1))
+    )
+  end
 
   # Without `manage_all` a new location must have the signed-in user to own
   # it; with neither, nothing is created (fail closed, never a global row).
@@ -779,6 +795,7 @@ defmodule PhoenixKitLocations.Web.LocationFormLive do
                 type="text"
                 label={gettext("Address Line 1")}
                 placeholder={gettext("Street address, P.O. box")}
+                phx-blur="check_address"
               />
 
               <.input
@@ -788,10 +805,11 @@ defmodule PhoenixKitLocations.Web.LocationFormLive do
                 placeholder={gettext("Apartment, suite, unit, building, floor")}
               />
 
-              <%!-- `check_address` reads all 3 address fields off the
-                 changeset; one blur on postal_code (the natural
-                 "I'm done with the address" point) does the same job
-                 as binding to all three. --%>
+              <%!-- `check_address` reads the address fields off the
+                 changeset. It is bound to Address Line 1 (above) and the
+                 postal code: the first and the last field of an address,
+                 so editing only the street of a filled address is checked
+                 too. --%>
               <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
                 <.select
                   :if={@address.subdivisions?}
