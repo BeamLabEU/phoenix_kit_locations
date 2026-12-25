@@ -703,7 +703,9 @@ defmodule PhoenixKitLocations.Locations do
           |> repo().delete_all()
 
           now = DateTime.utc_now() |> DateTime.truncate(:second)
-          Enum.each(type_uuids, &insert_type_assignment!(location_uuid, &1, now))
+          # The set, not the caller's list: a repeated uuid would hit the
+          # unique (location, type) index.
+          Enum.each(after_set, &insert_type_assignment!(location_uuid, &1, now))
           :synced
         end)
 

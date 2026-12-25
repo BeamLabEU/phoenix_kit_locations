@@ -434,6 +434,29 @@ defmodule PhoenixKitLocations.LocationsTest do
       assert Locations.linked_type_uuids(l.uuid) == [t3.uuid]
     end
 
+    test "sync_location_types/2 assigns a repeated type once" do
+      l = create_location()
+      t = create_location_type()
+
+      assert {:ok, :synced} = Locations.sync_location_types(l.uuid, [t.uuid, t.uuid])
+      assert Locations.linked_type_uuids(l.uuid) == [t.uuid]
+    end
+
+    test "a second assignment of the same pair is a changeset error, not a raise" do
+      l = create_location()
+      t = create_location_type()
+      attrs = %{location_uuid: l.uuid, location_type_uuid: t.uuid}
+
+      insert = fn ->
+        %LocationTypeAssignment{}
+        |> LocationTypeAssignment.changeset(attrs)
+        |> Repo.insert()
+      end
+
+      assert {:ok, _} = insert.()
+      assert {:error, %Ecto.Changeset{valid?: false}} = insert.()
+    end
+
     test "sync_location_types/2 with empty list removes all" do
       l = create_location()
       t1 = create_location_type(%{name: "Showroom"})
