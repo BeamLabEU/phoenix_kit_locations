@@ -209,7 +209,7 @@ defmodule PhoenixKitLocations.Web.LocationStructureLive do
     case Spaces.update_space(
            socket.assigns.selected_space,
            drop_admin_only_params(params, socket),
-           Actor.opts(socket)
+           opts
          ) do
       {:ok, updated} ->
         {:noreply,
@@ -649,6 +649,18 @@ defmodule PhoenixKitLocations.Web.LocationStructureLive do
     if Policy.manage_all?(socket.assigns[:phoenix_kit_current_scope]),
       do: params,
       else: Map.delete(params, "notes")
+  end
+
+  # Whether this save carries a featured-image change of its own: only a
+  # site-wide manager can stage one, and only a pick that differs from what
+  # the selected space was loaded with counts. Otherwise the stored pointer
+  # wins at save, so another session's image is never erased by a panel that
+  # did not touch it.
+  defp changed_featured?(socket) do
+    staged = Attachments.state(socket, socket.assigns.selected_uuid).featured_image_uuid
+    loaded = (socket.assigns.selected_space.data || %{})["featured_image_uuid"]
+
+    Policy.manage_all?(socket.assigns[:phoenix_kit_current_scope]) and staged != loaded
   end
 
   # Scope is always the selected Space's uuid here.

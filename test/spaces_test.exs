@@ -273,6 +273,30 @@ defmodule PhoenixKitLocations.SpacesTest do
       assert saved.data["files_folder_uuid"] == folder
     end
 
+    test "preserve_featured keeps the image stored since the panel opened" do
+      location = create_location()
+      space = create_space(location.uuid, %{"kind" => "room", "name" => "Room"})
+      cover = Ecto.UUID.generate()
+
+      Repo.update_all(from(s in Space, where: s.uuid == ^space.uuid),
+        set: [data: %{"featured_image_uuid" => cover}]
+      )
+
+      # `space` is the copy loaded before the image was set; its save
+      # carries a `data` of its own (a translation).
+      translation = %{"fr-FR" => %{"_name" => "Salle"}}
+
+      assert {:ok, saved} =
+               Spaces.update_space(space, %{"data" => translation}, preserve_featured: true)
+
+      assert saved.data["featured_image_uuid"] == cover
+      assert saved.data["fr-FR"] == %{"_name" => "Salle"}
+
+      # Without the option the save's own pointer (here: none) is stored.
+      assert {:ok, saved} = Spaces.update_space(space, %{"data" => translation})
+      refute Map.has_key?(saved.data, "featured_image_uuid")
+    end
+
     test "allows reparenting within the same Location when no cycle would result" do
       location = create_location()
       a = create_space(location.uuid, %{"kind" => "floor", "name" => "A"})
