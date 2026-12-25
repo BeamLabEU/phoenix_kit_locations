@@ -96,10 +96,20 @@ defmodule PhoenixKitLocations.Locations do
     end
   end
 
-  @doc "Fetches a location type by name (case-sensitive). Returns `nil` if not found."
+  @doc """
+  Fetches a location type by name (case-sensitive). Returns `nil` if not found.
+
+  Names are not unique: when several types share the name, the first created
+  one is returned.
+  """
   @spec get_location_type_by_name(String.t()) :: LocationType.t() | nil
   def get_location_type_by_name(name) do
-    repo().get_by(LocationType, name: name)
+    from(t in LocationType,
+      where: t.name == ^name,
+      order_by: [asc: t.inserted_at, asc: t.uuid],
+      limit: 1
+    )
+    |> repo().one()
   end
 
   @doc "Returns the total count of location types."
@@ -225,12 +235,17 @@ defmodule PhoenixKitLocations.Locations do
     |> repo().all()
   end
 
-  @doc "Fetches a location by UUID with types preloaded. Returns `nil` if not found."
+  @doc """
+  Fetches a location by UUID with types preloaded. Returns `nil` if missing or
+  malformed.
+  """
   @spec get_location(String.t()) :: Location.t() | nil
   def get_location(uuid) do
-    case repo().get(Location, uuid) do
-      nil -> nil
-      location -> repo().preload(location, :location_types)
+    with {:ok, uuid} <- Ecto.UUID.cast(uuid),
+         %Location{} = location <- repo().get(Location, uuid) do
+      repo().preload(location, :location_types)
+    else
+      _ -> nil
     end
   end
 
@@ -268,6 +283,8 @@ defmodule PhoenixKitLocations.Locations do
   Fetches a location by a field value. Returns `nil` if not found.
 
   Only safe field names are accepted — unknown fields raise `ArgumentError`.
+  None of them is unique (two owners can each have a "Main Office"): when
+  several locations match, the first created one is returned.
 
   ## Examples
 
@@ -276,7 +293,14 @@ defmodule PhoenixKitLocations.Locations do
   """
   @spec get_location_by(:name | :email | :phone, String.t()) :: Location.t() | nil
   def get_location_by(field, value) when field in [:name, :email, :phone] do
-    case repo().get_by(Location, [{field, value}]) do
+    query =
+      from(l in Location,
+        where: field(l, ^field) == ^value,
+        order_by: [asc: l.inserted_at, asc: l.uuid],
+        limit: 1
+      )
+
+    case repo().one(query) do
       nil -> nil
       location -> repo().preload(location, :location_types)
     end
