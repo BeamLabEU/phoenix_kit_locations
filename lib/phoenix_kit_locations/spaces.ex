@@ -86,9 +86,14 @@ defmodule PhoenixKitLocations.Spaces do
     end)
   end
 
-  @doc "Fetches a space by UUID. Returns `nil` if not found."
+  @doc "Fetches a space by UUID. Returns `nil` if missing or malformed."
   @spec get_space(uuid) :: Space.t() | nil
-  def get_space(uuid), do: repo().get(Space, uuid)
+  def get_space(uuid) do
+    case Ecto.UUID.cast(uuid) do
+      {:ok, uuid} -> repo().get(Space, uuid)
+      :error -> nil
+    end
+  end
 
   @doc "Builds an empty changeset (for `:new` forms)."
   @spec change_space(Space.t(), map()) :: Ecto.Changeset.t()

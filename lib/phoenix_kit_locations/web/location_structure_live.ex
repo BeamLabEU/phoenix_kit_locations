@@ -196,7 +196,15 @@ defmodule PhoenixKitLocations.Web.LocationStructureLive do
         preserve_fields: @space_preserve_fields
       )
 
-    params = Attachments.inject_attachment_data(params, socket, socket.assigns.selected_uuid)
+    # The panel edits the space where it is: its place in the tree changes
+    # only through the tree's own controls, never through a param this form
+    # does not render.
+    params =
+      params
+      |> Map.drop(["parent_uuid", "position"])
+      |> Attachments.inject_attachment_data(socket, socket.assigns.selected_uuid)
+
+    opts = Keyword.put(Actor.opts(socket), :preserve_featured, not changed_featured?(socket))
 
     case Spaces.update_space(
            socket.assigns.selected_space,

@@ -650,23 +650,35 @@ defmodule PhoenixKitLocations.Web.LocationStructureLiveTest do
       assert Spaces.get_space(space.uuid).location_uuid == location.uuid
     end
 
-    test "a refused parent is reported, not a crash", %{conn: conn} do
+    test "a crafted parent or position on the form is ignored, not a move or a crash",
+         %{conn: conn} do
       [location, other] = [fixture_location(), fixture_location()]
       space = fixture_space(location.uuid, %{"kind" => "floor", "name" => "Child"})
+      sibling = fixture_space(location.uuid, %{"kind" => "floor", "name" => "Sibling"})
       elsewhere = fixture_space(other.uuid, %{"kind" => "floor", "name" => "Elsewhere"})
+      position = Spaces.get_space(space.uuid).position
 
       {:ok, view, _html} = live(conn, structure_path(location))
       render_click(view, "select_space", %{"uuid" => space.uuid})
 
-      html =
+      for parent <- [sibling.uuid, elsewhere.uuid, "abc"] do
         view
         |> element("#space-detail-form")
         |> render_submit(%{
-          "space" => %{"kind" => "floor", "name" => "Child", "parent_uuid" => elsewhere.uuid}
+          "space" => %{
+            "kind" => "floor",
+            "name" => "Child",
+            "parent_uuid" => parent,
+            "position" => "41"
+          }
         })
 
-      assert html =~ PhoenixKitLocations.Errors.message(:parent_in_other_location)
-      assert Spaces.get_space(space.uuid).parent_uuid == nil
+        saved = Spaces.get_space(space.uuid)
+        assert saved.parent_uuid == nil
+        assert saved.position == position
+      end
+
+      assert Process.alive?(view.pid)
     end
 
     test "validate_space_form surfaces inline errors without persisting", %{conn: conn} do
