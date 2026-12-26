@@ -128,6 +128,42 @@ defmodule PhoenixKitLocations.Web.LocationsLiveTest do
   end
 
   describe "delete flow" do
+    test "the confirmation counts the spaces deleted with the location", %{conn: conn} do
+      location = fixture_location(%{name: "Tree holder"})
+
+      {:ok, floor} =
+        PhoenixKitLocations.Spaces.create_space(%{
+          "location_uuid" => location.uuid,
+          "kind" => "floor",
+          "name" => "Ground"
+        })
+
+      {:ok, _room} =
+        PhoenixKitLocations.Spaces.create_space(%{
+          "location_uuid" => location.uuid,
+          "parent_uuid" => floor.uuid,
+          "kind" => "room",
+          "name" => "Lobby"
+        })
+
+      bare = fixture_location(%{name: "No tree"})
+
+      {:ok, view, _html} = live(conn, "/admin/locations/")
+
+      html =
+        render_click(view, "show_delete_confirm", %{"uuid" => location.uuid, "type" => "location"})
+
+      assert html =~ "and its 2 spaces"
+
+      render_click(view, "cancel_delete", %{})
+
+      html =
+        render_click(view, "show_delete_confirm", %{"uuid" => bare.uuid, "type" => "location"})
+
+      assert html =~ "This will permanently delete this location. This cannot be undone."
+      refute html =~ "and its"
+    end
+
     test "deleting a location removes it, flashes success, and logs with actor_uuid",
          %{conn: conn} do
       location = fixture_location(%{name: "Deletable"})

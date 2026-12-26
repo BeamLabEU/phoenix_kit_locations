@@ -66,6 +66,22 @@ defmodule PhoenixKitLocations.Spaces do
   end
 
   @doc """
+  How many spaces a Location holds, at every depth: what deleting the
+  Location removes with it (spaces CASCADE). `0` for an unknown or
+  malformed uuid.
+  """
+  @spec count_for_location(term()) :: non_neg_integer()
+  def count_for_location(location_uuid) do
+    case is_binary(location_uuid) and Ecto.UUID.cast(location_uuid) do
+      {:ok, uuid} ->
+        repo().one(from(s in Space, where: s.location_uuid == ^uuid, select: count(s.uuid)))
+
+      _ ->
+        0
+    end
+  end
+
+  @doc """
   Nested tree of spaces for a Location. Each node carries a `:children`
   key as a list (empty for leaves). Root-level nodes have `parent_uuid == nil`.
 
