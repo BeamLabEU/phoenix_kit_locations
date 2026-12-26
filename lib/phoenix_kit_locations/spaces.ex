@@ -66,6 +66,22 @@ defmodule PhoenixKitLocations.Spaces do
   end
 
   @doc """
+  How many spaces a Location holds, at every depth: what deleting the
+  Location removes with it (spaces CASCADE). `0` for an unknown or
+  malformed uuid.
+  """
+  @spec count_for_location(term()) :: non_neg_integer()
+  def count_for_location(location_uuid) do
+    case is_binary(location_uuid) and Ecto.UUID.cast(location_uuid) do
+      {:ok, uuid} ->
+        repo().one(from(s in Space, where: s.location_uuid == ^uuid, select: count(s.uuid)))
+
+      _ ->
+        0
+    end
+  end
+
+  @doc """
   Nested tree of spaces for a Location. Each node carries a `:children`
   key as a list (empty for leaves). Root-level nodes have `parent_uuid == nil`.
 
@@ -86,9 +102,14 @@ defmodule PhoenixKitLocations.Spaces do
     end)
   end
 
-  @doc "Fetches a space by UUID. Returns `nil` if not found."
+  @doc "Fetches a space by UUID. Returns `nil` if missing or malformed."
   @spec get_space(uuid) :: Space.t() | nil
-  def get_space(uuid), do: repo().get(Space, uuid)
+  def get_space(uuid) do
+    case Ecto.UUID.cast(uuid) do
+      {:ok, uuid} -> repo().get(Space, uuid)
+      :error -> nil
+    end
+  end
 
   @doc "Builds an empty changeset (for `:new` forms)."
   @spec change_space(Space.t(), map()) :: Ecto.Changeset.t()
@@ -174,6 +195,11 @@ defmodule PhoenixKitLocations.Spaces do
   the new parent lives in another Location, or if the change would
   create a cycle. A space deleted since the caller loaded it comes back
   as `{:error, :space_not_found}`.
+
+  Pass `preserve_featured: true` in `opts` when the saver didn't change the
+  featured image (e.g. every save without `locations.manage_all`): the stored
+  `featured_image_uuid`, read under the row lock, then wins over the attrs'
+  copy, so a panel opened before another editor set the image can't erase it.
   """
   @spec update_space(Space.t(), map(), opts) ::
           {:ok, Space.t()}
@@ -188,7 +214,7 @@ defmodule PhoenixKitLocations.Spaces do
     attrs = own_location(attrs, space.location_uuid)
 
     with :ok <- validate_parent_location(attrs),
-         {:ok, _} = result <- repo().transaction(fn -> locked_update(space, attrs) end) do
+         {:ok, _} = result <- repo().transaction(fn -> locked_update(space, attrs, opts) end) do
       log_activity(result, "space.updated", "location_space", opts, &space_metadata/1)
     else
       {:error, %Ecto.Changeset{}} = error ->
@@ -205,7 +231,7 @@ defmodule PhoenixKitLocations.Spaces do
   # The row lock keeps the stored folder pointer a save does not name
   # (`Locations.keep_folder_pointer/2`), and the changeset starts from the
   # locked row's `data` when the attrs name none (`Locations.with_stored_data/3`).
-  defp locked_update(space, attrs) do
+  defp locked_update(space, attrs, opts) do
     parent = fetch_attr(attrs, :parent_uuid)
     # Any change of parent, a move to the top level included: it closes no
     # cycle, but it must not slip past the lock the other tree writers hold.
@@ -219,13 +245,37 @@ defmodule PhoenixKitLocations.Spaces do
          {:ok, updated} <-
            space
            |> Locations.with_stored_data(stored, attrs)
-           |> Space.changeset(Locations.keep_folder_pointer(attrs, stored))
+           |> Space.changeset(
+             attrs
+             |> Locations.keep_folder_pointer(stored)
+             |> preserve_featured(stored, Keyword.get(opts, :preserve_featured, false))
+           )
            |> repo().update() do
       updated
     else
       {:error, reason} -> repo().rollback(reason)
     end
   end
+
+  # The space counterpart of a location's `preserve_photos`: the stored
+  # pointer replaces the attrs' copy (or its absence). `data` arrives as
+  # `"data"` from a form and as `:data` from Elixir.
+  defp preserve_featured(attrs, stored, true) do
+    key = "featured_image_uuid"
+    stored_featured = Map.take(stored.data || %{}, [key])
+
+    Enum.reduce(["data", :data], attrs, fn data_key, acc ->
+      case acc do
+        %{^data_key => %{} = data} ->
+          Map.put(acc, data_key, Map.merge(Map.delete(data, key), stored_featured))
+
+        _ ->
+          acc
+      end
+    end)
+  end
+
+  defp preserve_featured(attrs, _stored, _preserve?), do: attrs
 
   defp reparenting?(%Space{parent_uuid: current}, attrs) do
     if Map.has_key?(attrs, "parent_uuid") or Map.has_key?(attrs, :parent_uuid),

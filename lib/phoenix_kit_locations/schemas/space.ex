@@ -12,7 +12,10 @@ defmodule PhoenixKitLocations.Schemas.Space do
   stay in the dedicated columns; secondary languages live under a
   language-code key in `data`, e.g.:
 
-      %{ "es-ES" => %{ "name" => "Planta 2" } }
+      %{ "es-ES" => %{ "_name" => "Planta 2" } }
+
+  The form writes the `_`-prefixed keys; a bare `"name"` (a bulk or AI
+  translation) is read too. See `PhoenixKitLocations.TranslatedData`.
 
   Top-level keys in `data` carry attachment pointers
   (`files_folder_uuid`, `featured_image_uuid`), mirroring how
@@ -20,9 +23,11 @@ defmodule PhoenixKitLocations.Schemas.Space do
 
   ## Kind
 
-  `kind` is a fixed string from `@kinds`. The DB CHECK constraint in
-  V122 mirrors the same list — keep both in sync if a new label is
-  added.
+  `kind` is a fixed string from `@kinds`. The DB CHECK constraint
+  (`PhoenixKitLocations.Migrations`) is deliberately wider: it also allows
+  `hall`, `suite` and `corner`, reserved so that offering one of them needs
+  no migration, only `@kinds`, `kind_label/1` and `kind_icon/1`. A kind
+  outside that wider set needs a migration for the constraint as well.
   """
 
   use Ecto.Schema
@@ -41,8 +46,8 @@ defmodule PhoenixKitLocations.Schemas.Space do
   # The Spaces tree exposes six kinds: floor and room (top-level
   # subdivisions of a location) plus zone/section/aisle/shelf for
   # finer-grained subdivisions (production zones/sections, warehouse
-  # addressable storage). The DB CHECK constraint (V122 in core)
-  # intentionally still allows a wider set (hall, suite, corner)
+  # addressable storage). The DB CHECK constraint (this module's
+  # `Migrations`) intentionally still allows a wider set (hall, suite, corner)
   # reserved for future growth without an immediate migration —
   # narrowing to the app-layer list happens here.
   @kinds ~w(floor room zone section aisle shelf)

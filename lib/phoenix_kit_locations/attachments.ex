@@ -113,6 +113,8 @@ defmodule PhoenixKitLocations.Attachments do
   alias PhoenixKit.Modules.Storage
   alias PhoenixKit.Modules.Storage.ResourceFolders
   alias PhoenixKit.Utils.Format
+  alias PhoenixKitLocations.Errors
+  alias PhoenixKitLocations.Policy
   alias PhoenixKitLocations.Schemas.{Location, Space}
   alias PhoenixKitWeb.Actor
   alias PhoenixKitWeb.Attachments, as: CoreAttachments
@@ -375,7 +377,21 @@ defmodule PhoenixKitLocations.Attachments do
   @doc false
   def handle_progress(@upload_name, %{done?: false}, socket), do: {:noreply, socket}
 
+  # The upload config is allowed once, at mount, so the finished entry is
+  # checked against the live scope here: `locations.manage_all` lost since
+  # (a role switch or a revoked permission) cancels it unstored.
   def handle_progress(@upload_name, entry, socket) do
+    if Policy.manage_all?(socket.assigns[:phoenix_kit_current_scope]) do
+      store_finished_upload(socket, entry)
+    else
+      {:noreply,
+       socket
+       |> cancel_upload(@upload_name, entry.ref)
+       |> put_flash(:error, Errors.message(:not_allowed))}
+    end
+  end
+
+  defp store_finished_upload(socket, entry) do
     scope = socket.assigns[:active_upload_scope]
 
     case scope && ensure_folder(socket, scope) do

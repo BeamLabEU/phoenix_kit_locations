@@ -103,7 +103,7 @@ defmodule PhoenixKitLocations.Web.Components.OwnerComponents do
   attr(:owner_uuid, :string, default: nil)
   attr(:owners, :map, required: true, doc: "uuid => `t:owner/0`")
 
-  @doc "The owner cell of the list: kind icon and name, the email as a tooltip."
+  @doc "The owner cell of the list: kind icon and name, the kind and email as a tooltip."
   def owner_label(assigns) do
     assigns =
       assign(assigns, :owner, assigns.owner_uuid && Map.get(assigns.owners, assigns.owner_uuid))
@@ -111,13 +111,19 @@ defmodule PhoenixKitLocations.Web.Components.OwnerComponents do
     ~H"""
     <span :if={!@owner_uuid} class="text-base-content/40">{gettext("Global")}</span>
     <span :if={@owner_uuid && !@owner}>{@owner_uuid}</span>
-    <span :if={@owner} class="inline-flex items-center gap-1.5" title={@owner.email}>
+    <span :if={@owner} class="inline-flex items-center gap-1.5" title={owner_tooltip(@owner)}>
       <.icon name={owner_icon(@owner.kind)} class="h-4 w-4 shrink-0 text-base-content/50" />
       <span class="sr-only">{owner_kind_label(@owner.kind)}:</span>
       {@owner.name}
     </span>
     """
   end
+
+  # "User: ann@example.com", or just the kind when there is no usable email.
+  defp owner_tooltip(%{email: email, kind: kind}) when is_binary(email),
+    do: owner_kind_label(kind) <> ": " <> email
+
+  defp owner_tooltip(%{kind: kind}), do: owner_kind_label(kind)
 
   @doc "Parses the list page's `?owner=` param into a filter key."
   @spec parse_owner_filter(String.t() | nil) :: :all | :global | :owned

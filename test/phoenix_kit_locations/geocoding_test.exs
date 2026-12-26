@@ -171,6 +171,22 @@ defmodule PhoenixKitLocations.GeocodingTest do
   end
 
   describe "GeocodeWorker" do
+    test "an attempt is bounded: 30 s by default, overridable by app config" do
+      on_exit(fn -> Application.delete_env(:phoenix_kit_locations, :geocode_timeout) end)
+      Application.delete_env(:phoenix_kit_locations, :geocode_timeout)
+      assert GeocodeWorker.timeout(%Oban.Job{}) == 30_000
+
+      Application.put_env(:phoenix_kit_locations, :geocode_timeout, 5_000)
+      assert GeocodeWorker.timeout(%Oban.Job{}) == 5_000
+
+      Application.put_env(:phoenix_kit_locations, :geocode_timeout, :infinity)
+      assert GeocodeWorker.timeout(%Oban.Job{}) == 30_000
+    end
+
+    test "a job executing for the same key counts as a duplicate" do
+      assert :executing in Keyword.fetch!(GeocodeWorker.__opts__()[:unique], :states)
+    end
+
     test "geocodes when the row still matches the job" do
       loc = location()
       args = Geocoding.new_job(loc).changes.args

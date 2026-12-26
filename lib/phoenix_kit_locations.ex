@@ -4,21 +4,23 @@ defmodule PhoenixKitLocations do
 
   Manages physical locations (offices, showrooms, warehouses, etc.) with
   user-defined location types. Each location has a name, address, contact
-  info, and an optional type that categorizes what kind of location it is.
+  info, and any number of types that categorize what kind of location it is.
 
   ## Installation
 
   Add to your parent app's `mix.exs`:
 
-      {:phoenix_kit_locations, path: "../phoenix_kit_locations"}
+      {:phoenix_kit_locations, "~> 0.10"}
 
-  Then `mix deps.get`. The module auto-discovers via beam scanning.
-  Enable it in Admin > Modules.
+  Then `mix deps.get` and `mix phoenix_kit.update`, which applies this
+  module's own migration chain (`PhoenixKitLocations.Migrations`) after
+  core's. The module auto-discovers via beam scanning. Enable it in
+  Admin > Modules.
 
   ## Structure
 
   - **Location Types** — user-created categories (e.g., "Showroom", "Storage", "Office")
-  - **Locations** — physical places with name, address, contact info, and an assigned type
+  - **Locations** — physical places with name, address, contact info, and its assigned types
 
   ## Ownership
 
