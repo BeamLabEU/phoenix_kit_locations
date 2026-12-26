@@ -118,7 +118,8 @@ defmodule PhoenixKitLocations.Web.LocationFormLive do
            features: location.features || %{},
            feature_keys: @feature_keys,
            address_warning: nil,
-           custom_city: custom_city?(changeset)
+           custom_city: custom_city?(changeset),
+           coordinates_unverified: coordinates_unverified?(action, location)
          )
          |> assign_form(changeset)
          |> mount_multilang(open_on: if(action == :edit, do: :viewing_language, else: :primary))
@@ -894,6 +895,22 @@ defmodule PhoenixKitLocations.Web.LocationFormLive do
                 <.input
                   field={@form[:phone]}
                   type="tel"
+              <div
+                :if={@coordinates_unverified}
+                id="coordinates-unverified"
+                role="status"
+                class="alert alert-warning text-sm -mt-2"
+              >
+                <.icon name="hero-exclamation-triangle" class="h-4 w-4" />
+                <span>
+                  {gettext(
+                    "The geocoder could not find this address, so these coordinates were not looked up from it. Check that they still belong to this address."
+                  )}
+                  <span :if={PhoenixKitLocations.Geocoder.on_save?()}>
+                    {gettext("To look them up again, clear both fields and save.")}
+                  </span>
+                </span>
+              </div>
                   label={gettext("Phone")}
                   placeholder={gettext("+1 234 567 890")}
                 />
@@ -1177,3 +1194,16 @@ defmodule PhoenixKitLocations.Web.LocationFormLive do
     end
   end
 end
+  # The geocoder answered `:not_found` for the address the row holds now
+  # (`geocode_miss`) while the row has coordinates: they were not looked up
+  # from this address (kept from an earlier one, or typed by hand), so the
+  # form says so rather than clearing them. Manual and geocoded coordinates
+  # are not told apart, which is why they are never dropped.
+  defp coordinates_unverified?(:edit, %Location{} = location) do
+    not is_nil(location.latitude) and not is_nil(location.longitude) and
+      is_binary(location.geocode_miss) and
+      location.geocode_miss == PhoenixKitLocations.Geocoding.address_fingerprint(location)
+  end
+
+  defp coordinates_unverified?(_action, _location), do: false
+
