@@ -14,6 +14,15 @@ defmodule PhoenixKitLocations.Web.ProjectSitesLive do
   account the viewer can't open under `/admin/locations`. The gate is who may
   edit the project's config.
 
+  A configured value that is not a location id, and an id whose location
+  cannot be loaded (deleted, or a read failure), are counted and reported
+  on the tab, each with its own line, never silently dropped; the location form shows each location's id
+  to `manage_all` users so it can be copied into the config. "Open location"
+  is rendered only for a viewer the location form would let in (the base
+  `locations` permission, and `manage_all` or owning the row, the rule
+  `Policy.get_location/2` applies), so
+  nobody is sent to a "Location not found" page.
+
   Off-router-mountable: no `handle_params/3` (the hub's hard requirement).
   """
 
@@ -27,28 +36,29 @@ defmodule PhoenixKitLocations.Web.ProjectSitesLive do
 
   import PhoenixKitLocations.Web.Components.LocationSummary
 
-  alias PhoenixKitLocations.{Locations, Paths}
+  alias PhoenixKit.Users.Auth
+  alias PhoenixKit.Users.Auth.Scope
+  alias PhoenixKitLocations.{Locations, Paths, Policy}
 
   @impl true
   def mount(_params, session, socket) do
     put_embed_locale(session)
 
-    uuids =
-      session
-      |> get_in(["config", "location_uuids"])
-      |> parse_uuids()
+    entries = session |> get_in(["config", "location_uuids"]) |> config_entries()
+    scope = socket.assigns[:phoenix_kit_current_scope] || session_scope(session)
 
-    locations =
-      uuids
-      |> Enum.map(&safe_get/1)
-      |> Enum.reject(&is_nil/1)
+    {ids, malformed} = Enum.split_with(entries, &match?({:ok, _}, Ecto.UUID.cast(&1)))
+    locations = ids |> Enum.map(&safe_get/1) |> Enum.reject(&is_nil/1)
 
     {:ok,
      assign(socket,
        locations: locations,
-       cover_urls: cover_urls(locations, socket.assigns[:phoenix_kit_current_scope]),
+       cover_urls: cover_urls(locations, scope),
+       openable: openable_uuids(scope, locations),
        locale: session["locale"],
-       configured?: uuids != []
+       configured?: entries != [],
+       malformed_count: length(malformed),
+       missing_count: length(ids) - length(locations)
      )}
   end
 
@@ -63,14 +73,60 @@ defmodule PhoenixKitLocations.Web.ProjectSitesLive do
 
   defp put_embed_locale(_session), do: :ok
 
-  defp parse_uuids(value) when is_binary(value) do
+  # Every non-blank comma-separated value, valid id or not: what the
+  # project's config names, so the tab can say how many of them it could
+  # not show.
+  defp config_entries(value) when is_binary(value) do
     value
     |> String.split(",")
     |> Enum.map(&String.trim/1)
-    |> Enum.filter(fn candidate -> match?({:ok, _}, Ecto.UUID.cast(candidate)) end)
+    |> Enum.reject(&(&1 == ""))
   end
 
-  defp parse_uuids(_), do: []
+  defp config_entries(_), do: []
+
+  # The hub's tab session carries the viewer as `current_user_uuid`, not a
+  # scope (a `live_render`ed LiveView gets no `on_mount`), so the viewer's
+  # permissions are resolved here. Any failure is "no viewer": the tab still
+  # renders, only without the link-outs.
+  defp session_scope(%{"current_user_uuid" => uuid}) when is_binary(uuid) do
+    case Auth.get_user(uuid) do
+      %{uuid: _} = user -> Scope.for_user(user)
+      _ -> nil
+    end
+  rescue
+    _ -> nil
+  catch
+    :exit, _ -> nil
+  end
+
+  defp session_scope(_session), do: nil
+
+  # The locations whose edit form this viewer may open: the form needs the
+  # base permission (its admin route) and resolves the row through
+  # `Policy.get_location/2`, which pins a viewer without `manage_all` to
+  # their own owners. Decided from the rows already loaded, with the same
+  # rule, so the tab makes no query per card.
+  defp openable_uuids(%Scope{} = scope, locations) do
+    cond do
+      not Scope.can?(scope, "locations") ->
+        MapSet.new()
+
+      Policy.manage_all?(scope) ->
+        MapSet.new(locations, & &1.uuid)
+
+      true ->
+        owners = scope |> Policy.owner_uuids() |> MapSet.new()
+
+        for location <- locations,
+            is_binary(location.owner_uuid),
+            MapSet.member?(owners, location.owner_uuid),
+            into: MapSet.new(),
+            do: location.uuid
+    end
+  end
+
+  defp openable_uuids(_scope, _locations), do: MapSet.new()
 
   # A locations DB hiccup or stale uuid degrades to a missing card — a
   # contributed extension tab must never crash the host project page.
@@ -93,6 +149,20 @@ defmodule PhoenixKitLocations.Web.ProjectSitesLive do
   def render(assigns) do
     ~H"""
     <div class="flex flex-col gap-3">
+      <p :if={@malformed_count > 0} id="sites-malformed-config" class="text-sm text-warning">
+        {ngettext(
+          "%{count} configured value is not a location id.",
+          "%{count} configured values are not location ids.",
+          @malformed_count
+        )}
+      </p>
+      <p :if={@missing_count > 0} id="sites-missing-config" class="text-sm text-warning">
+        {ngettext(
+          "%{count} configured location could not be loaded: it was deleted or is unavailable.",
+          "%{count} configured locations could not be loaded: they were deleted or are unavailable.",
+          @missing_count
+        )}
+      </p>
       <%= if @locations == [] do %>
         <.empty_state
           variant="card"
@@ -117,7 +187,7 @@ defmodule PhoenixKitLocations.Web.ProjectSitesLive do
           <div :for={location <- @locations} class="card border border-base-200 bg-base-100">
             <div class="card-body py-4 gap-1">
               <.location_summary location={location} cover_urls={@cover_urls} locale={@locale} />
-              <div class="card-actions justify-end mt-1">
+              <div :if={MapSet.member?(@openable, location.uuid)} class="card-actions justify-end mt-1">
                 <.button variant="ghost" size="xs" navigate={Paths.location_edit(location.uuid)}>
                   {gettext("Open location")}
                 </.button>

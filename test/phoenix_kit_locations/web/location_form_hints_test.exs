@@ -75,4 +75,43 @@ defmodule PhoenixKitLocations.Web.LocationFormHintsTest do
       assert Locations.linked_type_uuids(location.uuid) == []
     end
   end
+
+  describe "location id" do
+    test "a site-wide manager sees the id to copy into a project's Sites config",
+         %{conn: conn} do
+      location = fixture_location()
+      {:ok, view, _html} = live(conn, edit_path(location))
+
+      assert has_element?(view, ~s(#location-id-value[value="#{location.uuid}"]))
+      assert has_element?(view, "#location-id-copy[phx-hook=CopyToClipboard]")
+    end
+
+    test "an owner-scoped user and the new form show no id", %{conn: conn} do
+      {:ok, view, _html} = live(conn, "/admin/locations/new")
+      refute has_element?(view, "#location-id-value")
+
+      user = fixture_user()
+      location = owned_location(user)
+
+      conn =
+        put_test_scope(
+          conn,
+          fake_scope(user_uuid: user.uuid, email: user.email, permissions: ["locations"])
+        )
+
+      {:ok, view, _html} = live(conn, edit_path(location))
+      refute has_element?(view, "#location-id-value")
+    end
+  end
+
+  # The owner is an option of `create_location/2`, not an attribute.
+  defp owned_location(owner, name \\ nil) do
+    {:ok, location} =
+      PhoenixKitLocations.Locations.create_location(
+        %{name: name || "Own #{System.unique_integer([:positive])}"},
+        owner_uuid: owner.uuid
+      )
+
+    location
+  end
 end

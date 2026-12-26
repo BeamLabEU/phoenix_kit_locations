@@ -895,13 +895,6 @@ defmodule PhoenixKitLocations.Web.LocationFormLive do
               <p class="-mt-2 text-xs text-base-content/60">
                 {coordinates_hint()}
               </p>
-
-              <.section_header icon="hero-envelope" title={gettext("Contact")} />
-
-              <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
-                <.input
-                  field={@form[:phone]}
-                  type="tel"
               <div
                 :if={@coordinates_unverified}
                 id="coordinates-unverified"
@@ -918,6 +911,13 @@ defmodule PhoenixKitLocations.Web.LocationFormLive do
                   </span>
                 </span>
               </div>
+
+              <.section_header icon="hero-envelope" title={gettext("Contact")} />
+
+              <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                <.input
+                  field={@form[:phone]}
+                  type="tel"
                   label={gettext("Phone")}
                   placeholder={gettext("+1 234 567 890")}
                 />
@@ -1028,6 +1028,37 @@ defmodule PhoenixKitLocations.Web.LocationFormLive do
                 placeholder={gettext("Notes only visible to admins...")}
                 class="min-h-[5rem]"
               />
+
+              <%!-- The id the projects Sites tab is configured with
+                   (`ProjectSitesLive`): shown so it can be copied. --%>
+              <div :if={@mode == :all and @action == :edit} class="flex flex-col gap-1">
+                <span class="text-sm font-medium">{gettext("Location ID")}</span>
+                <div class="flex items-center gap-2">
+                  <input
+                    id="location-id-value"
+                    type="text"
+                    readonly
+                    value={@location.uuid}
+                    class="input input-sm w-full font-mono"
+                    aria-label={gettext("Location ID")}
+                  />
+                  <button
+                    type="button"
+                    id="location-id-copy"
+                    phx-hook="CopyToClipboard"
+                    data-copy-target="#location-id-value"
+                    class="btn btn-sm btn-outline"
+                  >
+                    <span data-copy-idle>{gettext("Copy")}</span><span
+                      data-copy-feedback
+                      class="hidden"
+                    >{gettext("Copied!")}</span>
+                  </button>
+                </div>
+                <p class="text-xs text-base-content/60">
+                  {gettext("Use this id to link the location to a project's Sites tab.")}
+                </p>
+              </div>
 
               <.select
                 field={@form[:status]}
@@ -1196,14 +1227,6 @@ defmodule PhoenixKitLocations.Web.LocationFormLive do
   defp feature_label("cctv"), do: gettext("CCTV")
   defp feature_label(key), do: key
 
-  defp coordinates_hint do
-    if PhoenixKitLocations.Geocoder.on_save?() do
-      gettext("Decimal degrees. Leave blank to look them up from the address after saving.")
-    else
-      gettext("Decimal degrees (WGS 84), for maps and distance search. Optional.")
-    end
-  end
-end
   # The geocoder answered `:not_found` for the address the row holds now
   # (`geocode_miss`) while the row has coordinates: they were not looked up
   # from this address (kept from an earlier one, or typed by hand), so the
@@ -1217,3 +1240,11 @@ end
 
   defp coordinates_unverified?(_action, _location), do: false
 
+  defp coordinates_hint do
+    if PhoenixKitLocations.Geocoder.on_save?() do
+      gettext("Decimal degrees. Leave blank to look them up from the address after saving.")
+    else
+      gettext("Decimal degrees (WGS 84), for maps and distance search. Optional.")
+    end
+  end
+end
