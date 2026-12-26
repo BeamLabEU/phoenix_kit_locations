@@ -155,12 +155,17 @@ defmodule PhoenixKitLocations.Web.LocationStructureLive do
   # Read fresh, not from `@tree`: a files folder claimed by an upload is
   # written straight to the row, and the tree node loaded before it would
   # re-mount the Files card without the folder (and the form on old values).
-  def handle_event("select_space", %{"uuid" => uuid}, socket) do
-    case space_in_location(socket, uuid) do
-      nil -> {:noreply, socket}
-      space -> {:noreply, assign_selected_space(socket, space)}
-    end
+  # Clicking the node already open while its featured image has a staged
+  # change keeps the panel as it is (a re-mount would drop the change);
+  # selecting another space discards it, as the panel's hint says.
+  def handle_event("select_space", %{"uuid" => uuid}, socket)
+      when uuid == socket.assigns.selected_uuid and is_binary(uuid) do
+    if featured_unsaved?(socket.assigns),
+      do: {:noreply, socket},
+      else: select_space(socket, uuid)
   end
+
+  def handle_event("select_space", %{"uuid" => uuid}, socket), do: select_space(socket, uuid)
 
   # ── Detail panel — multilang language switch ─────────────────────
 
@@ -608,7 +613,17 @@ defmodule PhoenixKitLocations.Web.LocationStructureLive do
 
               <%!-- Hand-rolled rather than core's `form_actions`: Save is
                    disabled while uploads are in flight, which it can't do. --%>
-              <div class="flex justify-end pt-2">
+              <div class="flex items-center justify-end gap-3 pt-2">
+                <span
+                  :if={featured_unsaved?(assigns)}
+                  id="space-featured-unsaved"
+                  role="status"
+                  class="text-xs text-warning"
+                >
+                  {gettext(
+                    "Featured image changed: save to keep it. Selecting another space discards the change."
+                  )}
+                </span>
                 <button
                   type="submit"
                   class="btn btn-primary btn-sm phx-submit-loading:opacity-75"
@@ -656,12 +671,18 @@ defmodule PhoenixKitLocations.Web.LocationStructureLive do
   # the selected space was loaded with counts. Otherwise the stored pointer
   # wins at save, so another session's image is never erased by a panel that
   # did not touch it.
-  defp changed_featured?(socket) do
-    staged = Attachments.state(socket, socket.assigns.selected_uuid).featured_image_uuid
-    loaded = (socket.assigns.selected_space.data || %{})["featured_image_uuid"]
+  defp changed_featured?(socket), do: featured_unsaved?(socket.assigns)
 
-    Policy.manage_all?(socket.assigns[:phoenix_kit_current_scope]) and staged != loaded
+  # The same test from the render's assigns: the staged pick is kept only
+  # until Save (selecting another space drops it), so the panel says so.
+  defp featured_unsaved?(%{selected_space: %{} = space, selected_uuid: scope} = assigns) do
+    staged = Attachments.state(%{assigns: assigns}, scope).featured_image_uuid
+    loaded = (space.data || %{})["featured_image_uuid"]
+
+    Policy.manage_all?(assigns[:phoenix_kit_current_scope]) and staged != loaded
   end
+
+  defp featured_unsaved?(_assigns), do: false
 
   # Scope is always the selected Space's uuid here.
   defp attachment_event("open_featured_image_picker", %{"scope" => scope}, socket),
@@ -851,6 +872,14 @@ defmodule PhoenixKitLocations.Web.LocationStructureLive do
   end
 
   # ── Detail panel — selection state ─────────────────────────────────
+
+  # The node's row read fresh (see the `select_space` event), then selected.
+  defp select_space(socket, uuid) do
+    case space_in_location(socket, uuid) do
+      nil -> {:noreply, socket}
+      space -> {:noreply, assign_selected_space(socket, space)}
+    end
+  end
 
   # Selects `space` and loads everything the detail panel needs to
   # render it: the working changeset/form pair and its Attachments

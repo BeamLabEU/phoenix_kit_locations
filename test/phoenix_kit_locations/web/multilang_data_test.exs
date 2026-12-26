@@ -423,4 +423,36 @@ defmodule PhoenixKitLocations.Web.MultilangDataTest do
       refute_pointers_in_languages(saved.data)
     end
   end
+
+  describe "space featured image, staged until Save" do
+    test "a staged change is flagged as unsaved until Save; another space drops it", ctx do
+      location = fixture_location()
+      space = location |> new_space("Ground") |> put_data(ctx.pointers)
+
+      {:ok, view, _html} = live(ctx.conn, "/admin/locations/#{location.uuid}/structure")
+      html = render_click(view, "select_space", %{"uuid" => space.uuid})
+      refute html =~ "space-featured-unsaved"
+
+      html = render_click(view, "clear_featured_image", %{"scope" => space.uuid})
+      assert html =~ "space-featured-unsaved"
+
+      # Clicking the open node again keeps the staged change.
+      assert render_click(view, "select_space", %{"uuid" => space.uuid}) =~
+               "space-featured-unsaved"
+
+      # Selecting another space discards it, as the hint says.
+      other = new_space(location, "First")
+      render_click(view, "select_space", %{"uuid" => other.uuid})
+      html = render_click(view, "select_space", %{"uuid" => space.uuid})
+      refute html =~ "space-featured-unsaved"
+
+      assert Repo.get!(Space, space.uuid).data["featured_image_uuid"] ==
+               ctx.pointers["featured_image_uuid"]
+
+      render_click(view, "clear_featured_image", %{"scope" => space.uuid})
+      html = view |> form("#space-detail-form", space: %{name: "Ground"}) |> render_submit()
+      refute html =~ "space-featured-unsaved"
+      refute Map.has_key?(Repo.get!(Space, space.uuid).data, "featured_image_uuid")
+    end
+  end
 end
