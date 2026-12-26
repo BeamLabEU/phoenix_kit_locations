@@ -53,4 +53,26 @@ defmodule PhoenixKitLocations.Web.LocationFormHintsTest do
       refute has_element?(view, "#coordinates-unverified")
     end
   end
+
+  describe "inactive linked types" do
+    test "a linked inactive type shows as a chip marked inactive and can be removed",
+         %{conn: conn} do
+      location = fixture_location()
+      retired = fixture_location_type(%{name: "Retired kind", status: "inactive"})
+      _unlinked = fixture_location_type(%{name: "Unused retired", status: "inactive"})
+      {:ok, _} = Locations.sync_location_types(location.uuid, [retired.uuid])
+
+      {:ok, view, html} = live(conn, edit_path(location))
+      assert html =~ "Retired kind"
+      assert html =~ "(inactive)"
+      refute html =~ "Unused retired"
+
+      render_click(view, "toggle_type", %{"uuid" => retired.uuid})
+
+      {:error, {:live_redirect, _}} =
+        view |> form("#location-form", location: %{}) |> render_submit()
+
+      assert Locations.linked_type_uuids(location.uuid) == []
+    end
+  end
 end

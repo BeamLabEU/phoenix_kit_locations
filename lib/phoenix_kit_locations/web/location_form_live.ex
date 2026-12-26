@@ -94,7 +94,7 @@ defmodule PhoenixKitLocations.Web.LocationFormLive do
          |> push_navigate(to: Paths.index())}
 
       {location, changeset, linked_type_uuids} ->
-        all_types = safe_list_location_types()
+        all_types = safe_list_location_types(linked_type_uuids)
 
         {:ok,
          socket
@@ -181,8 +181,15 @@ defmodule PhoenixKitLocations.Web.LocationFormLive do
       []
   end
 
-  defp safe_list_location_types do
-    Locations.list_location_types(status: "active")
+  # The active types are offered; an inactive one shows only while it is
+  # linked, marked inactive, so the link can be seen and removed here.
+  defp safe_list_location_types(linked_type_uuids) do
+    linked = MapSet.new(linked_type_uuids)
+
+    Enum.filter(
+      Locations.list_location_types(),
+      &(&1.status == "active" or MapSet.member?(linked, &1.uuid))
+    )
   rescue
     error ->
       Logger.error("Failed to load location types: #{inspect(error)}")
@@ -970,6 +977,9 @@ defmodule PhoenixKitLocations.Web.LocationFormLive do
                       class="h-3.5 w-3.5"
                     />
                     {t.name}
+                    <span :if={t.status != "active"} class="opacity-70">
+                      ({gettext("inactive")})
+                    </span>
                   </label>
                 </div>
               </div>
