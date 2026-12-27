@@ -136,6 +136,40 @@ defmodule PhoenixKitLocations.Web.LocationFormUploadTest do
     assert files_named(["lost.pdf"]) == []
   end
 
+  test "an upload finishing after manage_all was lost is cancelled, not stored", %{conn: conn} do
+    location = fixture_location()
+    {:ok, view, _html} = live(conn, "/admin/locations/#{location.uuid}/edit")
+    render_click(view, "set_active_upload_scope", %{"scope" => "location"})
+
+    # The permission goes while the page stays open (core swaps the scope).
+    :sys.replace_state(view.pid, fn state ->
+      scope = %{
+        state.socket.assigns.phoenix_kit_current_scope
+        | cached_permissions: MapSet.new(["locations"])
+      }
+
+      %{state | socket: Phoenix.Component.assign(state.socket, :phoenix_kit_current_scope, scope)}
+    end)
+
+    file =
+      file_input(view, "#location-form", :attachment_files, [
+        %{
+          last_modified: 1_700_000_000_000,
+          name: "late.pdf",
+          content: "x",
+          type: "application/pdf"
+        }
+      ])
+
+    capture_log(fn -> render_upload(file, "late.pdf") end)
+    html = render(view)
+
+    assert html =~ "You don&#39;t have permission to do that."
+    refute html =~ "late.pdf"
+    assert files_named(["late.pdf"]) == []
+    refute Map.has_key?(Repo.reload(location).data || %{}, "files_folder_uuid")
+  end
+
   defp files_named(names),
     do: Repo.all(from(f in StorageFile, where: f.original_file_name in ^names))
 end

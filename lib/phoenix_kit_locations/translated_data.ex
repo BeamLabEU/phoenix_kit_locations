@@ -12,9 +12,12 @@ defmodule PhoenixKitLocations.TranslatedData do
 
     * **The main-language entry mirrors the columns.** `name`,
       `description` (and a location's `public_notes`) are the main-language
-      values; readers (`Spaces.translated_name/2`, `PlacePicker`) resolve a
-      language as main entry ⊕ that language's overrides, so a stale main
-      entry shows an old name. Only the form writes that entry, while a
+      values. `Spaces.translated_name/2` (and `PlacePicker` through it)
+      reads the column for the main language and a language's own entry
+      otherwise, falling back to the column. Core's merged read
+      (`Multilang.get_language_data/2`) instead resolves a language as
+      main entry ⊕ that language's overrides, so there a stale main entry
+      would show an old name. Only the form writes that entry, while a
       tree rename, a host's `update_location/3` or a save with multilingual
       content off change the column alone. `normalize_changeset/2` copies
       the columns into it on every write (a blank column drops the key,
