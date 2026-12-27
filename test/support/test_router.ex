@@ -44,6 +44,10 @@ defmodule PhoenixKitLocations.Test.Router do
       # Test-only host for `PlacePicker` LiveComponent events — no
       # real-UI equivalent, see `PlacePickerHarnessLive`.
       live("/__test__/place-picker", PlacePickerHarnessLive, :index)
+
+      # Test-only mount of the projects hub's Sites tab with a scope on the
+      # socket (the hub `live_render`s it with a session instead).
+      live("/__test__/project-sites", ProjectSitesLive, :index)
     end
   end
 end

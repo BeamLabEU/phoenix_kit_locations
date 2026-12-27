@@ -404,7 +404,8 @@ defmodule PhoenixKitLocations.Web.LocationFormLiveTest do
       refute rendered =~ "Similar address found at"
     end
 
-    test "warning clears on subsequent validate event", %{conn: conn} do
+    test "warning survives an unrelated change and clears when the address changes",
+         %{conn: conn} do
       _existing =
         fixture_location(%{
           name: "E",
@@ -420,12 +421,37 @@ defmodule PhoenixKitLocations.Web.LocationFormLiveTest do
 
       assert warned =~ "Similar address found at"
 
+      kept =
+        view
+        |> form("#location-form", location: %{"name" => "New", "phone" => "555"})
+        |> render_change()
+
+      assert kept =~ "Similar address found at"
+
       cleared =
         view
-        |> form("#location-form", location: %{"name" => "New"})
+        |> form("#location-form", location: %{"address_line_1" => "13 Oak St"})
         |> render_change()
 
       refute cleared =~ "Similar address found at"
+    end
+
+    test "editing only the street of a filled address is checked on its blur", %{conn: conn} do
+      _existing =
+        fixture_location(%{name: "Twin", address_line_1: "5 Elm St", city: "C", postal_code: "7"})
+
+      location =
+        fixture_location(%{name: "Mine", address_line_1: "4 Elm St", city: "C", postal_code: "7"})
+
+      {:ok, view, _html} = live(conn, "/admin/locations/#{location.uuid}/edit")
+
+      view
+      |> form("#location-form", location: %{"address_line_1" => "5 Elm St"})
+      |> render_change()
+
+      rendered = view |> element(~s|input[name="location[address_line_1]"]|) |> render_blur()
+
+      assert rendered =~ "Similar address found at: Twin"
     end
 
     test "excludes self on edit (no warning when address matches own record)", %{conn: conn} do

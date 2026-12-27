@@ -14,8 +14,10 @@ defmodule PhoenixKitLocations.Web.LocationFormLive do
       owner card, Files card or internal notes (the `notes` param is dropped
       server-side).
 
-  `@mode` only drives rendering. Every write re-reads the live scope, so a
-  mid-session role switch can never widen what a save does.
+  `@mode` drives rendering. Every write re-reads the live scope, so a
+  mid-session role switch can never widen what a save does; the owner is the
+  one write that also needs `@mode == :all`, because a form mounted without
+  the owner card holds no owner to apply.
   """
 
   use Phoenix.LiveView
@@ -92,7 +94,7 @@ defmodule PhoenixKitLocations.Web.LocationFormLive do
          |> push_navigate(to: Paths.index())}
 
       {location, changeset, linked_type_uuids} ->
-        all_types = safe_list_location_types()
+        all_types = safe_list_location_types(linked_type_uuids)
 
         {:ok,
          socket
@@ -116,7 +118,8 @@ defmodule PhoenixKitLocations.Web.LocationFormLive do
            features: location.features || %{},
            feature_keys: @feature_keys,
            address_warning: nil,
-           custom_city: custom_city?(changeset)
+           custom_city: custom_city?(changeset),
+           coordinates_unverified: coordinates_unverified?(action, location)
          )
          |> assign_form(changeset)
          |> mount_multilang(open_on: if(action == :edit, do: :viewing_language, else: :primary))
@@ -178,8 +181,15 @@ defmodule PhoenixKitLocations.Web.LocationFormLive do
       []
   end
 
-  defp safe_list_location_types do
-    Locations.list_location_types(status: "active")
+  # The active types are offered; an inactive one shows only while it is
+  # linked, marked inactive, so the link can be seen and removed here.
+  defp safe_list_location_types(linked_type_uuids) do
+    linked = MapSet.new(linked_type_uuids)
+
+    Enum.filter(
+      Locations.list_location_types(),
+      &(&1.status == "active" or MapSet.member?(linked, &1.uuid))
+    )
   rescue
     error ->
       Logger.error("Failed to load location types: #{inspect(error)}")
@@ -317,10 +327,18 @@ defmodule PhoenixKitLocations.Web.LocationFormLive do
       |> Locations.change_location(params)
       |> Map.put(:action, :validate)
 
+    # The duplicate warning describes the address it was computed for: it
+    # stays through edits elsewhere in the form and goes once the address
+    # changes (the next blur checks the new one).
+    address_warning =
+      if address_changed?(socket.assigns.changeset, changeset),
+        do: nil,
+        else: socket.assigns.address_warning
+
     {:noreply,
      socket
      |> assign_form(changeset)
-     |> assign(features: features, address_warning: nil, custom_city: custom_city)}
+     |> assign(features: features, address_warning: address_warning, custom_city: custom_city)}
   end
 
   def handle_event("toggle_custom_city", _params, socket) do
@@ -489,6 +507,14 @@ defmodule PhoenixKitLocations.Web.LocationFormLive do
   defp uploads_in_flight?(assigns),
     do: match?(%{attachment_files: %{entries: [_ | _]}}, assigns[:uploads])
 
+  # The fields `check_address` compares (`Locations.find_similar_addresses/5`).
+  defp address_changed?(old_changeset, new_changeset) do
+    Enum.any?(
+      [:address_line_1, :city, :postal_code, :country],
+      &(Ecto.Changeset.get_field(old_changeset, &1) != Ecto.Changeset.get_field(new_changeset, &1))
+    )
+  end
+
   # Without `manage_all` a new location must have the signed-in user to own
   # it; with neither, nothing is created (fail closed, never a global row).
   defp save_location(socket, :new, params) do
@@ -579,10 +605,14 @@ defmodule PhoenixKitLocations.Web.LocationFormLive do
     Policy.get_location(socket.assigns[:phoenix_kit_current_scope], socket.assigns.location.uuid)
   end
 
+  # The staged owner counts only when the owner card was on the page
+  # (`@mode == :all`): a form mounted in `:own` mode never loaded `@owner`,
+  # so its nil is "not offered", not a pick of "no owner" - even when the
+  # live scope has gained `manage_all` since.
   defp maybe_apply_owner(socket, location) do
     owner_uuid = socket.assigns.owner && socket.assigns.owner.uuid
 
-    if not manage_all?(socket) or owner_uuid == location.owner_uuid do
+    if not owner_card?(socket) or owner_uuid == location.owner_uuid do
       socket
     else
       case Locations.set_location_owner(location, owner_uuid, Actor.opts(socket)) do
@@ -773,6 +803,7 @@ defmodule PhoenixKitLocations.Web.LocationFormLive do
                 type="text"
                 label={gettext("Address Line 1")}
                 placeholder={gettext("Street address, P.O. box")}
+                phx-blur="check_address"
               />
 
               <.input
@@ -782,10 +813,11 @@ defmodule PhoenixKitLocations.Web.LocationFormLive do
                 placeholder={gettext("Apartment, suite, unit, building, floor")}
               />
 
-              <%!-- `check_address` reads all 3 address fields off the
-                 changeset; one blur on postal_code (the natural
-                 "I'm done with the address" point) does the same job
-                 as binding to all three. --%>
+              <%!-- `check_address` reads the address fields off the
+                 changeset. It is bound to Address Line 1 (above) and the
+                 postal code: the first and the last field of an address,
+                 so editing only the street of a filled address is checked
+                 too. --%>
               <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
                 <.select
                   :if={@address.subdivisions?}
@@ -863,6 +895,22 @@ defmodule PhoenixKitLocations.Web.LocationFormLive do
               <p class="-mt-2 text-xs text-base-content/60">
                 {coordinates_hint()}
               </p>
+              <div
+                :if={@coordinates_unverified}
+                id="coordinates-unverified"
+                role="status"
+                class="alert alert-warning text-sm -mt-2"
+              >
+                <.icon name="hero-exclamation-triangle" class="h-4 w-4" />
+                <span>
+                  {gettext(
+                    "The geocoder could not find this address, so these coordinates were not looked up from it. Check that they still belong to this address."
+                  )}
+                  <span :if={PhoenixKitLocations.Geocoder.on_save?()}>
+                    {gettext("To look them up again, clear both fields and save.")}
+                  </span>
+                </span>
+              </div>
 
               <.section_header icon="hero-envelope" title={gettext("Contact")} />
 
@@ -929,6 +977,9 @@ defmodule PhoenixKitLocations.Web.LocationFormLive do
                       class="h-3.5 w-3.5"
                     />
                     {t.name}
+                    <span :if={t.status != "active"} class="opacity-70">
+                      ({gettext("inactive")})
+                    </span>
                   </label>
                 </div>
               </div>
@@ -977,6 +1028,37 @@ defmodule PhoenixKitLocations.Web.LocationFormLive do
                 placeholder={gettext("Notes only visible to admins...")}
                 class="min-h-[5rem]"
               />
+
+              <%!-- The id the projects Sites tab is configured with
+                   (`ProjectSitesLive`): shown so it can be copied. --%>
+              <div :if={@mode == :all and @action == :edit} class="flex flex-col gap-1">
+                <span class="text-sm font-medium">{gettext("Location ID")}</span>
+                <div class="flex items-center gap-2">
+                  <input
+                    id="location-id-value"
+                    type="text"
+                    readonly
+                    value={@location.uuid}
+                    class="input input-sm w-full font-mono"
+                    aria-label={gettext("Location ID")}
+                  />
+                  <button
+                    type="button"
+                    id="location-id-copy"
+                    phx-hook="CopyToClipboard"
+                    data-copy-target="#location-id-value"
+                    class="btn btn-sm btn-outline"
+                  >
+                    <span data-copy-idle>{gettext("Copy")}</span><span
+                      data-copy-feedback
+                      class="hidden"
+                    >{gettext("Copied!")}</span>
+                  </button>
+                </div>
+                <p class="text-xs text-base-content/60">
+                  {gettext("Use this id to link the location to a project's Sites tab.")}
+                </p>
+              </div>
 
               <.select
                 field={@form[:status]}
@@ -1046,11 +1128,16 @@ defmodule PhoenixKitLocations.Web.LocationFormLive do
   # Every security decision reads the LIVE scope, never the mount-time `@mode`.
   defp manage_all?(socket), do: Policy.manage_all?(socket.assigns[:phoenix_kit_current_scope])
 
+  # The owner card is offered at mount (`@mode == :all`) and its pick is
+  # honoured only while the live scope still holds `manage_all`.
+  defp owner_card?(socket), do: socket.assigns.mode == :all and manage_all?(socket)
+
   # A new location's owner: the picked owner (or nil = global) for a
-  # site-wide manager, otherwise the user's organization when they belong to
-  # one (so teammates share it), else the user (`Policy.new_owner_uuid/1`).
+  # site-wide manager who was offered the owner card, otherwise the user's
+  # organization when they belong to one (so teammates share it), else the
+  # user (`Policy.new_owner_uuid/1`).
   defp owner_opts(socket) do
-    if manage_all?(socket) do
+    if owner_card?(socket) do
       [owner_uuid: socket.assigns.owner && socket.assigns.owner.uuid]
     else
       [owner_uuid: Policy.new_owner_uuid(socket.assigns[:phoenix_kit_current_scope])]
@@ -1139,6 +1226,19 @@ defmodule PhoenixKitLocations.Web.LocationFormLive do
   defp feature_label("security"), do: gettext("24/7 Security")
   defp feature_label("cctv"), do: gettext("CCTV")
   defp feature_label(key), do: key
+
+  # The geocoder answered `:not_found` for the address the row holds now
+  # (`geocode_miss`) while the row has coordinates: they were not looked up
+  # from this address (kept from an earlier one, or typed by hand), so the
+  # form says so rather than clearing them. Manual and geocoded coordinates
+  # are not told apart, which is why they are never dropped.
+  defp coordinates_unverified?(:edit, %Location{} = location) do
+    not is_nil(location.latitude) and not is_nil(location.longitude) and
+      is_binary(location.geocode_miss) and
+      location.geocode_miss == PhoenixKitLocations.Geocoding.address_fingerprint(location)
+  end
+
+  defp coordinates_unverified?(_action, _location), do: false
 
   defp coordinates_hint do
     if PhoenixKitLocations.Geocoder.on_save?() do

@@ -40,7 +40,8 @@ defmodule PhoenixKitLocations.Web.LocationsLive do
        owner_filter: :all,
        owners: %{},
        cover_urls: %{},
-       confirm_delete: nil
+       confirm_delete: nil,
+       delete_space_count: 0
      )}
   end
 
@@ -148,8 +149,12 @@ defmodule PhoenixKitLocations.Web.LocationsLive do
   # ── Event handlers ──────────────────────────────────────────────
 
   @impl true
+  # A location's spaces CASCADE with it: counted once here, so the modal
+  # can say how many go (as deleting one space reports its descendants).
   def handle_event("show_delete_confirm", %{"uuid" => uuid, "type" => type}, socket) do
-    {:noreply, assign(socket, :confirm_delete, {type, uuid})}
+    space_count = if type == "location", do: safe_space_count(socket, uuid), else: 0
+
+    {:noreply, assign(socket, confirm_delete: {type, uuid}, delete_space_count: space_count)}
   end
 
   def handle_event("delete_location", _params, socket) do
@@ -282,7 +287,7 @@ defmodule PhoenixKitLocations.Web.LocationsLive do
         on_cancel="cancel_delete"
         title={gettext("Delete Location")}
         title_icon="hero-trash"
-        messages={[{:warning, gettext("This will permanently delete this location. This cannot be undone.")}]}
+        messages={[{:warning, location_delete_warning(@delete_space_count)}]}
         confirm_text={gettext("Delete")}
         danger={true}
       />
@@ -511,4 +516,25 @@ defmodule PhoenixKitLocations.Web.LocationsLive do
   defp status_label("active"), do: gettext("Active")
   defp status_label("inactive"), do: gettext("Inactive")
   defp status_label(other), do: other
+
+  defp location_delete_warning(0),
+    do: gettext("This will permanently delete this location. This cannot be undone.")
+
+  defp location_delete_warning(count) do
+    ngettext(
+      "This will permanently delete this location and its %{count} space. This cannot be undone.",
+      "This will permanently delete this location and its %{count} spaces. This cannot be undone.",
+      count
+    )
+  end
+
+  # Only for a location this scope may delete: no count for a foreign uuid.
+  defp safe_space_count(socket, uuid) do
+    case Policy.get_location(socket.assigns[:phoenix_kit_current_scope], uuid) do
+      nil -> 0
+      location -> PhoenixKitLocations.Spaces.count_for_location(location.uuid)
+    end
+  rescue
+    _ -> 0
+  end
 end

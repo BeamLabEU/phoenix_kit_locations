@@ -238,7 +238,7 @@ defmodule PhoenixKitLocations.Web.Components.PlacePicker do
       [status: "active", type_uuid: socket.assigns.location_type_uuid]
       |> put_owner_opt(socket.assigns.owner_filter)
       |> Locations.list_locations()
-      |> filter_by_query(socket.assigns.query)
+      |> filter_by_query(socket.assigns.query, socket.assigns.locale)
 
     assign(socket, :matches, matches)
   end
@@ -280,14 +280,22 @@ defmodule PhoenixKitLocations.Web.Components.PlacePicker do
 
   defp owner_allowed?(%Location{owner_uuid: owner}, {:only, owner_uuid}), do: owner == owner_uuid
 
-  defp filter_by_query(locations, query) do
+  # Matches the name the row is labelled with (the `:locale` translation) as
+  # well as the primary-language column, so typing what is on screen finds it.
+  defp filter_by_query(locations, query, locale) do
     case String.trim(query || "") do
       "" ->
         locations
 
       trimmed ->
         needle = String.downcase(trimmed)
-        Enum.filter(locations, &String.contains?(String.downcase(&1.name), needle))
+
+        Enum.filter(locations, fn location ->
+          Enum.any?(
+            [location.name, Spaces.translated_name(location, locale)],
+            &(is_binary(&1) and String.contains?(String.downcase(&1), needle))
+          )
+        end)
     end
   end
 
