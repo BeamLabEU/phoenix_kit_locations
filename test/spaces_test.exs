@@ -139,6 +139,27 @@ defmodule PhoenixKitLocations.SpacesTest do
     end
   end
 
+  describe "malformed uuids" do
+    test "get_space/1 answers nil" do
+      assert Spaces.get_space("not-a-uuid") == nil
+    end
+
+    test "a malformed parent is :parent_not_found on create and update" do
+      location = create_location()
+      space = create_space(location.uuid, %{"kind" => "floor", "name" => "Floor"})
+
+      assert {:error, :parent_not_found} =
+               Spaces.create_space(%{
+                 "location_uuid" => location.uuid,
+                 "parent_uuid" => "abc",
+                 "kind" => "room",
+                 "name" => "Room"
+               })
+
+      assert {:error, :parent_not_found} = Spaces.update_space(space, %{"parent_uuid" => "abc"})
+    end
+  end
+
   describe "create_space/2 — same-Location parent invariant" do
     test "rejects a parent that lives in a different Location" do
       loc1 = create_location(%{name: "Location 1"})
@@ -250,6 +271,30 @@ defmodule PhoenixKitLocations.SpacesTest do
       stale = %{"files_folder_uuid" => Ecto.UUID.generate()}
       assert {:ok, saved} = Spaces.update_space(space, %{"data" => stale})
       assert saved.data["files_folder_uuid"] == folder
+    end
+
+    test "preserve_featured keeps the image stored since the panel opened" do
+      location = create_location()
+      space = create_space(location.uuid, %{"kind" => "room", "name" => "Room"})
+      cover = Ecto.UUID.generate()
+
+      Repo.update_all(from(s in Space, where: s.uuid == ^space.uuid),
+        set: [data: %{"featured_image_uuid" => cover}]
+      )
+
+      # `space` is the copy loaded before the image was set; its save
+      # carries a `data` of its own (a translation).
+      translation = %{"fr-FR" => %{"_name" => "Salle"}}
+
+      assert {:ok, saved} =
+               Spaces.update_space(space, %{"data" => translation}, preserve_featured: true)
+
+      assert saved.data["featured_image_uuid"] == cover
+      assert saved.data["fr-FR"] == %{"_name" => "Salle"}
+
+      # Without the option the save's own pointer (here: none) is stored.
+      assert {:ok, saved} = Spaces.update_space(space, %{"data" => translation})
+      refute Map.has_key?(saved.data, "featured_image_uuid")
     end
 
     test "allows reparenting within the same Location when no cycle would result" do

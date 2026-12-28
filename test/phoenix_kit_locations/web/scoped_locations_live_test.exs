@@ -282,6 +282,20 @@ defmodule PhoenixKitLocations.Web.ScopedLocationsLiveTest do
 
       assert Spaces.get_space(their_space.uuid).name == "Their Floor"
     end
+
+    test "selecting a space after the location was reassigned reads nothing and leaves",
+         %{conn: conn, user: user, other: other} do
+      mine = owned_location(user)
+      space = floor(mine, "Ground")
+
+      {:ok, view, _html} = live(conn, Paths.location_structure(mine.uuid))
+      {:ok, _} = Locations.set_location_owner(mine, other.uuid)
+
+      assert {:error, {:live_redirect, %{to: to}}} =
+               render_click(view, "select_space", %{"uuid" => space.uuid})
+
+      assert to == Paths.index()
+    end
   end
 
   describe "organization members" do
@@ -345,6 +359,45 @@ defmodule PhoenixKitLocations.Web.ScopedLocationsLiveTest do
                live(member_conn, Paths.location_edit(rival.uuid))
 
       assert to == Paths.index()
+    end
+  end
+
+  # What core's scope refresh does when the user's role changes while the
+  # page stays open: the socket's scope is replaced in place.
+  defp swap_scope(view, scope) do
+    :sys.replace_state(view.pid, fn state ->
+      %{state | socket: Phoenix.Component.assign(state.socket, :phoenix_kit_current_scope, scope)}
+    end)
+
+    :ok
+  end
+
+  defp manager_scope(user),
+    do: fake_scope(user_uuid: user.uuid, email: user.email)
+
+  describe "a form opened without manage_all, saved after gaining it" do
+    test "an edit keeps the location's owner", %{conn: conn, user: user} do
+      mine = owned_location(user, %{name: "Kept"})
+
+      {:ok, view, _html} = live(conn, Paths.location_edit(mine.uuid))
+      swap_scope(view, manager_scope(user))
+
+      assert {:error, {:live_redirect, _}} =
+               render_submit(view, "save", %{"location" => %{"name" => "Kept Renamed"}})
+
+      saved = TestRepo.get!(Location, mine.uuid)
+      assert saved.name == "Kept Renamed"
+      assert saved.owner_uuid == user.uuid
+    end
+
+    test "a new location is owned by the user, not global", %{conn: conn, user: user} do
+      {:ok, view, _html} = live(conn, Paths.location_new())
+      swap_scope(view, manager_scope(user))
+
+      assert {:error, {:live_redirect, _}} =
+               render_submit(view, "save", %{"location" => %{"name" => "Switched Role Site"}})
+
+      assert Locations.get_location_by(:name, "Switched Role Site").owner_uuid == user.uuid
     end
   end
 

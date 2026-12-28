@@ -25,7 +25,7 @@ defmodule PhoenixKitLocations.Web.Components.PlacePickerTest do
 
     params =
       opts
-      |> Keyword.take([:location_type_uuid, :selected_space_uuid])
+      |> Keyword.take([:location_type_uuid, :selected_space_uuid, :locale])
       |> Enum.reject(fn {_k, v} -> is_nil(v) end)
       |> Enum.map(fn {k, v} -> "#{k}=#{v}" end)
 
@@ -87,6 +87,29 @@ defmodule PhoenixKitLocations.Web.Components.PlacePickerTest do
 
       assert rendered =~ match.name
       refute rendered =~ "Downtown Office"
+    end
+
+    test "with a locale, the search matches the translated name the row shows",
+         %{conn: conn} do
+      fixture_location(%{
+        name: "Main Office",
+        data: %{
+          "_primary_language" => "en",
+          "en" => %{"_name" => "Main Office"},
+          "et" => %{"_name" => "Peakontor"}
+        }
+      })
+
+      _decoy = fixture_location(%{name: "Downtown Depot"})
+
+      {:ok, view, _html} = live(conn, harness_path(locale: "et"))
+
+      by_translation = search(view, "peak")
+      assert by_translation =~ "Peakontor"
+      refute by_translation =~ "Downtown Depot"
+
+      # The primary-language name still finds it.
+      assert search(view, "Main") =~ "Peakontor"
     end
 
     test "selecting a match swaps the combobox for its Space tree", %{conn: conn} do

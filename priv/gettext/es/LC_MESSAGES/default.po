@@ -11,45 +11,45 @@ msgstr ""
 "Language: es\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
-#: lib/phoenix_kit_locations/schemas/space.ex:138
+#: lib/phoenix_kit_locations/schemas/space.ex:143
 #, elixir-autogen, elixir-format
 msgid "Aisle"
 msgstr "Pasillo"
 
-#: lib/phoenix_kit_locations/schemas/space.ex:134
+#: lib/phoenix_kit_locations/schemas/space.ex:139
 #, elixir-autogen, elixir-format
 msgid "Floor"
 msgstr "Planta"
 
-#: lib/phoenix_kit_locations/schemas/space.ex:135
+#: lib/phoenix_kit_locations/schemas/space.ex:140
 #, elixir-autogen, elixir-format
 msgid "Room"
 msgstr "Sala"
 
-#: lib/phoenix_kit_locations/schemas/space.ex:137
+#: lib/phoenix_kit_locations/schemas/space.ex:142
 #, elixir-autogen, elixir-format
 msgid "Section"
 msgstr "Sección"
 
-#: lib/phoenix_kit_locations/schemas/space.ex:139
+#: lib/phoenix_kit_locations/schemas/space.ex:144
 #, elixir-autogen, elixir-format
 msgid "Shelf"
 msgstr "Estante"
 
-#: lib/phoenix_kit_locations/schemas/space.ex:136
+#: lib/phoenix_kit_locations/schemas/space.ex:141
 #, elixir-autogen, elixir-format
 msgid "Zone"
 msgstr "Zona"
 
-#: lib/phoenix_kit_locations/web/location_form_live.ex:999
-#: lib/phoenix_kit_locations/web/location_structure_live.ex:534
+#: lib/phoenix_kit_locations/web/location_form_live.ex:1066
+#: lib/phoenix_kit_locations/web/location_structure_live.ex:550
 #: lib/phoenix_kit_locations/web/location_type_form_live.ex:241
-#: lib/phoenix_kit_locations/web/locations_live.ex:511
+#: lib/phoenix_kit_locations/web/locations_live.ex:516
 #, elixir-autogen, elixir-format
 msgid "Active"
 msgstr "Activo"
 
-#: lib/phoenix_kit_locations/web/location_structure_live.ex:481
+#: lib/phoenix_kit_locations/web/location_structure_live.ex:497
 #, elixir-autogen, elixir-format
 msgid "Add"
 msgstr "Agregar"
@@ -60,60 +60,60 @@ msgid "Add child"
 msgstr "Agregar subespacio"
 
 #: lib/phoenix_kit_locations/web/components/space_tree.ex:134
-#: lib/phoenix_kit_locations/web/location_structure_live.ex:706
+#: lib/phoenix_kit_locations/web/location_structure_live.ex:750
 #, elixir-autogen, elixir-format
 msgid "Add root space"
 msgstr "Agregar espacio raíz"
 
-#: lib/phoenix_kit_locations/web/location_structure_live.ex:710
+#: lib/phoenix_kit_locations/web/location_structure_live.ex:754
 #, elixir-autogen, elixir-format
 msgid "Add space"
 msgstr "Agregar espacio"
 
-#: lib/phoenix_kit_locations/web/location_structure_live.ex:711
+#: lib/phoenix_kit_locations/web/location_structure_live.ex:755
 #, elixir-autogen, elixir-format
 msgid "Add space under %{name}"
 msgstr "Agregar espacio en %{name}"
 
 #: lib/phoenix_kit_locations/web/components/files_card.ex:174
-#: lib/phoenix_kit_locations/web/location_form_live.ex:1021
+#: lib/phoenix_kit_locations/web/location_form_live.ex:1088
 #, elixir-autogen, elixir-format
 msgid "Cancel"
 msgstr "Cancelar"
 
 #: lib/phoenix_kit_locations/web/components/files_card.ex:92
-#: lib/phoenix_kit_locations/web/components/place_picker.ex:406
+#: lib/phoenix_kit_locations/web/components/place_picker.ex:414
 #, elixir-autogen, elixir-format
 msgid "Change"
 msgstr "Cambiar"
 
 #: lib/phoenix_kit_locations/web/components/space_tree.ex:300
-#: lib/phoenix_kit_locations/web/location_structure_live.ex:626
-#: lib/phoenix_kit_locations/web/locations_live.ex:286
-#: lib/phoenix_kit_locations/web/locations_live.ex:297
-#: lib/phoenix_kit_locations/web/locations_live.ex:363
-#: lib/phoenix_kit_locations/web/locations_live.ex:374
-#: lib/phoenix_kit_locations/web/locations_live.ex:434
-#: lib/phoenix_kit_locations/web/locations_live.ex:444
+#: lib/phoenix_kit_locations/web/location_structure_live.ex:652
+#: lib/phoenix_kit_locations/web/locations_live.ex:291
+#: lib/phoenix_kit_locations/web/locations_live.ex:302
+#: lib/phoenix_kit_locations/web/locations_live.ex:368
+#: lib/phoenix_kit_locations/web/locations_live.ex:379
+#: lib/phoenix_kit_locations/web/locations_live.ex:439
+#: lib/phoenix_kit_locations/web/locations_live.ex:449
 #, elixir-autogen, elixir-format
 msgid "Delete"
 msgstr "Eliminar"
 
-#: lib/phoenix_kit_locations/web/location_structure_live.ex:687
+#: lib/phoenix_kit_locations/web/location_structure_live.ex:731
 #, elixir-autogen, elixir-format
 msgid "Delete \"%{name}\"? This cannot be undone."
 msgstr "¿Eliminar «%{name}»? Esta acción no se puede deshacer."
 
-#: lib/phoenix_kit_locations/web/location_structure_live.ex:623
+#: lib/phoenix_kit_locations/web/location_structure_live.ex:649
 #, elixir-autogen, elixir-format
 msgid "Delete Space"
 msgstr "Eliminar espacio"
 
-#: lib/phoenix_kit_locations/web/location_form_live.ex:743
-#: lib/phoenix_kit_locations/web/location_structure_live.ex:568
+#: lib/phoenix_kit_locations/web/location_form_live.ex:750
+#: lib/phoenix_kit_locations/web/location_structure_live.ex:584
 #: lib/phoenix_kit_locations/web/location_type_form_live.ex:228
-#: lib/phoenix_kit_locations/web/locations_live.ex:388
-#: lib/phoenix_kit_locations/web/locations_live.ex:409
+#: lib/phoenix_kit_locations/web/locations_live.ex:393
+#: lib/phoenix_kit_locations/web/locations_live.ex:414
 #, elixir-autogen, elixir-format
 msgid "Description"
 msgstr "Descripción"
@@ -133,42 +133,42 @@ msgstr "Editar ubicación"
 msgid "Edit Type"
 msgstr "Editar tipo"
 
-#: lib/phoenix_kit_locations/web/location_structure_live.ex:757
+#: lib/phoenix_kit_locations/web/location_structure_live.ex:801
 #, elixir-autogen, elixir-format
 msgid "Failed to delete space"
 msgstr "No se pudo eliminar el espacio"
 
-#: lib/phoenix_kit_locations/web/location_structure_live.ex:732
+#: lib/phoenix_kit_locations/web/location_structure_live.ex:776
 #, elixir-autogen, elixir-format
 msgid "Failed to rename space"
 msgstr "No se pudo renombrar el espacio"
 
 #: lib/phoenix_kit_locations/web/components/space_tree.ex:244
-#: lib/phoenix_kit_locations/web/location_form_live.ex:999
-#: lib/phoenix_kit_locations/web/location_structure_live.ex:534
+#: lib/phoenix_kit_locations/web/location_form_live.ex:1066
+#: lib/phoenix_kit_locations/web/location_structure_live.ex:550
 #: lib/phoenix_kit_locations/web/location_type_form_live.ex:241
-#: lib/phoenix_kit_locations/web/locations_live.ex:512
+#: lib/phoenix_kit_locations/web/locations_live.ex:517
 #, elixir-autogen, elixir-format
 msgid "Inactive"
 msgstr "Inactivo"
 
-#: lib/phoenix_kit_locations/web/location_structure_live.ex:577
+#: lib/phoenix_kit_locations/web/location_structure_live.ex:593
 #, elixir-autogen, elixir-format
 msgid "Internal notes (admin-only)"
 msgstr "Notas internas (solo administradores)"
 
-#: lib/phoenix_kit_locations/web/location_structure_live.ex:465
-#: lib/phoenix_kit_locations/web/location_structure_live.ex:526
+#: lib/phoenix_kit_locations/web/location_structure_live.ex:481
+#: lib/phoenix_kit_locations/web/location_structure_live.ex:542
 #, elixir-autogen, elixir-format
 msgid "Kind"
 msgstr "Tipo"
 
-#: lib/phoenix_kit_locations/web/location_form_live.ex:101
+#: lib/phoenix_kit_locations/web/location_form_live.ex:103
 #: lib/phoenix_kit_locations/web/location_structure_live.ex:96
 #: lib/phoenix_kit_locations/web/location_type_form_live.ex:57
 #: lib/phoenix_kit_locations/web/locations_live.ex:36
-#: lib/phoenix_kit_locations/web/locations_live.ex:82
-#: lib/phoenix_kit_locations/web/locations_live.ex:92
+#: lib/phoenix_kit_locations/web/locations_live.ex:83
+#: lib/phoenix_kit_locations/web/locations_live.ex:93
 #, elixir-format
 msgid "Locations"
 msgstr "Ubicaciones"
@@ -183,31 +183,31 @@ msgstr "Mover abajo"
 msgid "Move up"
 msgstr "Mover arriba"
 
-#: lib/phoenix_kit_locations/web/location_form_live.ex:727
-#: lib/phoenix_kit_locations/web/location_structure_live.ex:472
-#: lib/phoenix_kit_locations/web/location_structure_live.ex:554
+#: lib/phoenix_kit_locations/web/location_form_live.ex:734
+#: lib/phoenix_kit_locations/web/location_structure_live.ex:488
+#: lib/phoenix_kit_locations/web/location_structure_live.ex:570
 #: lib/phoenix_kit_locations/web/location_type_form_live.ex:213
-#: lib/phoenix_kit_locations/web/locations_live.ex:331
-#: lib/phoenix_kit_locations/web/locations_live.ex:408
+#: lib/phoenix_kit_locations/web/locations_live.ex:336
+#: lib/phoenix_kit_locations/web/locations_live.ex:413
 #, elixir-autogen, elixir-format
 msgid "Name"
 msgstr "Nombre"
 
-#: lib/phoenix_kit_locations/web/locations_live.ex:319
-#: lib/phoenix_kit_locations/web/locations_live.ex:320
-#: lib/phoenix_kit_locations/web/locations_live.ex:323
+#: lib/phoenix_kit_locations/web/locations_live.ex:324
+#: lib/phoenix_kit_locations/web/locations_live.ex:325
+#: lib/phoenix_kit_locations/web/locations_live.ex:328
 #, elixir-format
 msgid "New Location"
 msgstr "Nueva ubicación"
 
-#: lib/phoenix_kit_locations/web/locations_live.ex:396
-#: lib/phoenix_kit_locations/web/locations_live.ex:397
-#: lib/phoenix_kit_locations/web/locations_live.ex:400
+#: lib/phoenix_kit_locations/web/locations_live.ex:401
+#: lib/phoenix_kit_locations/web/locations_live.ex:402
+#: lib/phoenix_kit_locations/web/locations_live.ex:405
 #, elixir-format
 msgid "New Type"
 msgstr "Nuevo tipo"
 
-#: lib/phoenix_kit_locations/web/components/place_picker.ex:446
+#: lib/phoenix_kit_locations/web/components/place_picker.ex:454
 #, elixir-autogen, elixir-format
 msgid "No locations found"
 msgstr "No se encontraron ubicaciones"
@@ -217,12 +217,12 @@ msgstr "No se encontraron ubicaciones"
 msgid "No spaces yet."
 msgstr "Aún no hay espacios."
 
-#: lib/phoenix_kit_locations/web/location_structure_live.ex:593
+#: lib/phoenix_kit_locations/web/location_structure_live.ex:609
 #, elixir-autogen, elixir-format
 msgid "Photos, layouts, anything specific to this space."
 msgstr "Fotos, planos y todo lo que sea propio de este espacio."
 
-#: lib/phoenix_kit_locations/web/location_structure_live.ex:594
+#: lib/phoenix_kit_locations/web/location_structure_live.ex:610
 #, elixir-autogen, elixir-format
 msgid "Remove this file from the space?"
 msgstr "¿Quitar este archivo del espacio?"
@@ -232,127 +232,127 @@ msgstr "¿Quitar este archivo del espacio?"
 msgid "Rename"
 msgstr "Renombrar"
 
-#: lib/phoenix_kit_locations/web/location_structure_live.ex:607
+#: lib/phoenix_kit_locations/web/location_structure_live.ex:633
 #, elixir-autogen, elixir-format
 msgid "Save"
 msgstr "Guardar"
 
-#: lib/phoenix_kit_locations/web/location_form_live.ex:1028
-#: lib/phoenix_kit_locations/web/location_structure_live.ex:605
+#: lib/phoenix_kit_locations/web/location_form_live.ex:1095
+#: lib/phoenix_kit_locations/web/location_structure_live.ex:631
 #: lib/phoenix_kit_locations/web/location_type_form_live.ex:255
 #, elixir-autogen, elixir-format
 msgid "Saving..."
 msgstr "Guardando..."
 
-#: lib/phoenix_kit_locations/web/components/place_picker.ex:441
+#: lib/phoenix_kit_locations/web/components/place_picker.ex:449
 #, elixir-autogen, elixir-format
 msgid "Search locations…"
 msgstr "Buscar ubicaciones…"
 
-#: lib/phoenix_kit_locations/web/location_structure_live.ex:592
+#: lib/phoenix_kit_locations/web/location_structure_live.ex:608
 #, elixir-autogen, elixir-format
 msgid "Shown for this space."
 msgstr "Se muestra para este espacio."
 
-#: lib/phoenix_kit_locations/web/location_form_live.ex:978
-#: lib/phoenix_kit_locations/web/location_form_live.ex:998
-#: lib/phoenix_kit_locations/web/location_structure_live.ex:533
+#: lib/phoenix_kit_locations/web/location_form_live.ex:1014
+#: lib/phoenix_kit_locations/web/location_form_live.ex:1065
+#: lib/phoenix_kit_locations/web/location_structure_live.ex:549
 #: lib/phoenix_kit_locations/web/location_type_form_live.ex:240
-#: lib/phoenix_kit_locations/web/locations_live.ex:333
-#: lib/phoenix_kit_locations/web/locations_live.ex:389
-#: lib/phoenix_kit_locations/web/locations_live.ex:410
-#: lib/phoenix_kit_locations/web/locations_live.ex:501
+#: lib/phoenix_kit_locations/web/locations_live.ex:338
+#: lib/phoenix_kit_locations/web/locations_live.ex:394
+#: lib/phoenix_kit_locations/web/locations_live.ex:415
+#: lib/phoenix_kit_locations/web/locations_live.ex:506
 #, elixir-autogen, elixir-format
 msgid "Status"
 msgstr "Estado"
 
 #: lib/phoenix_kit_locations/web/components/location_tabs.ex:61
 #: lib/phoenix_kit_locations/web/location_structure_live.ex:95
-#: lib/phoenix_kit_locations/web/locations_live.ex:361
-#: lib/phoenix_kit_locations/web/locations_live.ex:373
+#: lib/phoenix_kit_locations/web/locations_live.ex:366
+#: lib/phoenix_kit_locations/web/locations_live.ex:378
 #, elixir-format
 msgid "Structure"
 msgstr "Estructura"
 
 #: lib/phoenix_kit_locations/web/location_type_form_live.ex:59
-#: lib/phoenix_kit_locations/web/locations_live.ex:91
-#: lib/phoenix_kit_locations/web/locations_live.ex:496
+#: lib/phoenix_kit_locations/web/locations_live.ex:92
+#: lib/phoenix_kit_locations/web/locations_live.ex:501
 #, elixir-format
 msgid "Types"
 msgstr "Tipos"
 
-#: lib/phoenix_kit_locations/web/components/place_picker.ex:420
+#: lib/phoenix_kit_locations/web/components/place_picker.ex:428
 #, elixir-autogen, elixir-format
 msgid "Use this location (no specific space)"
 msgstr "Usar esta ubicación (sin un espacio concreto)"
 
-#: lib/phoenix_kit_locations/web/components/owner_components.ex:180
+#: lib/phoenix_kit_locations/web/components/owner_components.ex:186
 #, elixir-autogen, elixir-format
 msgid "A location with an owner is private to that account; without one it is global. The change applies when you save."
 msgstr "Una ubicación con propietario es privada de esa cuenta; sin propietario es global. El cambio se aplica al guardar."
 
-#: lib/phoenix_kit_locations/web/components/owner_components.ex:140
+#: lib/phoenix_kit_locations/web/components/owner_components.ex:146
 #, elixir-autogen, elixir-format
 msgid "All"
 msgstr "Todas"
 
-#: lib/phoenix_kit_locations/web/components/owner_components.ex:146
+#: lib/phoenix_kit_locations/web/components/owner_components.ex:152
 #, elixir-autogen, elixir-format
 msgid "Filter by owner"
 msgstr "Filtrar por propietario"
 
 #: lib/phoenix_kit_locations/web/components/owner_components.ex:94
 #: lib/phoenix_kit_locations/web/components/owner_components.ex:112
-#: lib/phoenix_kit_locations/web/components/owner_components.ex:141
+#: lib/phoenix_kit_locations/web/components/owner_components.ex:147
 #, elixir-autogen, elixir-format
 msgid "Global"
 msgstr "Global"
 
-#: lib/phoenix_kit_locations/web/components/owner_components.ex:199
+#: lib/phoenix_kit_locations/web/components/owner_components.ex:205
 #, elixir-autogen, elixir-format
 msgid "No owner (global)"
 msgstr "Sin propietario (global)"
 
-#: lib/phoenix_kit_locations/web/components/owner_components.ex:142
+#: lib/phoenix_kit_locations/web/components/owner_components.ex:148
 #, elixir-autogen, elixir-format
 msgid "Owned"
 msgstr "Con propietario"
 
 #: lib/phoenix_kit_locations/web/components/owner_components.ex:22
-#: lib/phoenix_kit_locations/web/components/owner_components.ex:174
+#: lib/phoenix_kit_locations/web/components/owner_components.ex:180
 #, elixir-autogen, elixir-format
 msgid "Owner"
 msgstr "Propietario"
 
-#: lib/phoenix_kit_locations/web/components/owner_components.ex:195
+#: lib/phoenix_kit_locations/web/components/owner_components.ex:201
 #, elixir-autogen, elixir-format
 msgid "Remove owner"
 msgstr "Quitar propietario"
 
-#: lib/phoenix_kit_locations/attachments.ex:345
+#: lib/phoenix_kit_locations/attachments.ex:347
 #, elixir-autogen, elixir-format
 msgid "Could not remove file."
 msgstr "No se pudo quitar el archivo."
 
-#: lib/phoenix_kit_locations/attachments.ex:634
+#: lib/phoenix_kit_locations/attachments.ex:650
 #, elixir-autogen, elixir-format
 msgid "Selected image could not be loaded."
 msgstr "No se pudo cargar la imagen seleccionada."
 
-#: lib/phoenix_kit_locations/attachments.ex:393
+#: lib/phoenix_kit_locations/attachments.ex:409
 #, elixir-autogen, elixir-format
 msgid "Upload failed: no target file area selected."
 msgstr "Error al subir: no se ha seleccionado ningún área de archivos de destino."
 
-#: lib/phoenix_kit_locations/web/locations_live.ex:360
-#: lib/phoenix_kit_locations/web/locations_live.ex:372
-#: lib/phoenix_kit_locations/web/locations_live.ex:432
-#: lib/phoenix_kit_locations/web/locations_live.ex:443
+#: lib/phoenix_kit_locations/web/locations_live.ex:365
+#: lib/phoenix_kit_locations/web/locations_live.ex:377
+#: lib/phoenix_kit_locations/web/locations_live.ex:437
+#: lib/phoenix_kit_locations/web/locations_live.ex:448
 #, elixir-autogen, elixir-format
 msgid "Edit"
 msgstr "Editar"
 
-#: lib/phoenix_kit_locations/web/location_form_live.ex:196
+#: lib/phoenix_kit_locations/web/location_form_live.ex:206
 #, elixir-autogen, elixir-format
 msgid "New location"
 msgstr "Nueva ubicación"
@@ -367,48 +367,48 @@ msgstr "Nuevo tipo"
 msgid " or drag & drop"
 msgstr " o arrastre y suelte aquí"
 
-#: lib/phoenix_kit_locations/web/location_form_live.ex:889
+#: lib/phoenix_kit_locations/web/location_form_live.ex:922
 #, elixir-autogen, elixir-format
 msgid "+1 234 567 890"
 msgstr "+34 912 345 678"
 
-#: lib/phoenix_kit_locations/web/location_form_live.ex:1154
+#: lib/phoenix_kit_locations/web/location_form_live.ex:1226
 #, elixir-autogen, elixir-format
 msgid "24/7 Security"
 msgstr "Seguridad 24/7"
 
-#: lib/phoenix_kit_locations/web/locations_live.ex:334
-#: lib/phoenix_kit_locations/web/locations_live.ex:411
+#: lib/phoenix_kit_locations/web/locations_live.ex:339
+#: lib/phoenix_kit_locations/web/locations_live.ex:416
 #, elixir-autogen, elixir-format
 msgid "Actions"
 msgstr "Acciones"
 
-#: lib/phoenix_kit_locations/web/project_sites_live.ex:106
+#: lib/phoenix_kit_locations/web/project_sites_live.ex:176
 #, elixir-autogen, elixir-format
 msgid "Add location UUIDs (comma-separated) in the project's Modules & features panel."
 msgstr "Añada los UUID de las ubicaciones (separados por comas) en el panel Módulos y funciones del proyecto."
 
-#: lib/phoenix_kit_locations/web/location_structure_live.ex:482
+#: lib/phoenix_kit_locations/web/location_structure_live.ex:498
 #, elixir-autogen, elixir-format
 msgid "Adding..."
 msgstr "Agregando..."
 
-#: lib/phoenix_kit_locations/web/location_form_live.ex:779
+#: lib/phoenix_kit_locations/web/location_form_live.ex:794
 #, elixir-autogen, elixir-format
 msgid "Address"
 msgstr "Dirección"
 
-#: lib/phoenix_kit_locations/web/location_form_live.ex:789
+#: lib/phoenix_kit_locations/web/location_form_live.ex:804
 #, elixir-autogen, elixir-format
 msgid "Address Line 1"
 msgstr "Dirección línea 1"
 
-#: lib/phoenix_kit_locations/web/location_form_live.ex:796
+#: lib/phoenix_kit_locations/web/location_form_live.ex:812
 #, elixir-autogen, elixir-format
 msgid "Address Line 2"
 msgstr "Dirección línea 2"
 
-#: lib/phoenix_kit_locations/web/location_form_live.ex:1151
+#: lib/phoenix_kit_locations/web/location_form_live.ex:1223
 #, elixir-autogen, elixir-format
 msgid "Air Conditioning"
 msgstr "Aire acondicionado"
@@ -418,7 +418,7 @@ msgstr "Aire acondicionado"
 msgid "An unexpected error occurred."
 msgstr "Se produjo un error inesperado."
 
-#: lib/phoenix_kit_locations/web/location_form_live.ex:797
+#: lib/phoenix_kit_locations/web/location_form_live.ex:813
 #, elixir-autogen, elixir-format
 msgid "Apartment, suite, unit, building, floor"
 msgstr "Apartamento, oficina, unidad, edificio, planta"
@@ -433,12 +433,12 @@ msgstr "Archivos adjuntos"
 msgid "Brief description of this location type..."
 msgstr "Breve descripción de este tipo de ubicación..."
 
-#: lib/phoenix_kit_locations/web/location_form_live.ex:745
+#: lib/phoenix_kit_locations/web/location_form_live.ex:752
 #, elixir-autogen, elixir-format
 msgid "Brief description of this location..."
 msgstr "Breve descripción de esta ubicación..."
 
-#: lib/phoenix_kit_locations/web/location_form_live.ex:1155
+#: lib/phoenix_kit_locations/web/location_form_live.ex:1227
 #, elixir-autogen, elixir-format
 msgid "CCTV"
 msgstr "Videovigilancia"
@@ -448,13 +448,13 @@ msgstr "Videovigilancia"
 msgid "Cannot make a space its own ancestor."
 msgstr "Un espacio no puede ser su propio antecesor."
 
-#: lib/phoenix_kit_locations/web/location_form_live.ex:823
-#: lib/phoenix_kit_locations/web/location_form_live.ex:831
+#: lib/phoenix_kit_locations/web/location_form_live.ex:840
+#: lib/phoenix_kit_locations/web/location_form_live.ex:848
 #, elixir-autogen, elixir-format
 msgid "City"
 msgstr "Ciudad"
 
-#: lib/phoenix_kit_locations/web/location_form_live.ex:925
+#: lib/phoenix_kit_locations/web/location_form_live.ex:958
 #, elixir-autogen, elixir-format
 msgid "Click to toggle. A location can have multiple types."
 msgstr "Haga clic para activar o desactivar. Una ubicación puede tener varios tipos."
@@ -464,17 +464,17 @@ msgstr "Haga clic para activar o desactivar. Una ubicación puede tener varios t
 msgid "Click to upload"
 msgstr "Haga clic para subir"
 
-#: lib/phoenix_kit_locations/web/location_form_live.ex:882
+#: lib/phoenix_kit_locations/web/location_form_live.ex:915
 #, elixir-autogen, elixir-format
 msgid "Contact"
 msgstr "Contacto"
 
-#: lib/phoenix_kit_locations/web/location_form_live.ex:773
+#: lib/phoenix_kit_locations/web/location_form_live.ex:788
 #, elixir-autogen, elixir-format
 msgid "Country"
 msgstr "País"
 
-#: lib/phoenix_kit_locations/web/location_form_live.ex:1033
+#: lib/phoenix_kit_locations/web/location_form_live.ex:1100
 #, elixir-autogen, elixir-format
 msgid "Create Location"
 msgstr "Crear ubicación"
@@ -484,18 +484,18 @@ msgstr "Crear ubicación"
 msgid "Create Type"
 msgstr "Crear tipo"
 
-#: lib/phoenix_kit_locations/web/location_form_live.ex:1028
+#: lib/phoenix_kit_locations/web/location_form_live.ex:1095
 #: lib/phoenix_kit_locations/web/location_type_form_live.ex:255
 #, elixir-autogen, elixir-format
 msgid "Creating..."
 msgstr "Creando..."
 
-#: lib/phoenix_kit_locations/web/locations_live.ex:283
+#: lib/phoenix_kit_locations/web/locations_live.ex:288
 #, elixir-autogen, elixir-format
 msgid "Delete Location"
 msgstr "Eliminar ubicación"
 
-#: lib/phoenix_kit_locations/web/locations_live.ex:294
+#: lib/phoenix_kit_locations/web/locations_live.ex:299
 #, elixir-autogen, elixir-format
 msgid "Delete Location Type"
 msgstr "Eliminar tipo de ubicación"
@@ -505,12 +505,12 @@ msgstr "Eliminar tipo de ubicación"
 msgid "Download"
 msgstr "Descargar"
 
-#: lib/phoenix_kit_locations/web/location_form_live.ex:1147
+#: lib/phoenix_kit_locations/web/location_form_live.ex:1219
 #, elixir-autogen, elixir-format
 msgid "Elevator"
 msgstr "Ascensor"
 
-#: lib/phoenix_kit_locations/web/location_form_live.ex:894
+#: lib/phoenix_kit_locations/web/location_form_live.ex:927
 #, elixir-autogen, elixir-format
 msgid "Email"
 msgstr "Correo electrónico"
@@ -525,12 +525,12 @@ msgstr "No se pudo eliminar el tipo de ubicación."
 msgid "Failed to delete location."
 msgstr "No se pudo eliminar la ubicación."
 
-#: lib/phoenix_kit_locations/web/locations_live.ex:134
+#: lib/phoenix_kit_locations/web/locations_live.ex:135
 #, elixir-autogen, elixir-format
 msgid "Failed to load location types."
 msgstr "No se pudieron cargar los tipos de ubicación."
 
-#: lib/phoenix_kit_locations/web/locations_live.ex:121
+#: lib/phoenix_kit_locations/web/locations_live.ex:122
 #, elixir-autogen, elixir-format
 msgid "Failed to load locations."
 msgstr "No se pudieron cargar las ubicaciones."
@@ -540,18 +540,18 @@ msgstr "No se pudieron cargar las ubicaciones."
 msgid "Featured Image"
 msgstr "Imagen destacada"
 
-#: lib/phoenix_kit_locations/web/location_form_live.ex:905
+#: lib/phoenix_kit_locations/web/location_form_live.ex:938
 #, elixir-autogen, elixir-format
 msgid "Features & Amenities"
 msgstr "Características y servicios"
 
-#: lib/phoenix_kit_locations/web/project_sites_live.ex:112
+#: lib/phoenix_kit_locations/web/project_sites_live.ex:182
 #, elixir-autogen, elixir-format
 msgid "Find them in Locations"
 msgstr "Encuéntrelas en Ubicaciones"
 
 #: lib/phoenix_kit_locations/web/components/files_card.ex:39
-#: lib/phoenix_kit_locations/web/location_form_live.ex:964
+#: lib/phoenix_kit_locations/web/location_form_live.ex:1000
 #, elixir-autogen, elixir-format
 msgid "Floor plans, brochures, certificates. Any file type is accepted."
 msgstr "Planos, folletos, certificados. Se acepta cualquier tipo de archivo."
@@ -561,44 +561,44 @@ msgstr "Planos, folletos, certificados. Se acepta cualquier tipo de archivo."
 msgid "Inactive types won't appear in the location type selection."
 msgstr "Los tipos inactivos no aparecerán al seleccionar el tipo de ubicación."
 
-#: lib/phoenix_kit_locations/web/location_form_live.ex:978
+#: lib/phoenix_kit_locations/web/location_form_live.ex:1014
 #, elixir-autogen, elixir-format
 msgid "Internal"
 msgstr "Interno"
 
-#: lib/phoenix_kit_locations/web/location_form_live.ex:990
+#: lib/phoenix_kit_locations/web/location_form_live.ex:1026
 #, elixir-autogen, elixir-format
 msgid "Internal Notes"
 msgstr "Notas internas"
 
-#: lib/phoenix_kit_locations/web/components/owner_components.ex:215
-#: lib/phoenix_kit_locations/web/components/place_picker.ex:444
+#: lib/phoenix_kit_locations/web/components/owner_components.ex:221
+#: lib/phoenix_kit_locations/web/components/place_picker.ex:452
 #, elixir-autogen, elixir-format
 msgid "Load more"
 msgstr "Cargar más"
 
-#: lib/phoenix_kit_locations/web/location_form_live.ex:1150
+#: lib/phoenix_kit_locations/web/location_form_live.ex:1222
 #, elixir-autogen, elixir-format
 msgid "Loading Dock"
 msgstr "Muelle de carga"
 
-#: lib/phoenix_kit_locations/web/components/owner_components.ex:216
-#: lib/phoenix_kit_locations/web/components/place_picker.ex:445
+#: lib/phoenix_kit_locations/web/components/owner_components.ex:222
+#: lib/phoenix_kit_locations/web/components/place_picker.ex:453
 #, elixir-autogen, elixir-format
 msgid "Loading…"
 msgstr "Cargando…"
 
-#: lib/phoenix_kit_locations/web/location_form_live.ex:923
+#: lib/phoenix_kit_locations/web/location_form_live.ex:956
 #, elixir-autogen, elixir-format
 msgid "Location Types"
 msgstr "Tipos de ubicación"
 
-#: lib/phoenix_kit_locations/web/location_form_live.ex:557
+#: lib/phoenix_kit_locations/web/location_form_live.ex:560
 #, elixir-autogen, elixir-format
 msgid "Location created."
 msgstr "Ubicación creada."
 
-#: lib/phoenix_kit_locations/web/locations_live.ex:246
+#: lib/phoenix_kit_locations/web/locations_live.ex:251
 #, elixir-autogen, elixir-format
 msgid "Location deleted."
 msgstr "Ubicación eliminada."
@@ -613,7 +613,7 @@ msgstr "Ubicación no encontrada."
 msgid "Location type created."
 msgstr "Tipo de ubicación creado."
 
-#: lib/phoenix_kit_locations/web/locations_live.ex:247
+#: lib/phoenix_kit_locations/web/locations_live.ex:252
 #, elixir-autogen, elixir-format
 msgid "Location type deleted."
 msgstr "Tipo de ubicación eliminado."
@@ -628,7 +628,7 @@ msgstr "Tipo de ubicación no encontrado."
 msgid "Location type updated."
 msgstr "Tipo de ubicación actualizado."
 
-#: lib/phoenix_kit_locations/web/location_form_live.ex:583
+#: lib/phoenix_kit_locations/web/location_form_live.ex:586
 #, elixir-autogen, elixir-format
 msgid "Location updated."
 msgstr "Ubicación actualizada."
@@ -643,32 +643,32 @@ msgstr "No hay imagen destacada."
 msgid "No files attached yet."
 msgstr "Aún no hay archivos adjuntos."
 
-#: lib/phoenix_kit_locations/web/locations_live.ex:482
+#: lib/phoenix_kit_locations/web/locations_live.ex:487
 #, elixir-autogen, elixir-format
 msgid "No location types yet."
 msgstr "Aún no hay tipos de ubicación."
 
-#: lib/phoenix_kit_locations/web/locations_live.ex:470
+#: lib/phoenix_kit_locations/web/locations_live.ex:475
 #, elixir-autogen, elixir-format
 msgid "No locations match this filter."
 msgstr "Ninguna ubicación coincide con este filtro."
 
-#: lib/phoenix_kit_locations/web/locations_live.ex:458
+#: lib/phoenix_kit_locations/web/locations_live.ex:463
 #, elixir-autogen, elixir-format
 msgid "No locations yet."
 msgstr "Aún no hay ubicaciones."
 
-#: lib/phoenix_kit_locations/web/project_sites_live.ex:103
+#: lib/phoenix_kit_locations/web/project_sites_live.ex:173
 #, elixir-autogen, elixir-format
 msgid "No sites linked to this project yet."
 msgstr "Aún no hay ubicaciones vinculadas a este proyecto."
 
-#: lib/phoenix_kit_locations/web/location_form_live.ex:992
+#: lib/phoenix_kit_locations/web/location_form_live.ex:1028
 #, elixir-autogen, elixir-format
 msgid "Notes only visible to admins..."
 msgstr "Notas visibles solo para administradores..."
 
-#: lib/phoenix_kit_locations/web/project_sites_live.ex:122
+#: lib/phoenix_kit_locations/web/project_sites_live.ex:192
 #, elixir-autogen, elixir-format
 msgid "Open location"
 msgstr "Abrir ubicación"
@@ -678,12 +678,12 @@ msgstr "Abrir ubicación"
 msgid "Open original"
 msgstr "Abrir original"
 
-#: lib/phoenix_kit_locations/web/location_form_live.ex:1148
+#: lib/phoenix_kit_locations/web/location_form_live.ex:1220
 #, elixir-autogen, elixir-format
 msgid "Parking"
 msgstr "Aparcamiento"
 
-#: lib/phoenix_kit_locations/web/location_form_live.ex:888
+#: lib/phoenix_kit_locations/web/location_form_live.ex:921
 #, elixir-autogen, elixir-format
 msgid "Phone"
 msgstr "Teléfono"
@@ -693,12 +693,12 @@ msgstr "Teléfono"
 msgid "Postal Code"
 msgstr "Código postal"
 
-#: lib/phoenix_kit_locations/web/location_form_live.ex:758
+#: lib/phoenix_kit_locations/web/location_form_live.ex:765
 #, elixir-autogen, elixir-format
 msgid "Public Notes"
 msgstr "Notas públicas"
 
-#: lib/phoenix_kit_locations/web/location_form_live.ex:1149
+#: lib/phoenix_kit_locations/web/location_form_live.ex:1221
 #, elixir-autogen, elixir-format
 msgid "Public Transport Nearby"
 msgstr "Transporte público cercano"
@@ -709,7 +709,7 @@ msgstr "Transporte público cercano"
 msgid "Remove"
 msgstr "Quitar"
 
-#: lib/phoenix_kit_locations/web/location_form_live.ex:967
+#: lib/phoenix_kit_locations/web/location_form_live.ex:1003
 #, elixir-autogen, elixir-format
 msgid "Remove this file from the location? If it's not attached to any other resource, it will be moved to trash (admins can restore)."
 msgstr "¿Quitar este archivo de la ubicación? Si no está adjunto a ningún otro recurso, se moverá a la papelera (los administradores pueden restaurarlo)."
@@ -725,12 +725,12 @@ msgstr "¿Quitar este archivo? Si no está adjunto a ningún otro recurso, se mo
 msgid "Removing..."
 msgstr "Quitando..."
 
-#: lib/phoenix_kit_locations/web/location_form_live.ex:1153
+#: lib/phoenix_kit_locations/web/location_form_live.ex:1225
 #, elixir-autogen, elixir-format
 msgid "Restrooms"
 msgstr "Aseos"
 
-#: lib/phoenix_kit_locations/web/location_form_live.ex:1034
+#: lib/phoenix_kit_locations/web/location_form_live.ex:1101
 #: lib/phoenix_kit_locations/web/location_type_form_live.ex:254
 #, elixir-autogen, elixir-format
 msgid "Save Changes"
@@ -746,8 +746,8 @@ msgstr "Guardado, pero no se pudieron actualizar los tipos asignados."
 msgid "Saved, but failed to change the owner."
 msgstr "Guardado, pero no se pudo cambiar el propietario."
 
-#: lib/phoenix_kit_locations/web/components/owner_components.ex:214
-#: lib/phoenix_kit_locations/web/components/place_picker.ex:443
+#: lib/phoenix_kit_locations/web/components/owner_components.ex:220
+#: lib/phoenix_kit_locations/web/components/place_picker.ex:451
 #, elixir-autogen, elixir-format
 msgid "Searching…"
 msgstr "Buscando…"
@@ -762,7 +762,7 @@ msgstr "Establecer imagen destacada"
 msgid "Shown alongside this item in listings."
 msgstr "Se muestra junto a este elemento en los listados."
 
-#: lib/phoenix_kit_locations/web/location_form_live.ex:406
+#: lib/phoenix_kit_locations/web/location_form_live.ex:397
 #, elixir-autogen, elixir-format
 msgid "Similar address found at: %{names}"
 msgstr "Se encontró una dirección similar en: %{names}"
@@ -773,12 +773,12 @@ msgid "Space not found."
 msgstr "Espacio no encontrado."
 
 #: lib/phoenix_kit_locations/geo.ex:378
-#: lib/phoenix_kit_locations/web/location_form_live.ex:233
+#: lib/phoenix_kit_locations/web/location_form_live.ex:243
 #, elixir-autogen, elixir-format
 msgid "State / Region"
 msgstr "Estado / región"
 
-#: lib/phoenix_kit_locations/web/location_form_live.ex:790
+#: lib/phoenix_kit_locations/web/location_form_live.ex:805
 #, elixir-autogen, elixir-format
 msgid "Street address, P.O. box"
 msgstr "Calle y número, apartado de correos"
@@ -793,22 +793,22 @@ msgstr "El espacio padre elegido pertenece a otra ubicación."
 msgid "The chosen parent space no longer exists."
 msgstr "El espacio padre elegido ya no existe."
 
-#: lib/phoenix_kit_locations/web/project_sites_live.ex:102
+#: lib/phoenix_kit_locations/web/project_sites_live.ex:172
 #, elixir-autogen, elixir-format
 msgid "The configured locations no longer exist."
 msgstr "Las ubicaciones configuradas ya no existen."
 
-#: lib/phoenix_kit_locations/web/location_form_live.ex:984
+#: lib/phoenix_kit_locations/web/location_form_live.ex:1020
 #, elixir-autogen, elixir-format
 msgid "This information is only visible to administrators."
 msgstr "Esta información solo es visible para los administradores."
 
-#: lib/phoenix_kit_locations/web/locations_live.ex:296
+#: lib/phoenix_kit_locations/web/locations_live.ex:301
 #, elixir-autogen, elixir-format
 msgid "This will permanently delete this location type. Locations using it will lose the type association."
 msgstr "Este tipo de ubicación se eliminará de forma permanente. Las ubicaciones que lo usen perderán este tipo."
 
-#: lib/phoenix_kit_locations/web/locations_live.ex:285
+#: lib/phoenix_kit_locations/web/locations_live.ex:520
 #, elixir-autogen, elixir-format
 msgid "This will permanently delete this location. This cannot be undone."
 msgstr "Esta ubicación se eliminará de forma permanente. Esta acción no se puede deshacer."
@@ -818,22 +818,22 @@ msgstr "Esta ubicación se eliminará de forma permanente. Esta acción no se pu
 msgid "Unexpected error: %{reason}"
 msgstr "Error inesperado: %{reason}"
 
-#: lib/phoenix_kit_locations/web/location_form_live.ex:1032
+#: lib/phoenix_kit_locations/web/location_form_live.ex:1099
 #, elixir-autogen, elixir-format
 msgid "Waiting for uploads..."
 msgstr "Esperando a que terminen las subidas..."
 
-#: lib/phoenix_kit_locations/web/location_form_live.ex:900
+#: lib/phoenix_kit_locations/web/location_form_live.ex:933
 #, elixir-autogen, elixir-format
 msgid "Website"
 msgstr "Sitio web"
 
-#: lib/phoenix_kit_locations/web/location_form_live.ex:1146
+#: lib/phoenix_kit_locations/web/location_form_live.ex:1218
 #, elixir-autogen, elixir-format
 msgid "Wheelchair Accessible"
 msgstr "Accesible en silla de ruedas"
 
-#: lib/phoenix_kit_locations/web/location_form_live.ex:1152
+#: lib/phoenix_kit_locations/web/location_form_live.ex:1224
 #, elixir-autogen, elixir-format
 msgid "Wi-Fi"
 msgstr "Wi-Fi"
@@ -843,12 +843,12 @@ msgstr "Wi-Fi"
 msgid "You don't have permission to do that."
 msgstr "No tiene permiso para hacer esto."
 
-#: lib/phoenix_kit_locations/web/location_form_live.ex:761
+#: lib/phoenix_kit_locations/web/location_form_live.ex:768
 #, elixir-autogen, elixir-format
 msgid "e.g., Bell is broken — knock loudly, entrance from side street..."
 msgstr "p. ej., el timbre no funciona: llame fuerte, entrada por la calle lateral..."
 
-#: lib/phoenix_kit_locations/web/location_form_live.ex:728
+#: lib/phoenix_kit_locations/web/location_form_live.ex:735
 #, elixir-autogen, elixir-format
 msgid "e.g., Main Office, Downtown Showroom"
 msgstr "p. ej., Oficina central, Showroom del centro"
@@ -858,7 +858,7 @@ msgstr "p. ej., Oficina central, Showroom del centro"
 msgid "e.g., Showroom, Storage, Office"
 msgstr "p. ej., Showroom, Almacén, Oficina"
 
-#: lib/phoenix_kit_locations/web/location_form_live.ex:901
+#: lib/phoenix_kit_locations/web/location_form_live.ex:934
 #, elixir-autogen, elixir-format
 msgid "https://..."
 msgstr "https://..."
@@ -868,27 +868,27 @@ msgstr "https://..."
 msgid "its parent floor was not saved (it might need a name)"
 msgstr "su planta padre no se guardó (puede que necesite un nombre)"
 
-#: lib/phoenix_kit_locations/web/location_form_live.ex:895
+#: lib/phoenix_kit_locations/web/location_form_live.ex:928
 #, elixir-autogen, elixir-format
 msgid "location@example.com"
 msgstr "location@example.com"
 
-#: lib/phoenix_kit_locations/web/locations_live.ex:473
+#: lib/phoenix_kit_locations/web/locations_live.ex:478
 #, elixir-autogen, elixir-format
 msgid "Clear filter"
 msgstr "Borrar filtro"
 
-#: lib/phoenix_kit_locations/web/locations_live.ex:461
+#: lib/phoenix_kit_locations/web/locations_live.ex:466
 #, elixir-autogen, elixir-format
 msgid "Create your first location"
 msgstr "Cree su primera ubicación"
 
-#: lib/phoenix_kit_locations/web/locations_live.ex:485
+#: lib/phoenix_kit_locations/web/locations_live.ex:490
 #, elixir-autogen, elixir-format
 msgid "Create your first type"
 msgstr "Cree su primer tipo"
 
-#: lib/phoenix_kit_locations/schemas/space.ex:120
+#: lib/phoenix_kit_locations/schemas/space.ex:125
 #, elixir-autogen, elixir-format
 msgid "cannot be its own parent"
 msgstr "no puede ser su propio padre"
@@ -898,8 +898,8 @@ msgstr "no puede ser su propio padre"
 msgid "must be a valid email address"
 msgstr "debe ser una dirección de correo electrónico válida"
 
-#: lib/phoenix_kit_locations/schemas/space.ex:105
-#: lib/phoenix_kit_locations/schemas/space.ex:109
+#: lib/phoenix_kit_locations/schemas/space.ex:110
+#: lib/phoenix_kit_locations/schemas/space.ex:114
 #, elixir-autogen, elixir-format
 msgid "must be one of: %{values}"
 msgstr "debe ser uno de: %{values}"
@@ -979,13 +979,13 @@ msgstr "Provincia / territorio"
 msgid "Region"
 msgstr "Región"
 
-#: lib/phoenix_kit_locations/web/location_form_live.ex:774
+#: lib/phoenix_kit_locations/web/location_form_live.ex:789
 #, elixir-autogen, elixir-format
 msgid "Select a country"
 msgstr "Seleccione un país"
 
-#: lib/phoenix_kit_locations/web/location_form_live.ex:809
-#: lib/phoenix_kit_locations/web/location_form_live.ex:824
+#: lib/phoenix_kit_locations/web/location_form_live.ex:826
+#: lib/phoenix_kit_locations/web/location_form_live.ex:841
 #, elixir-autogen, elixir-format
 msgid "Select…"
 msgstr "Seleccione…"
@@ -1005,7 +1005,7 @@ msgstr "Voivodato"
 msgid "ZIP Code"
 msgstr "Código postal (ZIP)"
 
-#: lib/phoenix_kit_locations/web/location_structure_live.ex:692
+#: lib/phoenix_kit_locations/web/location_structure_live.ex:736
 #, elixir-autogen, elixir-format
 msgid "Delete \"%{name}\" and its %{count} descendant? This cannot be undone."
 msgid_plural "Delete \"%{name}\" and its %{count} descendants? This cannot be undone."
@@ -1026,12 +1026,12 @@ msgstr "Datos básicos"
 msgid "Settings"
 msgstr "Ajustes"
 
-#: lib/phoenix_kit_locations/web/location_form_live.ex:1009
+#: lib/phoenix_kit_locations/web/location_form_live.ex:1076
 #, elixir-autogen
 msgid "Photos"
 msgstr "Fotos"
 
-#: lib/phoenix_kit_locations/web/components/owner_components.ex:217
+#: lib/phoenix_kit_locations/web/components/owner_components.ex:223
 #, elixir-autogen, elixir-format
 msgid "No users or organizations found."
 msgstr "No se encontraron usuarios ni organizaciones."
@@ -1041,7 +1041,7 @@ msgstr "No se encontraron usuarios ni organizaciones."
 msgid "Organization"
 msgstr "Organización"
 
-#: lib/phoenix_kit_locations/web/components/owner_components.ex:209
+#: lib/phoenix_kit_locations/web/components/owner_components.ex:215
 #, elixir-autogen, elixir-format
 msgid "Search users and organizations by name or email…"
 msgstr "Buscar usuarios y organizaciones por nombre o correo…"
@@ -1051,37 +1051,37 @@ msgstr "Buscar usuarios y organizaciones por nombre o correo…"
 msgid "User"
 msgstr "Usuario"
 
-#: lib/phoenix_kit_locations/web/location_structure_live.ex:210
+#: lib/phoenix_kit_locations/web/location_structure_live.ex:226
 #, elixir-autogen, elixir-format
 msgid "Space saved."
 msgstr "Espacio guardado."
 
-#: lib/phoenix_kit_locations/web/location_form_live.ex:1162
+#: lib/phoenix_kit_locations/web/location_form_live.ex:1247
 #, elixir-autogen, elixir-format
 msgid "Decimal degrees (WGS 84), for maps and distance search. Optional."
 msgstr "Grados decimales (WGS 84), para mapas y búsqueda por distancia. Opcional."
 
-#: lib/phoenix_kit_locations/web/location_form_live.ex:1160
+#: lib/phoenix_kit_locations/web/location_form_live.ex:1245
 #, elixir-autogen, elixir-format
 msgid "Decimal degrees. Leave blank to look them up from the address after saving."
 msgstr "Grados decimales. Déjalos en blanco para obtenerlos de la dirección al guardar."
 
-#: lib/phoenix_kit_locations/web/location_form_live.ex:865
+#: lib/phoenix_kit_locations/web/location_form_live.ex:882
 #, elixir-autogen, elixir-format
 msgid "Latitude"
 msgstr "Latitud"
 
-#: lib/phoenix_kit_locations/web/location_form_live.ex:874
+#: lib/phoenix_kit_locations/web/location_form_live.ex:891
 #, elixir-autogen, elixir-format
 msgid "Longitude"
 msgstr "Longitud"
 
-#: lib/phoenix_kit_locations/web/location_form_live.ex:875
+#: lib/phoenix_kit_locations/web/location_form_live.ex:892
 #, elixir-autogen, elixir-format
 msgid "e.g. 24.7536"
 msgstr "p. ej. 24.7536"
 
-#: lib/phoenix_kit_locations/web/location_form_live.ex:866
+#: lib/phoenix_kit_locations/web/location_form_live.ex:883
 #, elixir-autogen, elixir-format
 msgid "e.g. 59.437"
 msgstr "p. ej. 59.437"
@@ -1102,22 +1102,84 @@ msgstr "debe estar entre -180 y 180"
 msgid "must be between -90 and 90"
 msgstr "debe estar entre -90 y 90"
 
-#: lib/phoenix_kit_locations/web/location_form_live.ex:842
+#: lib/phoenix_kit_locations/web/location_form_live.ex:859
 #, elixir-autogen, elixir-format
 msgid "Choose from list"
 msgstr "Elegir de la lista"
 
-#: lib/phoenix_kit_locations/web/location_form_live.ex:843
+#: lib/phoenix_kit_locations/web/location_form_live.ex:860
 #, elixir-autogen, elixir-format
 msgid "Enter a custom city"
 msgstr "Introducir otra ciudad"
 
-#: lib/phoenix_kit_locations/web/location_form_live.ex:832
+#: lib/phoenix_kit_locations/web/location_form_live.ex:849
 #, elixir-autogen, elixir-format
 msgid "Enter city name"
 msgstr "Introducir nombre de la ciudad"
 
-#: lib/phoenix_kit_locations/web/location_form_live.ex:240
+#: lib/phoenix_kit_locations/web/location_form_live.ex:250
 #, elixir-autogen, elixir-format
 msgid "Other (enter custom)…"
 msgstr "Otra (introducir manualmente)…"
+
+#: lib/phoenix_kit_locations/web/project_sites_live.ex:160
+#, elixir-autogen, elixir-format
+msgid "%{count} configured location could not be loaded: it was deleted or is unavailable."
+msgid_plural "%{count} configured locations could not be loaded: they were deleted or are unavailable."
+msgstr[0] "No se pudo cargar %{count} ubicación configurada: se eliminó o no está disponible."
+msgstr[1] "No se pudieron cargar %{count} ubicaciones configuradas: se eliminaron o no están disponibles."
+
+#: lib/phoenix_kit_locations/web/project_sites_live.ex:153
+#, elixir-autogen, elixir-format
+msgid "%{count} configured value is not a location id."
+msgid_plural "%{count} configured values are not location ids."
+msgstr[0] "%{count} valor configurado no es un ID de ubicación."
+msgstr[1] "%{count} valores configurados no son ID de ubicación."
+
+#: lib/phoenix_kit_locations/web/location_form_live.ex:1055
+#, elixir-autogen, elixir-format
+msgid "Copied!"
+msgstr "¡Copiado!"
+
+#: lib/phoenix_kit_locations/web/location_form_live.ex:1052
+#, elixir-autogen, elixir-format
+msgid "Copy"
+msgstr "Copiar"
+
+#: lib/phoenix_kit_locations/web/location_structure_live.ex:623
+#, elixir-autogen, elixir-format
+msgid "Featured image changed: save to keep it. Selecting another space discards the change."
+msgstr "La imagen destacada ha cambiado: guarde para conservarla. Seleccionar otro espacio descarta el cambio."
+
+#: lib/phoenix_kit_locations/web/location_form_live.ex:1035
+#: lib/phoenix_kit_locations/web/location_form_live.ex:1043
+#, elixir-autogen, elixir-format
+msgid "Location ID"
+msgstr "ID de la ubicación"
+
+#: lib/phoenix_kit_locations/web/location_form_live.ex:906
+#, elixir-autogen, elixir-format
+msgid "The geocoder could not find this address, so these coordinates were not looked up from it. Check that they still belong to this address."
+msgstr "El geocodificador no encontró esta dirección, así que estas coordenadas no se obtuvieron de ella. Compruebe que siguen correspondiendo a esta dirección."
+
+#: lib/phoenix_kit_locations/web/locations_live.ex:523
+#, elixir-autogen, elixir-format
+msgid "This will permanently delete this location and its %{count} space. This cannot be undone."
+msgid_plural "This will permanently delete this location and its %{count} spaces. This cannot be undone."
+msgstr[0] "Esto eliminará permanentemente esta ubicación y su %{count} espacio. No se puede deshacer."
+msgstr[1] "Esto eliminará permanentemente esta ubicación y sus %{count} espacios. No se puede deshacer."
+
+#: lib/phoenix_kit_locations/web/location_form_live.ex:910
+#, elixir-autogen, elixir-format
+msgid "To look them up again, clear both fields and save."
+msgstr "Para volver a buscarlas, vacíe ambos campos y guarde."
+
+#: lib/phoenix_kit_locations/web/location_form_live.ex:1059
+#, elixir-autogen, elixir-format
+msgid "Use this id to link the location to a project's Sites tab."
+msgstr "Use este ID para vincular la ubicación a la pestaña Sitios de un proyecto."
+
+#: lib/phoenix_kit_locations/web/location_form_live.ex:981
+#, elixir-autogen, elixir-format
+msgid "inactive"
+msgstr "inactivo"

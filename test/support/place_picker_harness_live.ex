@@ -30,6 +30,7 @@ defmodule PhoenixKitLocations.Web.PlacePickerHarnessLive do
        place: nil,
        location_type_uuid: params["location_type_uuid"],
        selected_space_uuid: params["selected_space_uuid"],
+       locale: params["locale"],
        owner_attrs: owner_attrs(params)
      )}
   end
@@ -56,6 +57,7 @@ defmodule PhoenixKitLocations.Web.PlacePickerHarnessLive do
         id="harness-picker"
         location_type_uuid={@location_type_uuid}
         selected_space_uuid={@selected_space_uuid}
+        locale={@locale}
         {@owner_attrs}
       />
 

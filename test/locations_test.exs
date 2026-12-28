@@ -5,6 +5,8 @@ defmodule PhoenixKitLocations.LocationsTest do
   alias PhoenixKit.Modules.Storage.File, as: StorageFile
   alias PhoenixKitLocations.Locations
   alias PhoenixKitLocations.Schemas.Location, as: LocationSchema
+  alias PhoenixKitLocations.Schemas.LocationType
+  alias PhoenixKitLocations.Schemas.LocationTypeAssignment
   alias PhoenixKitLocations.Spaces
 
   # ── Helpers ──────────────────────────────────────────────────────
@@ -120,6 +122,17 @@ defmodule PhoenixKitLocations.LocationsTest do
       assert is_nil(Locations.get_location_type_by_name("Nonexistent"))
     end
 
+    test "get_location_type_by_name/1 returns the first created of two same-named types" do
+      _second = create_location_type(%{name: "Warehouse"})
+      first = create_location_type(%{name: "Warehouse"})
+
+      Repo.update_all(from(t in LocationType, where: t.uuid == ^first.uuid),
+        set: [inserted_at: ~U[2020-01-01 00:00:00Z]]
+      )
+
+      assert Locations.get_location_type_by_name("Warehouse").uuid == first.uuid
+    end
+
     test "count_location_types/0" do
       create_location_type(%{name: "A"})
       create_location_type(%{name: "B", status: "inactive"})
@@ -208,6 +221,21 @@ defmodule PhoenixKitLocations.LocationsTest do
       assert Locations.get_location_by(:name, "HQ").name == "HQ"
       assert Locations.get_location_by(:email, "hq@test.com").email == "hq@test.com"
       assert is_nil(Locations.get_location_by(:name, "Nonexistent"))
+    end
+
+    test "get_location_by/2 returns the first created of several matches" do
+      _second = create_location(%{name: "Office"})
+      first = create_location(%{name: "Office"})
+
+      Repo.update_all(from(l in LocationSchema, where: l.uuid == ^first.uuid),
+        set: [inserted_at: ~U[2020-01-01 00:00:00Z]]
+      )
+
+      assert Locations.get_location_by(:name, "Office").uuid == first.uuid
+    end
+
+    test "get_location/1 treats a malformed uuid as missing" do
+      assert Locations.get_location("not-a-uuid") == nil
     end
 
     test "count_locations/0" do
@@ -404,6 +432,29 @@ defmodule PhoenixKitLocations.LocationsTest do
       {:ok, _} = Locations.sync_location_types(l.uuid, [t3.uuid])
 
       assert Locations.linked_type_uuids(l.uuid) == [t3.uuid]
+    end
+
+    test "sync_location_types/2 assigns a repeated type once" do
+      l = create_location()
+      t = create_location_type()
+
+      assert {:ok, :synced} = Locations.sync_location_types(l.uuid, [t.uuid, t.uuid])
+      assert Locations.linked_type_uuids(l.uuid) == [t.uuid]
+    end
+
+    test "a second assignment of the same pair is a changeset error, not a raise" do
+      l = create_location()
+      t = create_location_type()
+      attrs = %{location_uuid: l.uuid, location_type_uuid: t.uuid}
+
+      insert = fn ->
+        %LocationTypeAssignment{}
+        |> LocationTypeAssignment.changeset(attrs)
+        |> Repo.insert()
+      end
+
+      assert {:ok, _} = insert.()
+      assert {:error, %Ecto.Changeset{valid?: false}} = insert.()
     end
 
     test "sync_location_types/2 with empty list removes all" do

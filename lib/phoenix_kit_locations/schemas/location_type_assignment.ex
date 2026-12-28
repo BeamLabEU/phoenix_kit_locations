@@ -33,7 +33,9 @@ defmodule PhoenixKitLocations.Schemas.LocationTypeAssignment do
   on both `:location` and `:location_type` so an FK violation comes
   back as a clean `{:error, changeset}` instead of an
   `Ecto.ConstraintError` raise. Without these the Batch 3a `:error`-branch
-  activity-logging code would never fire.
+  activity-logging code would never fire. The unique (location, type) index is
+  declared the same way, so a pair inserted twice (two saves racing) is a
+  changeset error too.
   """
   @spec changeset(t(), map()) :: Ecto.Changeset.t()
   def changeset(assignment, attrs) do
@@ -42,5 +44,8 @@ defmodule PhoenixKitLocations.Schemas.LocationTypeAssignment do
     |> validate_required([:location_uuid, :location_type_uuid])
     |> assoc_constraint(:location)
     |> assoc_constraint(:location_type)
+    |> unique_constraint([:location_uuid, :location_type_uuid],
+      name: :phoenix_kit_location_type_assignments_location_uuid_location_ty
+    )
   end
 end

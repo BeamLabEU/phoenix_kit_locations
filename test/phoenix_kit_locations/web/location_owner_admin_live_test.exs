@@ -42,6 +42,21 @@ defmodule PhoenixKitLocations.Web.LocationOwnerAdminLiveTest do
       assert html =~ "Global"
     end
 
+    test "the owner's tooltip names its kind next to the email", %{conn: conn, owner: owner} do
+      {:ok, _view, html} = live(conn, "/admin/locations/")
+
+      assert html =~ ~s(title="User: #{owner.email}")
+    end
+
+    test "an organization without a usable email gets its kind as the tooltip", %{conn: conn} do
+      org = fixture_organization("Trinity")
+      owned_location(org, %{name: "Org Depot"})
+
+      {:ok, _view, html} = live(conn, "/admin/locations/")
+
+      assert html =~ ~s(title="Organization")
+    end
+
     test "a managed organization shows its name, never its placeholder address", %{conn: conn} do
       org = fixture_organization("Trinity")
       owned_location(org, %{name: "Org Depot"})
