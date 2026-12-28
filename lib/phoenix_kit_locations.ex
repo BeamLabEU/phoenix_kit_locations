@@ -10,7 +10,7 @@ defmodule PhoenixKitLocations do
 
   Add to your parent app's `mix.exs`:
 
-      {:phoenix_kit_locations, "~> 0.10"}
+      {:phoenix_kit_locations, "~> 0.13"}
 
   Then `mix deps.get` and `mix phoenix_kit.update`, which applies this
   module's own migration chain (`PhoenixKitLocations.Migrations`) after

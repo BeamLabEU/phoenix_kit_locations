@@ -24,6 +24,9 @@ defmodule PhoenixKitLocations.Geocoder do
   until the address changes, so coordinates can be left blank on purpose.
   `PhoenixKitLocations.Geocoding.geocode_now/2` always asks.
 
+  An attempt that runs longer than 30 seconds is killed and retried; set
+  `geocode_timeout: <ms>` in the same config to change that.
+
   **Inside a host transaction.** The job is inserted right after the save,
   in the caller's process. If the host wraps `create_location/2` or
   `update_location/3` in its own `Repo.transaction/1`, the insert joins that

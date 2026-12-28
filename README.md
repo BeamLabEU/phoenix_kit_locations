@@ -21,7 +21,7 @@ Add `phoenix_kit_locations` to your list of dependencies in `mix.exs`:
 ```elixir
 def deps do
   [
-    {:phoenix_kit_locations, "~> 0.10"}
+    {:phoenix_kit_locations, "~> 0.13"}
   ]
 end
 ```
@@ -44,6 +44,7 @@ Routes are registered automatically:
 | `/admin/locations` | Locations list |
 | `/admin/locations/new` | Create location |
 | `/admin/locations/:uuid/edit` | Edit location |
+| `/admin/locations/:uuid/structure` | Spaces of a location (floors, rooms, zones …) |
 | `/admin/locations/types` | Types list |
 | `/admin/locations/types/new` | Create type |
 | `/admin/locations/types/:uuid/edit` | Edit type |

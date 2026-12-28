@@ -148,6 +148,26 @@ defmodule PhoenixKitLocations.Web.LocationStructureLiveTest do
       refute html =~ "Doomed Floor"
     end
 
+    test "the open panel closes once its space is found deleted elsewhere", %{conn: conn} do
+      location = fixture_location()
+      parent = fixture_space(location.uuid, %{"kind" => "floor", "name" => "Doomed Floor"})
+
+      child =
+        fixture_space(location.uuid, %{
+          "kind" => "room",
+          "name" => "Doomed Room",
+          "parent_uuid" => parent.uuid
+        })
+
+      {:ok, view, _html} = live(conn, structure_path(location))
+      render_click(view, "select_space", %{"uuid" => child.uuid})
+      assert has_element?(view, "#space-detail-form")
+      {:ok, _} = Spaces.delete_space(parent)
+
+      render_click(view, "select_space", %{"uuid" => parent.uuid})
+      refute has_element?(view, "#space-detail-form")
+    end
+
     test "select_space with an unknown uuid is a safe no-op", %{conn: conn} do
       location = fixture_location()
       {:ok, view, _html} = live(conn, structure_path(location))

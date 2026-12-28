@@ -42,14 +42,14 @@ msgid "Zone"
 msgstr "Zona"
 
 #: lib/phoenix_kit_locations/web/location_form_live.ex:1066
-#: lib/phoenix_kit_locations/web/location_structure_live.ex:550
+#: lib/phoenix_kit_locations/web/location_structure_live.ex:554
 #: lib/phoenix_kit_locations/web/location_type_form_live.ex:241
 #: lib/phoenix_kit_locations/web/locations_live.ex:516
 #, elixir-autogen, elixir-format
 msgid "Active"
 msgstr "Attivo"
 
-#: lib/phoenix_kit_locations/web/location_structure_live.ex:497
+#: lib/phoenix_kit_locations/web/location_structure_live.ex:501
 #, elixir-autogen, elixir-format
 msgid "Add"
 msgstr "Aggiungi"
@@ -60,17 +60,17 @@ msgid "Add child"
 msgstr "Aggiungi sottospazio"
 
 #: lib/phoenix_kit_locations/web/components/space_tree.ex:134
-#: lib/phoenix_kit_locations/web/location_structure_live.ex:750
+#: lib/phoenix_kit_locations/web/location_structure_live.ex:752
 #, elixir-autogen, elixir-format
 msgid "Add root space"
 msgstr "Aggiungi spazio radice"
 
-#: lib/phoenix_kit_locations/web/location_structure_live.ex:754
+#: lib/phoenix_kit_locations/web/location_structure_live.ex:756
 #, elixir-autogen, elixir-format
 msgid "Add space"
 msgstr "Aggiungi spazio"
 
-#: lib/phoenix_kit_locations/web/location_structure_live.ex:755
+#: lib/phoenix_kit_locations/web/location_structure_live.ex:757
 #, elixir-autogen, elixir-format
 msgid "Add space under %{name}"
 msgstr "Aggiungi spazio in %{name}"
@@ -88,7 +88,7 @@ msgid "Change"
 msgstr "Cambia"
 
 #: lib/phoenix_kit_locations/web/components/space_tree.ex:300
-#: lib/phoenix_kit_locations/web/location_structure_live.ex:652
+#: lib/phoenix_kit_locations/web/location_structure_live.ex:656
 #: lib/phoenix_kit_locations/web/locations_live.ex:291
 #: lib/phoenix_kit_locations/web/locations_live.ex:302
 #: lib/phoenix_kit_locations/web/locations_live.ex:368
@@ -99,18 +99,18 @@ msgstr "Cambia"
 msgid "Delete"
 msgstr "Elimina"
 
-#: lib/phoenix_kit_locations/web/location_structure_live.ex:731
+#: lib/phoenix_kit_locations/web/location_structure_live.ex:733
 #, elixir-autogen, elixir-format
 msgid "Delete \"%{name}\"? This cannot be undone."
 msgstr "Eliminare «%{name}»? L'operazione non può essere annullata."
 
-#: lib/phoenix_kit_locations/web/location_structure_live.ex:649
+#: lib/phoenix_kit_locations/web/location_structure_live.ex:653
 #, elixir-autogen, elixir-format
 msgid "Delete Space"
 msgstr "Elimina spazio"
 
 #: lib/phoenix_kit_locations/web/location_form_live.ex:750
-#: lib/phoenix_kit_locations/web/location_structure_live.ex:584
+#: lib/phoenix_kit_locations/web/location_structure_live.ex:588
 #: lib/phoenix_kit_locations/web/location_type_form_live.ex:228
 #: lib/phoenix_kit_locations/web/locations_live.ex:393
 #: lib/phoenix_kit_locations/web/locations_live.ex:414
@@ -133,38 +133,38 @@ msgstr "Modifica sede"
 msgid "Edit Type"
 msgstr "Modifica tipo"
 
-#: lib/phoenix_kit_locations/web/location_structure_live.ex:801
+#: lib/phoenix_kit_locations/web/location_structure_live.ex:797
 #, elixir-autogen, elixir-format
 msgid "Failed to delete space"
 msgstr "Impossibile eliminare lo spazio"
 
-#: lib/phoenix_kit_locations/web/location_structure_live.ex:776
+#: lib/phoenix_kit_locations/web/location_structure_live.ex:784
 #, elixir-autogen, elixir-format
 msgid "Failed to rename space"
 msgstr "Impossibile rinominare lo spazio"
 
 #: lib/phoenix_kit_locations/web/components/space_tree.ex:244
 #: lib/phoenix_kit_locations/web/location_form_live.ex:1066
-#: lib/phoenix_kit_locations/web/location_structure_live.ex:550
+#: lib/phoenix_kit_locations/web/location_structure_live.ex:554
 #: lib/phoenix_kit_locations/web/location_type_form_live.ex:241
 #: lib/phoenix_kit_locations/web/locations_live.ex:517
 #, elixir-autogen, elixir-format
 msgid "Inactive"
 msgstr "Inattivo"
 
-#: lib/phoenix_kit_locations/web/location_structure_live.ex:593
+#: lib/phoenix_kit_locations/web/location_structure_live.ex:597
 #, elixir-autogen, elixir-format
 msgid "Internal notes (admin-only)"
 msgstr "Note interne (solo amministratori)"
 
-#: lib/phoenix_kit_locations/web/location_structure_live.ex:481
-#: lib/phoenix_kit_locations/web/location_structure_live.ex:542
+#: lib/phoenix_kit_locations/web/location_structure_live.ex:485
+#: lib/phoenix_kit_locations/web/location_structure_live.ex:546
 #, elixir-autogen, elixir-format
 msgid "Kind"
 msgstr "Tipo"
 
 #: lib/phoenix_kit_locations/web/location_form_live.ex:103
-#: lib/phoenix_kit_locations/web/location_structure_live.ex:96
+#: lib/phoenix_kit_locations/web/location_structure_live.ex:97
 #: lib/phoenix_kit_locations/web/location_type_form_live.ex:57
 #: lib/phoenix_kit_locations/web/locations_live.ex:36
 #: lib/phoenix_kit_locations/web/locations_live.ex:83
@@ -184,8 +184,8 @@ msgid "Move up"
 msgstr "Sposta su"
 
 #: lib/phoenix_kit_locations/web/location_form_live.ex:734
-#: lib/phoenix_kit_locations/web/location_structure_live.ex:488
-#: lib/phoenix_kit_locations/web/location_structure_live.ex:570
+#: lib/phoenix_kit_locations/web/location_structure_live.ex:492
+#: lib/phoenix_kit_locations/web/location_structure_live.ex:574
 #: lib/phoenix_kit_locations/web/location_type_form_live.ex:213
 #: lib/phoenix_kit_locations/web/locations_live.ex:336
 #: lib/phoenix_kit_locations/web/locations_live.ex:413
@@ -217,12 +217,12 @@ msgstr "Nessuna sede trovata"
 msgid "No spaces yet."
 msgstr "Ancora nessuno spazio."
 
-#: lib/phoenix_kit_locations/web/location_structure_live.ex:609
+#: lib/phoenix_kit_locations/web/location_structure_live.ex:613
 #, elixir-autogen, elixir-format
 msgid "Photos, layouts, anything specific to this space."
 msgstr "Foto, planimetrie e tutto ciò che riguarda questo spazio."
 
-#: lib/phoenix_kit_locations/web/location_structure_live.ex:610
+#: lib/phoenix_kit_locations/web/location_structure_live.ex:614
 #, elixir-autogen, elixir-format
 msgid "Remove this file from the space?"
 msgstr "Rimuovere questo file dallo spazio?"
@@ -232,13 +232,13 @@ msgstr "Rimuovere questo file dallo spazio?"
 msgid "Rename"
 msgstr "Rinomina"
 
-#: lib/phoenix_kit_locations/web/location_structure_live.ex:633
+#: lib/phoenix_kit_locations/web/location_structure_live.ex:637
 #, elixir-autogen, elixir-format
 msgid "Save"
 msgstr "Salva"
 
 #: lib/phoenix_kit_locations/web/location_form_live.ex:1095
-#: lib/phoenix_kit_locations/web/location_structure_live.ex:631
+#: lib/phoenix_kit_locations/web/location_structure_live.ex:635
 #: lib/phoenix_kit_locations/web/location_type_form_live.ex:255
 #, elixir-autogen, elixir-format
 msgid "Saving..."
@@ -249,14 +249,14 @@ msgstr "Salvataggio..."
 msgid "Search locations…"
 msgstr "Cerca sedi…"
 
-#: lib/phoenix_kit_locations/web/location_structure_live.ex:608
+#: lib/phoenix_kit_locations/web/location_structure_live.ex:612
 #, elixir-autogen, elixir-format
 msgid "Shown for this space."
 msgstr "Mostrata per questo spazio."
 
 #: lib/phoenix_kit_locations/web/location_form_live.ex:1014
 #: lib/phoenix_kit_locations/web/location_form_live.ex:1065
-#: lib/phoenix_kit_locations/web/location_structure_live.ex:549
+#: lib/phoenix_kit_locations/web/location_structure_live.ex:553
 #: lib/phoenix_kit_locations/web/location_type_form_live.ex:240
 #: lib/phoenix_kit_locations/web/locations_live.ex:338
 #: lib/phoenix_kit_locations/web/locations_live.ex:394
@@ -267,7 +267,7 @@ msgid "Status"
 msgstr "Stato"
 
 #: lib/phoenix_kit_locations/web/components/location_tabs.ex:61
-#: lib/phoenix_kit_locations/web/location_structure_live.ex:95
+#: lib/phoenix_kit_locations/web/location_structure_live.ex:96
 #: lib/phoenix_kit_locations/web/locations_live.ex:366
 #: lib/phoenix_kit_locations/web/locations_live.ex:378
 #, elixir-format
@@ -383,12 +383,12 @@ msgstr "Sorveglianza 24/7"
 msgid "Actions"
 msgstr "Azioni"
 
-#: lib/phoenix_kit_locations/web/project_sites_live.ex:176
+#: lib/phoenix_kit_locations/web/project_sites_live.ex:196
 #, elixir-autogen, elixir-format
 msgid "Add location UUIDs (comma-separated) in the project's Modules & features panel."
 msgstr "Aggiungi gli UUID delle sedi (separati da virgole) nel pannello Moduli e funzionalità del progetto."
 
-#: lib/phoenix_kit_locations/web/location_structure_live.ex:498
+#: lib/phoenix_kit_locations/web/location_structure_live.ex:502
 #, elixir-autogen, elixir-format
 msgid "Adding..."
 msgstr "Aggiunta in corso..."
@@ -545,7 +545,7 @@ msgstr "Immagine in evidenza"
 msgid "Features & Amenities"
 msgstr "Caratteristiche e servizi"
 
-#: lib/phoenix_kit_locations/web/project_sites_live.ex:182
+#: lib/phoenix_kit_locations/web/project_sites_live.ex:202
 #, elixir-autogen, elixir-format
 msgid "Find them in Locations"
 msgstr "Trovale in Sedi"
@@ -658,7 +658,7 @@ msgstr "Nessuna sede corrisponde a questo filtro."
 msgid "No locations yet."
 msgstr "Ancora nessuna sede."
 
-#: lib/phoenix_kit_locations/web/project_sites_live.ex:173
+#: lib/phoenix_kit_locations/web/project_sites_live.ex:193
 #, elixir-autogen, elixir-format
 msgid "No sites linked to this project yet."
 msgstr "Nessuna sede ancora collegata a questo progetto."
@@ -668,7 +668,7 @@ msgstr "Nessuna sede ancora collegata a questo progetto."
 msgid "Notes only visible to admins..."
 msgstr "Note visibili solo agli amministratori..."
 
-#: lib/phoenix_kit_locations/web/project_sites_live.ex:192
+#: lib/phoenix_kit_locations/web/project_sites_live.ex:212
 #, elixir-autogen, elixir-format
 msgid "Open location"
 msgstr "Apri sede"
@@ -793,11 +793,6 @@ msgstr "Lo spazio padre scelto appartiene a un'altra sede."
 msgid "The chosen parent space no longer exists."
 msgstr "Lo spazio padre scelto non esiste più."
 
-#: lib/phoenix_kit_locations/web/project_sites_live.ex:172
-#, elixir-autogen, elixir-format
-msgid "The configured locations no longer exist."
-msgstr "Le sedi configurate non esistono più."
-
 #: lib/phoenix_kit_locations/web/location_form_live.ex:1020
 #, elixir-autogen, elixir-format
 msgid "This information is only visible to administrators."
@@ -808,7 +803,7 @@ msgstr "Queste informazioni sono visibili solo agli amministratori."
 msgid "This will permanently delete this location type. Locations using it will lose the type association."
 msgstr "Questo tipo di sede verrà eliminato definitivamente. Le sedi che lo usano perderanno questo tipo."
 
-#: lib/phoenix_kit_locations/web/locations_live.ex:520
+#: lib/phoenix_kit_locations/web/locations_live.ex:521
 #, elixir-autogen, elixir-format
 msgid "This will permanently delete this location. This cannot be undone."
 msgstr "Questa sede verrà eliminata definitivamente. L'operazione non può essere annullata."
@@ -1005,7 +1000,7 @@ msgstr "Voivodato"
 msgid "ZIP Code"
 msgstr "Codice postale (ZIP)"
 
-#: lib/phoenix_kit_locations/web/location_structure_live.ex:736
+#: lib/phoenix_kit_locations/web/location_structure_live.ex:738
 #, elixir-autogen, elixir-format
 msgid "Delete \"%{name}\" and its %{count} descendant? This cannot be undone."
 msgid_plural "Delete \"%{name}\" and its %{count} descendants? This cannot be undone."
@@ -1051,7 +1046,7 @@ msgstr "Cerca utenti e organizzazioni per nome o email…"
 msgid "User"
 msgstr "Utente"
 
-#: lib/phoenix_kit_locations/web/location_structure_live.ex:226
+#: lib/phoenix_kit_locations/web/location_structure_live.ex:230
 #, elixir-autogen, elixir-format
 msgid "Space saved."
 msgstr "Spazio salvato."
@@ -1122,14 +1117,14 @@ msgstr "Inserisci il nome della città"
 msgid "Other (enter custom)…"
 msgstr "Altra (inserisci manualmente)…"
 
-#: lib/phoenix_kit_locations/web/project_sites_live.ex:160
+#: lib/phoenix_kit_locations/web/project_sites_live.ex:180
 #, elixir-autogen, elixir-format
 msgid "%{count} configured location could not be loaded: it was deleted or is unavailable."
 msgid_plural "%{count} configured locations could not be loaded: they were deleted or are unavailable."
 msgstr[0] "Impossibile caricare %{count} sede configurata: è stata eliminata o non è disponibile."
 msgstr[1] "Impossibile caricare %{count} sedi configurate: sono state eliminate o non sono disponibili."
 
-#: lib/phoenix_kit_locations/web/project_sites_live.ex:153
+#: lib/phoenix_kit_locations/web/project_sites_live.ex:173
 #, elixir-autogen, elixir-format
 msgid "%{count} configured value is not a location id."
 msgid_plural "%{count} configured values are not location ids."
@@ -1146,7 +1141,7 @@ msgstr "Copiato!"
 msgid "Copy"
 msgstr "Copia"
 
-#: lib/phoenix_kit_locations/web/location_structure_live.ex:623
+#: lib/phoenix_kit_locations/web/location_structure_live.ex:627
 #, elixir-autogen, elixir-format
 msgid "Featured image changed: save to keep it. Selecting another space discards the change."
 msgstr "Immagine in evidenza modificata: salva per mantenerla. Selezionare un altro spazio annulla la modifica."
@@ -1162,7 +1157,7 @@ msgstr "ID della sede"
 msgid "The geocoder could not find this address, so these coordinates were not looked up from it. Check that they still belong to this address."
 msgstr "Il geocoder non ha trovato questo indirizzo, quindi queste coordinate non sono state ricavate da esso. Verifica che appartengano ancora a questo indirizzo."
 
-#: lib/phoenix_kit_locations/web/locations_live.ex:523
+#: lib/phoenix_kit_locations/web/locations_live.ex:524
 #, elixir-autogen, elixir-format
 msgid "This will permanently delete this location and its %{count} space. This cannot be undone."
 msgid_plural "This will permanently delete this location and its %{count} spaces. This cannot be undone."
@@ -1183,3 +1178,8 @@ msgstr "Usa questo ID per collegare la sede alla scheda Siti di un progetto."
 #, elixir-autogen, elixir-format
 msgid "inactive"
 msgstr "inattivo"
+
+#: lib/phoenix_kit_locations/web/project_sites_live.ex:192
+#, elixir-autogen, elixir-format
+msgid "None of the configured locations can be shown."
+msgstr "Nessuna delle sedi configurate può essere mostrata."

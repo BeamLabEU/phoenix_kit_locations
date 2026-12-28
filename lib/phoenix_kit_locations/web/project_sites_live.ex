@@ -16,12 +16,13 @@ defmodule PhoenixKitLocations.Web.ProjectSitesLive do
 
   A configured value that is not a location id, and an id whose location
   cannot be loaded (deleted, or a read failure), are counted and reported
-  on the tab, each with its own line, never silently dropped; the location form shows each location's id
-  to `manage_all` users so it can be copied into the config. "Open location"
-  is rendered only for a viewer the location form would let in (the base
+  on the tab, each with its own line, never silently dropped; an id named
+  twice is one location. The location form shows each location's id to
+  `manage_all` users so it can be copied into the config. "Open location" is
+  rendered only for a viewer the location form would let in (the base
   `locations` permission, and `manage_all` or owning the row, the rule
-  `Policy.get_location/2` applies), so
-  nobody is sent to a "Location not found" page.
+  `Policy.get_location/2` applies), so nobody is sent to a "Location not
+  found" page.
 
   Off-router-mountable: no `handle_params/3` (the hub's hard requirement).
   """
@@ -36,18 +37,19 @@ defmodule PhoenixKitLocations.Web.ProjectSitesLive do
 
   import PhoenixKitLocations.Web.Components.LocationSummary
 
-  alias PhoenixKit.Users.Auth
   alias PhoenixKit.Users.Auth.Scope
   alias PhoenixKitLocations.{Locations, Paths, Policy}
+  alias PhoenixKitWeb.Users.Auth, as: WebAuth
 
   @impl true
   def mount(_params, session, socket) do
     put_embed_locale(session)
 
     entries = session |> get_in(["config", "location_uuids"]) |> config_entries()
-    scope = socket.assigns[:phoenix_kit_current_scope] || session_scope(session)
+    socket = assign_viewer(socket, session)
+    scope = socket.assigns[:phoenix_kit_current_scope]
 
-    {ids, malformed} = Enum.split_with(entries, &match?({:ok, _}, Ecto.UUID.cast(&1)))
+    {ids, malformed} = split_ids(entries)
     locations = ids |> Enum.map(&safe_get/1) |> Enum.reject(&is_nil/1)
 
     {:ok,
@@ -85,22 +87,40 @@ defmodule PhoenixKitLocations.Web.ProjectSitesLive do
 
   defp config_entries(_), do: []
 
-  # The hub's tab session carries the viewer as `current_user_uuid`, not a
-  # scope (a `live_render`ed LiveView gets no `on_mount`), so the viewer's
-  # permissions are resolved here. Any failure is "no viewer": the tab still
-  # renders, only without the link-outs.
-  defp session_scope(%{"current_user_uuid" => uuid}) when is_binary(uuid) do
-    case Auth.get_user(uuid) do
-      %{uuid: _} = user -> Scope.for_user(user)
-      _ -> nil
-    end
-  rescue
-    _ -> nil
-  catch
-    :exit, _ -> nil
+  # The ids in canonical form, each once, and the values that are none.
+  defp split_ids(entries) do
+    {ids, malformed} =
+      Enum.reduce(entries, {[], []}, fn entry, {ids, malformed} ->
+        case cast_id(entry) do
+          {:ok, id} -> {[id | ids], malformed}
+          :error -> {ids, [entry | malformed]}
+        end
+      end)
+
+    {ids |> Enum.reverse() |> Enum.uniq(), malformed}
   end
 
-  defp session_scope(_session), do: nil
+  # Text form only (36 bytes): `Ecto.UUID.cast/1` also takes any 16 bytes as
+  # a raw uuid, so "main-warehouse-1" would pass for a deleted location.
+  defp cast_id(<<_::binary-size(36)>> = value), do: Ecto.UUID.cast(value)
+  defp cast_id(_value), do: :error
+
+  # The hub's tab session carries the viewer as `current_user_uuid`, not a
+  # scope (a `live_render`ed LiveView gets no `on_mount`). Core turns it into
+  # one, a deactivated account or a managed organization's uuid without its
+  # own session token counting as nobody. Any failure is "no viewer" too: the
+  # tab still renders, only without the link-outs.
+  defp assign_viewer(socket, session) do
+    WebAuth.assign_embedded_current_user(socket, session)
+  rescue
+    error ->
+      Logger.warning("[ProjectSitesLive] cannot resolve the viewer: #{inspect(error)}")
+      socket
+  catch
+    :exit, reason ->
+      Logger.warning("[ProjectSitesLive] cannot resolve the viewer: #{inspect(reason)}")
+      socket
+  end
 
   # The locations whose edit form this viewer may open: the form needs the
   # base permission (its admin route) and resolves the row through
@@ -169,7 +189,7 @@ defmodule PhoenixKitLocations.Web.ProjectSitesLive do
           icon="hero-map-pin"
           title={
             if @configured?,
-              do: gettext("The configured locations no longer exist."),
+              do: gettext("None of the configured locations can be shown."),
               else: gettext("No sites linked to this project yet.")
           }
           description={

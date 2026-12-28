@@ -110,11 +110,12 @@ defmodule PhoenixKitLocations.Web.LocationStructureLive do
 
   # Space writes re-resolve the location through `Policy` against the live
   # scope before they run, so a location reassigned or deleted while this page
-  # is open stops accepting changes. `select_space` is here too: it reads the
+  # is open stops accepting changes. `select_space`, `start_rename_space` and
+  # `delete_space` (which opens the confirmation) are here too: they read the
   # space's row fresh, which must stop with the access. The flag lets the
   # re-dispatched call fall through to the real clause below.
-  @location_writes ~w(select_space create_space update_space_form rename_space confirm_delete_space
-                      move_space_up move_space_down)
+  @location_writes ~w(select_space start_rename_space delete_space create_space update_space_form
+                      rename_space confirm_delete_space move_space_up move_space_down)
 
   @attachment_events ~w(open_featured_image_picker close_media_selector cancel_upload
                         remove_file clear_featured_image set_active_upload_scope)
@@ -790,23 +791,26 @@ defmodule PhoenixKitLocations.Web.LocationStructureLive do
   defp submit_delete(socket, space) do
     case Spaces.delete_space(space, Actor.opts(socket)) do
       {:ok, _deleted} ->
-        tree = Spaces.list_tree(socket.assigns.location.uuid)
-        socket = assign(socket, :tree, tree)
-
-        # A delete cascades to the whole subtree — not just the
-        # deleted node itself. Clear the selection whenever it no
-        # longer resolves in the refreshed tree (covers both "this
-        # exact node was deleted" and "an ancestor was deleted,
-        # taking the selected descendant down with it"), so the
-        # detail panel below never keeps editing/showing a Space
-        # that's gone from the DB.
-        if socket.assigns.selected_uuid && find_node(tree, socket.assigns.selected_uuid),
-          do: socket,
-          else: clear_selected_space(socket)
+        reload_tree(socket)
 
       {:error, _changeset} ->
         put_flash(socket, :error, gettext("Failed to delete space"))
     end
+  end
+
+  # Reloads the tree after spaces are known to be gone. A delete cascades to
+  # the whole subtree — not just the deleted node itself — so the selection
+  # is cleared whenever it no longer resolves in the refreshed tree (covers
+  # both "this exact node was deleted" and "an ancestor was deleted, taking
+  # the selected descendant down with it"): the detail panel never keeps
+  # editing/showing a Space that's gone from the DB.
+  defp reload_tree(socket) do
+    tree = Spaces.list_tree(socket.assigns.location.uuid)
+    socket = assign(socket, :tree, tree)
+
+    if socket.assigns.selected_uuid && find_node(tree, socket.assigns.selected_uuid),
+      do: socket,
+      else: clear_selected_space(socket)
   end
 
   defp move_sibling(socket, uuid, direction) do
@@ -886,7 +890,7 @@ defmodule PhoenixKitLocations.Web.LocationStructureLive do
       nil ->
         {:noreply,
          socket
-         |> assign(:tree, Spaces.list_tree(socket.assigns.location.uuid))
+         |> reload_tree()
          |> put_flash(:error, Errors.message(:space_not_found))}
 
       space ->

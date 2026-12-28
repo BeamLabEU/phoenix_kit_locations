@@ -7,6 +7,8 @@ defmodule PhoenixKitLocations.Web.ProjectSitesLiveTest do
 
   use PhoenixKitLocations.LiveCase
 
+  alias PhoenixKit.Users.{Permissions, Roles}
+  alias PhoenixKitLocations.Test.Repo, as: TestRepo
   alias PhoenixKitLocations.Web.ProjectSitesLive
 
   @path "/admin/locations/__test__/project-sites"
@@ -34,9 +36,25 @@ defmodule PhoenixKitLocations.Web.ProjectSitesLiveTest do
     test "an all-invalid value is not read as an empty config", %{conn: conn} do
       {:ok, view, html} = mount_tab(conn, fake_scope(), "Main office")
       refute html =~ "No sites linked to this project yet."
-      assert html =~ "The configured locations no longer exist."
+      assert html =~ "None of the configured locations can be shown."
       assert render(view |> element("#sites-malformed-config")) =~ "1 configured value"
       refute has_element?(view, "#sites-missing-config")
+    end
+
+    test "16 characters of text are not read as a raw binary uuid", %{conn: conn} do
+      {:ok, view, _html} = mount_tab(conn, fake_scope(), "main-warehouse-1")
+      assert has_element?(view, "#sites-malformed-config")
+      refute has_element?(view, "#sites-missing-config")
+    end
+
+    test "a location configured twice is shown, and counted, once", %{conn: conn} do
+      location = fixture_location(%{name: "Harbour depot"})
+      gone = Ecto.UUID.generate()
+      config = Enum.join([location.uuid, String.upcase(location.uuid), gone, gone], ",")
+
+      {:ok, view, html} = mount_tab(conn, fake_scope(), config)
+      assert [_before, _after] = String.split(html, "Harbour depot")
+      assert render(view |> element("#sites-missing-config")) =~ "1 configured location could not"
     end
 
     test "a blank config reports nothing invalid", %{conn: conn} do
@@ -80,6 +98,42 @@ defmodule PhoenixKitLocations.Web.ProjectSitesLiveTest do
 
       assert html =~ "Harbour depot"
       refute has_element?(view, ~s(a[href$="/#{location.uuid}/edit"]))
+    end
+  end
+
+  describe "the hub's session viewer" do
+    setup do
+      # Permissions come from the DB here, not from a fake scope.
+      user = fixture_user()
+      {:ok, role} = Roles.create_role(%{name: "Site manager"})
+      {:ok, _} = Permissions.grant_permission(role.uuid, "locations")
+      {:ok, _} = Permissions.grant_permission(role.uuid, "locations.manage_all")
+      {:ok, _} = Roles.assign_role(user, role.name)
+      %{user: user, location: fixture_location(%{name: "Harbour depot"})}
+    end
+
+    test "opens a location the form would let them open", ctx do
+      assert has_element?(session_tab(ctx), ~s(a[href$="/#{ctx.location.uuid}/edit"]))
+    end
+
+    test "counts as nobody once deactivated", ctx do
+      ctx.user |> Ecto.Changeset.change(is_active: false) |> TestRepo.update!()
+
+      view = session_tab(ctx)
+      assert render(view) =~ "Harbour depot"
+      refute has_element?(view, ~s(a[href$="/#{ctx.location.uuid}/edit"]))
+    end
+
+    defp session_tab(%{conn: conn, user: user, location: location}) do
+      {:ok, view, _html} =
+        live_isolated(conn, ProjectSitesLive,
+          session: %{
+            "config" => %{"location_uuids" => location.uuid},
+            "current_user_uuid" => user.uuid
+          }
+        )
+
+      view
     end
   end
 

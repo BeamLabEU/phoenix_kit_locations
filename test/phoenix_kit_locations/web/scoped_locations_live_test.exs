@@ -296,6 +296,21 @@ defmodule PhoenixKitLocations.Web.ScopedLocationsLiveTest do
 
       assert to == Paths.index()
     end
+
+    test "opening a rename or a delete after the location was reassigned leaves too",
+         %{conn: conn, user: user, other: other} do
+      for event <- ["start_rename_space", "delete_space"] do
+        mine = owned_location(user)
+        space = floor(mine, "Ground")
+        {:ok, view, _html} = live(conn, Paths.location_structure(mine.uuid))
+        {:ok, _} = Locations.set_location_owner(mine, other.uuid)
+
+        assert {:error, {:live_redirect, %{to: to}}} =
+                 render_click(view, event, %{"uuid" => space.uuid})
+
+        assert to == Paths.index()
+      end
+    end
   end
 
   describe "organization members" do

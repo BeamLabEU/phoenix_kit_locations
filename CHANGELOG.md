@@ -1,5 +1,63 @@
 # Changelog
 
+## 0.13.0 - 2026-12-28
+
+### Upgrade notes
+
+- **Requires `phoenix_kit >= 3.14.1 and < 4.0.0`** (was `>= 3.13.0 and < 4.0.0`),
+  the core this release is verified against. No migration.
+- **Geocode jobs time out.** An attempt running longer than 30 seconds is
+  killed and retried. A host whose geocoder needs longer sets
+  `config :phoenix_kit_locations, geocode_timeout: <ms>`.
+
+### Added
+
+- **Location form:**
+  - Managers can copy the location's id from Settings, to link it to a
+    project's Sites tab.
+  - Inactive types that are still linked are shown, marked inactive, so the
+    link can be removed.
+  - A warning appears when the geocoder could not find the address the
+    coordinates stand beside.
+  - The duplicate-address check also runs on leaving Address Line 1, and its
+    warning stays until the address changes.
+- **Deleting a location** says how many spaces are deleted with it.
+- **Structure page:** a hint shows while a changed featured image is unsaved.
+- **Sites tab:** configured values that are not location ids, and locations
+  that could not be loaded, are counted and reported. An id configured twice
+  is shown once.
+- `Spaces.count_for_location/1`, and `preserve_featured: true` for
+  `Spaces.update_space/3`.
+- `PlacePicker` search also matches the translated name it displays.
+- The owner column's tooltip names the kind of account.
+
+### Changed
+
+- **Sites tab:** "Open location" is shown only to a viewer who may open that
+  location. A deactivated viewer counts as nobody.
+- `Locations.get_location/1` and `Spaces.get_space/1` return `nil` for a
+  malformed uuid instead of raising.
+- `Locations.get_location_by/2` and `get_location_type_by_name/1` return the
+  first created match when several rows match, instead of raising.
+- A geocode job already running for the same address and coordinates counts as
+  a duplicate, so saving again does not queue a second one.
+
+### Fixed
+
+- The address form could save the previous country's state and city when the
+  form was submitted before the page had caught up with a country change.
+- Saving a space could erase a featured image another editor had set since the
+  panel opened, and an upload's folder could be missing from a reselected
+  space's Files card.
+- A location form opened without `locations.manage_all` and saved after gaining
+  it no longer clears the owner.
+- An upload that finishes after `locations.manage_all` was lost is discarded.
+- Structure: selecting, renaming or deleting a space re-checks access to the
+  location first, and the panel closes when its space is found deleted
+  elsewhere.
+- `sync_location_types/3` with a repeated type uuid no longer fails, and an
+  assignment inserted twice at once is a changeset error instead of a raise.
+
 ## 0.12.0 - 2026-12-21
 
 ### Upgrade notes
