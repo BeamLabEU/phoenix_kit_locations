@@ -1,5 +1,30 @@
 # Changelog
 
+## 0.14.0 - 2027-01-01
+
+### Upgrade notes
+
+- **Requires `phoenix_kit >= 3.15.0 and < 4.0.0`** (was `>= 3.14.1 and < 4.0.0`),
+  the first core with `PhoenixKit.Migrations.ModuleChain`. No migration.
+
+### Changed
+
+- The module's migration chain reads and writes its version marker, checks the
+  schema prefix and guards its constraints through core's `ModuleChain`. An
+  installed site reads the same version as before.
+- A schema prefix with upper-case letters, or one over core's length limit, is
+  refused, as core's own install already refuses it.
+- The schema manifest `mix phoenix_kit.repair` and `mix phoenix_kit.doctor` use
+  is regenerated with core 3.15.0. The objects it describes are the same.
+
+### Fixed
+
+- A database that could not be read while checking the installed version was
+  taken for "not installed", and `mix phoenix_kit.update` could then write a
+  migration replaying the whole chain. The read now raises
+  `PhoenixKit.Migrations.ModuleChain.UnreadableError`, which the update and
+  status tasks report.
+
 ## 0.13.0 - 2026-12-28
 
 ### Upgrade notes
