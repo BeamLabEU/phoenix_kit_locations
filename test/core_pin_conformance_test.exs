@@ -5,23 +5,22 @@ defmodule PhoenixKitLocations.CorePinConformanceTest do
   Guards the `:phoenix_kit` requirement against being re-narrowed to a single
   core MINOR, and against a local path override reaching a commit.
 
-  The trap is the three-segment form: `~> 3.14.1` expands to
-  `>= 3.14.1 and < 3.15.0`, so no 3.15 or later core satisfies it. The breakage
+  The trap is the three-segment form: `~> 3.15.0` expands to
+  `>= 3.15.0 and < 3.16.0`, so no 3.16 or later core satisfies it. The breakage
   lands on CONSUMERS, never here — a host depending on both this module and a
   newer core minor gets an unsolvable dependency set and `mix deps.get` fails
   outright, with no degraded mode. Nothing else in this repo's own test run
   would notice, which is why the check is a test rather than a convention.
 
-  The requirement is `>= 3.14.1 and < 4.0.0`: floor 3.14.1, the core this
-  release is verified against (both core features used here predate it —
-  table_default's `:toolbar_primary` slot ships since core 3.0.0 and
-  `PhoenixKitWeb.PageHeading.assign_edit/3` since 3.12.0 — so neither alone
-  forces the floor), ceiling open through every core 3.x. The committed
-  dependency must resolve from Hex even
-  when this test run uses the documented PHOENIX_KIT_PATH override.
+  The requirement is `>= 3.15.0 and < 4.0.0`: floor 3.15.0, the first core with
+  `PhoenixKit.Migrations.ModuleChain`, which the migration chain calls (on an
+  older core the module does not exist and every update or status task fails on
+  it), ceiling open through every core 3.x. The committed dependency must
+  resolve from Hex even when this test run uses the documented
+  PHOENIX_KIT_PATH override.
   """
 
-  @must_admit ["3.14.1", "3.14.2", "3.15.0", "3.99.9"]
+  @must_admit ["3.15.0", "3.15.1", "3.16.0", "3.99.9"]
   @must_reject [
     "2.65.0",
     "3.0.0",
@@ -31,6 +30,8 @@ defmodule PhoenixKitLocations.CorePinConformanceTest do
     "3.13.0",
     "3.13.9",
     "3.14.0",
+    "3.14.1",
+    "3.14.9",
     "4.0.0"
   ]
 
@@ -67,7 +68,7 @@ defmodule PhoenixKitLocations.CorePinConformanceTest do
     end
   end
 
-  test "the :phoenix_kit requirement admits every core >= 3.14.1 minor and nothing else", %{
+  test "the :phoenix_kit requirement admits every core 3.x from 3.15.0 and nothing else", %{
     dependency: dependency
   } do
     {_, requirement, _opts} = normalize_dependency(dependency)
@@ -80,7 +81,7 @@ defmodule PhoenixKitLocations.CorePinConformanceTest do
              "`:phoenix_kit` requirement #{inspect(requirement)} rejects core #{version}. " <>
                "A pin that excludes a core minor breaks `mix deps.get` for every host " <>
                "running this module alongside that core. Keep the floor patch-precise " <>
-               "and the ceiling open (`>= 3.14.1 and < 4.0.0`), never a three-segment `~>`."
+               "and the ceiling open (`>= 3.15.0 and < 4.0.0`), never a three-segment `~>`."
     end
 
     for version <- @must_reject do

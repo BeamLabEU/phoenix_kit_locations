@@ -74,14 +74,12 @@ defmodule PhoenixKitLocations.MixProject do
 
   defp deps do
     [
-      # Floor 3.14.1 — the core this release is verified against — ceiling
-      # open through every core 3.x (see test/core_pin_conformance_test.exs).
-      # Both core features used here predate the floor: table_default's
-      # `:toolbar_primary` slot ships since core 3.0.0 and
-      # `PhoenixKitWeb.PageHeading.assign_edit/3` since 3.12.0, so neither
-      # alone forces 3.14.1. Core brings beamlab_countries 2.x, which supplies
-      # the Cities API used by the address form.
-      pk_dep(:phoenix_kit, ">= 3.14.1 and < 4.0.0", []),
+      # Floor 3.15.0, the first core with `PhoenixKit.Migrations.ModuleChain`,
+      # which this module's migration chain calls; ceiling open through every
+      # core 3.x (see test/core_pin_conformance_test.exs). Core brings
+      # beamlab_countries 2.x, which supplies the Cities API used by the
+      # address form.
+      pk_dep(:phoenix_kit, ">= 3.15.0 and < 4.0.0", []),
       {:phoenix_live_view, "~> 1.1"},
       {:ex_doc, "~> 0.39", only: :dev, runtime: false},
       {:credo, "~> 1.7", only: [:dev, :test], runtime: false},

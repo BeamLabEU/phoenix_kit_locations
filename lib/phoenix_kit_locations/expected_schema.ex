@@ -17,83 +17,25 @@ defmodule PhoenixKitLocations.ExpectedSchema do
   #     --migrations PhoenixKitLocations.Migrations --source <migrations source> \
   #     --module PhoenixKitLocations.ExpectedSchema --app phoenix_kit_locations --output <this file>
 
-  alias PhoenixKit.Migrations.Postgres.Helpers
-
-  @schema_token "__SCHEMA__"
-  @name_marker_exempt "__PK_NAME_EXEMPT__"
-  @name_marker_always "__PK_NAME_ALWAYS__"
-  @chain_hash "ae328498d9c231ce194ce5eb2e7b02cb4221d672cc3c686cee8e4d83685bebf9"
+  # Fully qualified, not aliased: an alias would change what a module name
+  # in the literals below resolves to.
+  @chain_hash "49e94c21b43a7a0f9275e41918295533702e933ffaddb8b66faaebd23a37e7c4"
 
   def objects(prefix) do
-    prefix = normalize_prefix!(prefix)
-    Enum.map(raw_objects(), &materialize_object(&1, prefix))
+    prefix = PhoenixKit.Migrations.ExpectedSchema.Object.normalize_prefix(prefix)
+    Enum.map(raw_objects(), &PhoenixKit.Migrations.ExpectedSchema.Object.materialize(&1, prefix))
   end
 
   def data_invariants(prefix \\ "public") do
-    prefix = normalize_prefix!(prefix)
+    prefix = PhoenixKit.Migrations.ExpectedSchema.Object.normalize_prefix(prefix)
+    token = PhoenixKit.Migrations.ExpectedSchema.Object.schema_token()
 
     Enum.map(raw_data_invariants(), fn invariant ->
-      %{invariant | assert: String.replace(invariant.assert, @schema_token, prefix)}
+      %{invariant | assert: String.replace(invariant.assert, token, prefix)}
     end)
   end
 
   def chain_hash, do: @chain_hash
-
-  defp normalize_prefix!(nil), do: "public"
-
-  defp normalize_prefix!(prefix) do
-    Helpers.validate_prefix!(prefix)
-    prefix
-  end
-
-  defp materialize_object(object, prefix) do
-    %{
-      object
-      | create: materialize_create(object.create, prefix),
-        check: materialize_check(object.check, prefix),
-        revisions:
-          Enum.map(object.revisions, fn {version, shape} ->
-            {version, materialize_shape(shape, prefix)}
-          end)
-    }
-  end
-
-  defp materialize_create(nil, _prefix), do: nil
-
-  defp materialize_create({:helper, {mod, fun, args}}, prefix) do
-    args =
-      Enum.map(args, fn
-        :prefix -> prefix
-        other -> other
-      end)
-
-    {:helper, {mod, fun, args}}
-  end
-
-  defp materialize_create(sql, prefix) when is_binary(sql),
-    do: materialize_value(sql, prefix)
-
-  defp materialize_check({:catalog, spec}, prefix),
-    do: {:catalog, Map.new(spec, fn {k, v} -> {k, materialize_value(v, prefix)} end)}
-
-  defp materialize_check(sql, prefix) when is_binary(sql),
-    do: materialize_value(sql, prefix)
-
-  defp materialize_shape(shape, prefix) do
-    Map.new(shape, fn {key, value} -> {key, materialize_value(value, prefix)} end)
-  end
-
-  defp materialize_value(value, prefix) when is_binary(value) do
-    value
-    |> String.replace(@schema_token, prefix)
-    |> String.replace(@name_marker_exempt, if(prefix == "public", do: "", else: prefix <> "_"))
-    |> String.replace(@name_marker_always, prefix <> "_")
-  end
-
-  defp materialize_value(value, prefix) when is_list(value),
-    do: Enum.map(value, &materialize_value(&1, prefix))
-
-  defp materialize_value(value, _prefix), do: value
 
   defp raw_objects do
     [
@@ -820,9 +762,9 @@ defmodule PhoenixKitLocations.ExpectedSchema do
              table: "phoenix_kit_location_spaces",
              keys: ["location_uuid"],
              unique: false,
+             method: "btree",
              definition:
                "CREATE INDEX phoenix_kit_location_spaces_location_uuid_index ON __SCHEMA__.phoenix_kit_location_spaces USING btree (location_uuid)",
-             method: "btree",
              predicate: nil,
              opclasses: ["uuid_ops"],
              name_template: nil
@@ -851,9 +793,9 @@ defmodule PhoenixKitLocations.ExpectedSchema do
              table: "phoenix_kit_location_spaces",
              keys: ["location_uuid", "parent_uuid", "\"position\""],
              unique: false,
+             method: "btree",
              definition:
                "CREATE INDEX phoenix_kit_location_spaces_location_uuid_parent_uuid_position_ ON __SCHEMA__.phoenix_kit_location_spaces USING btree (location_uuid, parent_uuid, \"position\")",
-             method: "btree",
              predicate: nil,
              opclasses: ["uuid_ops", "uuid_ops", "int4_ops"],
              name_template: nil
@@ -882,9 +824,9 @@ defmodule PhoenixKitLocations.ExpectedSchema do
              table: "phoenix_kit_location_spaces",
              keys: ["parent_uuid"],
              unique: false,
+             method: "btree",
              definition:
                "CREATE INDEX phoenix_kit_location_spaces_parent_uuid_index ON __SCHEMA__.phoenix_kit_location_spaces USING btree (parent_uuid)",
-             method: "btree",
              predicate: nil,
              opclasses: ["uuid_ops"],
              name_template: nil
@@ -913,9 +855,9 @@ defmodule PhoenixKitLocations.ExpectedSchema do
              table: "phoenix_kit_location_type_assignments",
              keys: ["location_uuid"],
              unique: false,
+             method: "btree",
              definition:
                "CREATE INDEX phoenix_kit_location_type_assignments_location_uuid_index ON __SCHEMA__.phoenix_kit_location_type_assignments USING btree (location_uuid)",
-             method: "btree",
              predicate: nil,
              opclasses: ["uuid_ops"],
              name_template: nil
@@ -944,9 +886,9 @@ defmodule PhoenixKitLocations.ExpectedSchema do
              table: "phoenix_kit_location_type_assignments",
              keys: ["location_uuid", "location_type_uuid"],
              unique: true,
+             method: "btree",
              definition:
                "CREATE UNIQUE INDEX phoenix_kit_location_type_assignments_location_uuid_location_ty ON __SCHEMA__.phoenix_kit_location_type_assignments USING btree (location_uuid, location_type_uuid)",
-             method: "btree",
              predicate: nil,
              opclasses: ["uuid_ops", "uuid_ops"],
              name_template: nil
@@ -975,9 +917,9 @@ defmodule PhoenixKitLocations.ExpectedSchema do
              table: "phoenix_kit_location_types",
              keys: ["status"],
              unique: false,
+             method: "btree",
              definition:
                "CREATE INDEX phoenix_kit_location_types_status_index ON __SCHEMA__.phoenix_kit_location_types USING btree (status)",
-             method: "btree",
              predicate: nil,
              opclasses: ["text_ops"],
              name_template: nil
@@ -1006,9 +948,9 @@ defmodule PhoenixKitLocations.ExpectedSchema do
              table: "phoenix_kit_locations",
              keys: ["latitude", "longitude"],
              unique: false,
+             method: "btree",
              definition:
                "CREATE INDEX phoenix_kit_locations_latitude_longitude_index ON __SCHEMA__.phoenix_kit_locations USING btree (latitude, longitude)",
-             method: "btree",
              predicate: nil,
              opclasses: ["numeric_ops", "numeric_ops"],
              name_template: nil
@@ -1037,9 +979,9 @@ defmodule PhoenixKitLocations.ExpectedSchema do
              table: "phoenix_kit_locations",
              keys: ["owner_uuid"],
              unique: false,
+             method: "btree",
              definition:
                "CREATE INDEX phoenix_kit_locations_owner_uuid_index ON __SCHEMA__.phoenix_kit_locations USING btree (owner_uuid)",
-             method: "btree",
              predicate: nil,
              opclasses: ["uuid_ops"],
              name_template: nil
@@ -1068,9 +1010,9 @@ defmodule PhoenixKitLocations.ExpectedSchema do
              table: "phoenix_kit_locations",
              keys: ["status"],
              unique: false,
+             method: "btree",
              definition:
                "CREATE INDEX phoenix_kit_locations_status_index ON __SCHEMA__.phoenix_kit_locations USING btree (status)",
-             method: "btree",
              predicate: nil,
              opclasses: ["text_ops"],
              name_template: nil

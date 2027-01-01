@@ -90,7 +90,7 @@ defmodule PhoenixKitLocations.MigrationsTest do
     end
 
     for s <- Migrations.up_statements("public"), s =~ ~r/ADD CONSTRAINT/ do
-      assert s =~ ~r/DO \$(?:pk_guard)?\$/ and s =~ ~r/IF NOT EXISTS/
+      assert s =~ ~r/DO \$pk_guard\$/ and s =~ ~r/IF NOT EXISTS/
     end
   end
 
@@ -111,16 +111,16 @@ defmodule PhoenixKitLocations.MigrationsTest do
 
     for name <- @constraints do
       assert Enum.any?(stmts, fn s ->
-               s =~ ~r/DO \$(?:pk_guard)?\$/ and s =~ ~r/ADD CONSTRAINT #{name}\b/
+               s =~ ~r/DO \$pk_guard\$/ and s =~ ~r/ADD CONSTRAINT #{name}\b/
              end),
              "missing guarded constraint #{name}"
     end
 
-    assert length(@constraints) == Enum.count(stmts, &(&1 =~ ~r/DO \$(?:pk_guard)?\$/))
+    assert length(@constraints) == Enum.count(stmts, &(&1 =~ ~r/DO \$pk_guard\$/))
   end
 
   test "the guard checks the same table and schema the constraint is added to" do
-    for s <- Migrations.up_statements("tenant_a"), s =~ ~r/DO \$(?:pk_guard)?\$/ do
+    for s <- Migrations.up_statements("tenant_a"), s =~ ~r/DO \$pk_guard\$/ do
       [_, name] = Regex.run(~r/c\.conname = '([^']+)'/, s)
       [_, table] = Regex.run(~r/t\.relname = '([^']+)'/, s)
 
@@ -195,7 +195,7 @@ defmodule PhoenixKitLocations.MigrationsTest do
       assert List.last(stmts) ==
                "COMMENT ON TABLE public.phoenix_kit_locations IS 'pkloc_schema:1'"
 
-      assert Enum.count(stmts, &(&1 =~ ~r/DO \$(?:pk_guard)?\$/)) == length(@constraints) - 3
+      assert Enum.count(stmts, &(&1 =~ ~r/DO \$pk_guard\$/)) == length(@constraints) - 3
 
       assert Enum.count(stmts, &(&1 =~ ~r/CREATE (UNIQUE )?INDEX IF NOT EXISTS/)) ==
                length(@indexes) - 2

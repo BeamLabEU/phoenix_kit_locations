@@ -17,10 +17,10 @@ defmodule PhoenixKitLocations.Migrations do
   them, so V135 is the whole shape authority.
 
     * On every existing install the tables are already there: the `CREATE
-      TABLE IF NOT EXISTS` statements and the guarded `DO $$ ... pg_constraint
-      ... $$` blocks all find their targets and are no-ops. The only new
-      object is the `pkloc_schema:1` marker; from then on this chain owns the
-      tables' future shape.
+      TABLE IF NOT EXISTS` statements and the guarded constraint blocks
+      (core's `ModuleChain.guarded_constraint/4`) all find their targets and
+      are no-ops. The only new object is the `pkloc_schema:1` marker; from
+      then on this chain owns the tables' future shape.
     * On a fresh install whose core baseline no longer creates them (the
       next squash), the same statements create them, shape-identical to
       V135 with core's exact table, constraint and index names.
@@ -98,10 +98,9 @@ defmodule PhoenixKitLocations.Migrations do
   alias PhoenixKit.Migrations.ModuleChain
 
   @current_version 4
-  @marker_prefix "pkloc_schema:"
   @version_table "phoenix_kit_locations"
   # A namespaced marker; a table without one (or with a foreign comment) reads 0.
-  @marker [marker_prefix: @marker_prefix]
+  @marker [marker_prefix: "pkloc_schema:"]
 
   @spec current_version() :: pos_integer()
   def current_version, do: @current_version
@@ -122,7 +121,10 @@ defmodule PhoenixKitLocations.Migrations do
   adoptive, there is no pre-chain content to defend).
 
   Read through core's `PhoenixKit.Migrations.ModuleChain`: a catalog that
-  cannot be read raises, never answers `0`.
+  cannot be read (a query error, a dead or unstarted pool) raises
+  `ModuleChain.UnreadableError`, never answers `0`. `0` means "not
+  installed", and `mix phoenix_kit.update` answers it with a migration that
+  replays the chain from V1; a raise it reports as unreadable instead.
   """
   def migrated_version_runtime(opts \\ []),
     do: ModuleChain.migrated_version_runtime(@version_table, opts, @marker)
@@ -151,7 +153,7 @@ defmodule PhoenixKitLocations.Migrations do
 
   @doc """
   The SQL `up/1` executes, as data — the testable single source. Every
-  statement is idempotent (`IF NOT EXISTS` / guarded `DO $$` block /
+  statement is idempotent (`IF NOT EXISTS` / guarded `DO` block /
   `COMMENT`), so it is safe to replay on an install where core already
   created the tables and on a fresh install with none of them.
 
@@ -182,7 +184,7 @@ defmodule PhoenixKitLocations.Migrations do
       v2,
       v3,
       v4,
-      "COMMENT ON TABLE #{p}#{@version_table} IS '#{@marker_prefix}#{target}'"
+      marker_statement(prefix, target)
     ])
   end
 
@@ -191,14 +193,17 @@ defmodule PhoenixKitLocations.Migrations do
   def down_statements(prefix \\ "public", target \\ 0)
       when is_integer(target) and target >= 0 do
     prefix = ModuleChain.prefix!(prefix: prefix)
-    p = "#{prefix}."
 
     if target > 0 do
-      ["COMMENT ON TABLE #{p}#{@version_table} IS '#{@marker_prefix}#{target}'"]
+      [marker_statement(prefix, target)]
     else
-      ["COMMENT ON TABLE #{p}#{@version_table} IS NULL"]
+      ["COMMENT ON TABLE #{prefix}.#{@version_table} IS NULL"]
     end
   end
+
+  # Written by the module that reads it back, so the two formats cannot drift.
+  defp marker_statement(prefix, version),
+    do: ModuleChain.version_comment(@version_table, version, [prefix: prefix] ++ @marker)
 
   # ── V1: adoption of core V135's four tables ─────────────────────────────
 
